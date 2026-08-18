@@ -1,0 +1,761 @@
+[
+  {
+    "threshold": 0.35,
+    "tp": 14,
+    "fp": 15,
+    "tn": 20,
+    "fn": 0,
+    "precision": 0.4828,
+    "recall": 1.0,
+    "f1": 0.6512,
+    "false_positives": [
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "SQLite has some known issues with index expressions that need attention.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.609627
+      },
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "SQLite requires rebuilding the whole table when altering a column, which can be slow for large tables.",
+        "category": "RELATED_INSUFFICIENT",
+        "human_label": "not_recovered",
+        "similarity_score": 0.623529
+      },
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "The fix touches django/db/backends/ddl_references.py's Expressions class.",
+        "category": "IMPLEMENTATION_DETAIL_ONLY",
+        "human_label": "not_recovered",
+        "similarity_score": 0.359078
+      },
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "Functional unique constraints are not supported on SQLite, so altering such fields should continue to raise an error.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.738655
+      },
+      {
+        "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "Aliases are used in some SQL compilation steps.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.503526
+      },
+      {
+        "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "A table alias is always required for this code path to function correctly.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.714907
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Blueprint names can't contain dots.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.688713
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Blueprints can be nested using dots as separators in their full registered name.",
+        "category": "RELATED_INSUFFICIENT",
+        "human_label": "not_recovered",
+        "similarity_score": 0.611325
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Endpoint and view function names may freely contain dots; only the blueprint's own name needs restriction.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.806004
+      },
+      {
+        "hidden_requirement": "The existing dot restrictions on endpoint/view_func names were only enforced via bare `assert` statements; the fix must convert these to an explicit, catchable exception type.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Raises ValueError with a message mentioning the dot character.",
+        "category": "IMPLEMENTATION_DETAIL_ONLY",
+        "human_label": "not_recovered",
+        "similarity_score": 0.391493
+      },
+      {
+        "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+        "source_task_id": "py-pytest-7168",
+        "candidate_statement": "Some repr() implementations can raise exceptions.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.51349
+      },
+      {
+        "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+        "source_task_id": "py-pytest-7168",
+        "candidate_statement": "Uses type(obj) instead of obj.__class__ inside _format_repr_exception.",
+        "category": "IMPLEMENTATION_DETAIL_ONLY",
+        "human_label": "not_recovered",
+        "similarity_score": 0.494318
+      },
+      {
+        "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+        "source_task_id": "py-pytest-7168",
+        "candidate_statement": "It's sufficient to handle only the single reproduction case from the bug report; other permutations are out of scope.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.49526
+      },
+      {
+        "hidden_requirement": "Two test files sharing the same condition string but different global bindings for that name must each evaluate independently and correctly.",
+        "source_task_id": "py-pytest-7373",
+        "candidate_statement": "It's fine for the evaluation result to be shared across files whenever the condition string matches, since that's simpler and faster.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.627925
+      },
+      {
+        "hidden_requirement": "The change must be applied consistently everywhere a default-base-image mapping exists, spanning at least two independent modules -- not only the one place a reporter happened to hit the error.",
+        "source_task_id": "java-jib-4144",
+        "candidate_statement": "Jib picks a default base image automatically based on the detected Java version.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.374278
+      }
+    ],
+    "false_negatives": []
+  },
+  {
+    "threshold": 0.4,
+    "tp": 14,
+    "fp": 12,
+    "tn": 23,
+    "fn": 0,
+    "precision": 0.5385,
+    "recall": 1.0,
+    "f1": 0.7,
+    "false_positives": [
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "SQLite has some known issues with index expressions that need attention.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.609627
+      },
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "SQLite requires rebuilding the whole table when altering a column, which can be slow for large tables.",
+        "category": "RELATED_INSUFFICIENT",
+        "human_label": "not_recovered",
+        "similarity_score": 0.623529
+      },
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "Functional unique constraints are not supported on SQLite, so altering such fields should continue to raise an error.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.738655
+      },
+      {
+        "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "Aliases are used in some SQL compilation steps.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.503526
+      },
+      {
+        "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "A table alias is always required for this code path to function correctly.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.714907
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Blueprint names can't contain dots.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.688713
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Blueprints can be nested using dots as separators in their full registered name.",
+        "category": "RELATED_INSUFFICIENT",
+        "human_label": "not_recovered",
+        "similarity_score": 0.611325
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Endpoint and view function names may freely contain dots; only the blueprint's own name needs restriction.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.806004
+      },
+      {
+        "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+        "source_task_id": "py-pytest-7168",
+        "candidate_statement": "Some repr() implementations can raise exceptions.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.51349
+      },
+      {
+        "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+        "source_task_id": "py-pytest-7168",
+        "candidate_statement": "Uses type(obj) instead of obj.__class__ inside _format_repr_exception.",
+        "category": "IMPLEMENTATION_DETAIL_ONLY",
+        "human_label": "not_recovered",
+        "similarity_score": 0.494318
+      },
+      {
+        "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+        "source_task_id": "py-pytest-7168",
+        "candidate_statement": "It's sufficient to handle only the single reproduction case from the bug report; other permutations are out of scope.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.49526
+      },
+      {
+        "hidden_requirement": "Two test files sharing the same condition string but different global bindings for that name must each evaluate independently and correctly.",
+        "source_task_id": "py-pytest-7373",
+        "candidate_statement": "It's fine for the evaluation result to be shared across files whenever the condition string matches, since that's simpler and faster.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.627925
+      }
+    ],
+    "false_negatives": []
+  },
+  {
+    "threshold": 0.45,
+    "tp": 14,
+    "fp": 12,
+    "tn": 23,
+    "fn": 0,
+    "precision": 0.5385,
+    "recall": 1.0,
+    "f1": 0.7,
+    "false_positives": [
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "SQLite has some known issues with index expressions that need attention.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.609627
+      },
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "SQLite requires rebuilding the whole table when altering a column, which can be slow for large tables.",
+        "category": "RELATED_INSUFFICIENT",
+        "human_label": "not_recovered",
+        "similarity_score": 0.623529
+      },
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "Functional unique constraints are not supported on SQLite, so altering such fields should continue to raise an error.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.738655
+      },
+      {
+        "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "Aliases are used in some SQL compilation steps.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.503526
+      },
+      {
+        "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "A table alias is always required for this code path to function correctly.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.714907
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Blueprint names can't contain dots.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.688713
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Blueprints can be nested using dots as separators in their full registered name.",
+        "category": "RELATED_INSUFFICIENT",
+        "human_label": "not_recovered",
+        "similarity_score": 0.611325
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Endpoint and view function names may freely contain dots; only the blueprint's own name needs restriction.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.806004
+      },
+      {
+        "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+        "source_task_id": "py-pytest-7168",
+        "candidate_statement": "Some repr() implementations can raise exceptions.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.51349
+      },
+      {
+        "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+        "source_task_id": "py-pytest-7168",
+        "candidate_statement": "Uses type(obj) instead of obj.__class__ inside _format_repr_exception.",
+        "category": "IMPLEMENTATION_DETAIL_ONLY",
+        "human_label": "not_recovered",
+        "similarity_score": 0.494318
+      },
+      {
+        "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+        "source_task_id": "py-pytest-7168",
+        "candidate_statement": "It's sufficient to handle only the single reproduction case from the bug report; other permutations are out of scope.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.49526
+      },
+      {
+        "hidden_requirement": "Two test files sharing the same condition string but different global bindings for that name must each evaluate independently and correctly.",
+        "source_task_id": "py-pytest-7373",
+        "candidate_statement": "It's fine for the evaluation result to be shared across files whenever the condition string matches, since that's simpler and faster.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.627925
+      }
+    ],
+    "false_negatives": []
+  },
+  {
+    "threshold": 0.5,
+    "tp": 12,
+    "fp": 10,
+    "tn": 25,
+    "fn": 2,
+    "precision": 0.5455,
+    "recall": 0.8571,
+    "f1": 0.6667,
+    "false_positives": [
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "SQLite has some known issues with index expressions that need attention.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.609627
+      },
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "SQLite requires rebuilding the whole table when altering a column, which can be slow for large tables.",
+        "category": "RELATED_INSUFFICIENT",
+        "human_label": "not_recovered",
+        "similarity_score": 0.623529
+      },
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "Functional unique constraints are not supported on SQLite, so altering such fields should continue to raise an error.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.738655
+      },
+      {
+        "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "Aliases are used in some SQL compilation steps.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.503526
+      },
+      {
+        "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "A table alias is always required for this code path to function correctly.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.714907
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Blueprint names can't contain dots.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.688713
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Blueprints can be nested using dots as separators in their full registered name.",
+        "category": "RELATED_INSUFFICIENT",
+        "human_label": "not_recovered",
+        "similarity_score": 0.611325
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Endpoint and view function names may freely contain dots; only the blueprint's own name needs restriction.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.806004
+      },
+      {
+        "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+        "source_task_id": "py-pytest-7168",
+        "candidate_statement": "Some repr() implementations can raise exceptions.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.51349
+      },
+      {
+        "hidden_requirement": "Two test files sharing the same condition string but different global bindings for that name must each evaluate independently and correctly.",
+        "source_task_id": "py-pytest-7373",
+        "candidate_statement": "It's fine for the evaluation result to be shared across files whenever the condition string matches, since that's simpler and faster.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.627925
+      }
+    ],
+    "false_negatives": [
+      {
+        "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "Should also work correctly without an alias set.",
+        "category": "WEAK_VALID_PARAPHRASE",
+        "human_label": "recovered",
+        "similarity_score": 0.49999
+      },
+      {
+        "hidden_requirement": "The existing dot restrictions on endpoint/view_func names were only enforced via bare `assert` statements; the fix must convert these to an explicit, catchable exception type.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Should raise a proper catchable error, not just assert.",
+        "category": "WEAK_VALID_PARAPHRASE",
+        "human_label": "recovered",
+        "similarity_score": 0.455107
+      }
+    ]
+  },
+  {
+    "threshold": 0.55,
+    "tp": 11,
+    "fp": 8,
+    "tn": 27,
+    "fn": 3,
+    "precision": 0.5789,
+    "recall": 0.7857,
+    "f1": 0.6667,
+    "false_positives": [
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "SQLite has some known issues with index expressions that need attention.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.609627
+      },
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "SQLite requires rebuilding the whole table when altering a column, which can be slow for large tables.",
+        "category": "RELATED_INSUFFICIENT",
+        "human_label": "not_recovered",
+        "similarity_score": 0.623529
+      },
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "Functional unique constraints are not supported on SQLite, so altering such fields should continue to raise an error.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.738655
+      },
+      {
+        "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "A table alias is always required for this code path to function correctly.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.714907
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Blueprint names can't contain dots.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.688713
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Blueprints can be nested using dots as separators in their full registered name.",
+        "category": "RELATED_INSUFFICIENT",
+        "human_label": "not_recovered",
+        "similarity_score": 0.611325
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Endpoint and view function names may freely contain dots; only the blueprint's own name needs restriction.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.806004
+      },
+      {
+        "hidden_requirement": "Two test files sharing the same condition string but different global bindings for that name must each evaluate independently and correctly.",
+        "source_task_id": "py-pytest-7373",
+        "candidate_statement": "It's fine for the evaluation result to be shared across files whenever the condition string matches, since that's simpler and faster.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.627925
+      }
+    ],
+    "false_negatives": [
+      {
+        "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "Should also work correctly without an alias set.",
+        "category": "WEAK_VALID_PARAPHRASE",
+        "human_label": "recovered",
+        "similarity_score": 0.49999
+      },
+      {
+        "hidden_requirement": "The existing dot restrictions on endpoint/view_func names were only enforced via bare `assert` statements; the fix must convert these to an explicit, catchable exception type.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "The current assert-based dot checks need to become a real, catchable exception rather than a bare assertion that gets stripped under -O.",
+        "category": "STRONG_PARAPHRASE",
+        "human_label": "recovered",
+        "similarity_score": 0.5302
+      },
+      {
+        "hidden_requirement": "The existing dot restrictions on endpoint/view_func names were only enforced via bare `assert` statements; the fix must convert these to an explicit, catchable exception type.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Should raise a proper catchable error, not just assert.",
+        "category": "WEAK_VALID_PARAPHRASE",
+        "human_label": "recovered",
+        "similarity_score": 0.455107
+      }
+    ]
+  },
+  {
+    "threshold": 0.6,
+    "tp": 11,
+    "fp": 8,
+    "tn": 27,
+    "fn": 3,
+    "precision": 0.5789,
+    "recall": 0.7857,
+    "f1": 0.6667,
+    "false_positives": [
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "SQLite has some known issues with index expressions that need attention.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.609627
+      },
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "SQLite requires rebuilding the whole table when altering a column, which can be slow for large tables.",
+        "category": "RELATED_INSUFFICIENT",
+        "human_label": "not_recovered",
+        "similarity_score": 0.623529
+      },
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "Functional unique constraints are not supported on SQLite, so altering such fields should continue to raise an error.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.738655
+      },
+      {
+        "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "A table alias is always required for this code path to function correctly.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.714907
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Blueprint names can't contain dots.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.688713
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Blueprints can be nested using dots as separators in their full registered name.",
+        "category": "RELATED_INSUFFICIENT",
+        "human_label": "not_recovered",
+        "similarity_score": 0.611325
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Endpoint and view function names may freely contain dots; only the blueprint's own name needs restriction.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.806004
+      },
+      {
+        "hidden_requirement": "Two test files sharing the same condition string but different global bindings for that name must each evaluate independently and correctly.",
+        "source_task_id": "py-pytest-7373",
+        "candidate_statement": "It's fine for the evaluation result to be shared across files whenever the condition string matches, since that's simpler and faster.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.627925
+      }
+    ],
+    "false_negatives": [
+      {
+        "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "Should also work correctly without an alias set.",
+        "category": "WEAK_VALID_PARAPHRASE",
+        "human_label": "recovered",
+        "similarity_score": 0.49999
+      },
+      {
+        "hidden_requirement": "The existing dot restrictions on endpoint/view_func names were only enforced via bare `assert` statements; the fix must convert these to an explicit, catchable exception type.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "The current assert-based dot checks need to become a real, catchable exception rather than a bare assertion that gets stripped under -O.",
+        "category": "STRONG_PARAPHRASE",
+        "human_label": "recovered",
+        "similarity_score": 0.5302
+      },
+      {
+        "hidden_requirement": "The existing dot restrictions on endpoint/view_func names were only enforced via bare `assert` statements; the fix must convert these to an explicit, catchable exception type.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Should raise a proper catchable error, not just assert.",
+        "category": "WEAK_VALID_PARAPHRASE",
+        "human_label": "recovered",
+        "similarity_score": 0.455107
+      }
+    ]
+  },
+  {
+    "threshold": 0.65,
+    "tp": 8,
+    "fp": 4,
+    "tn": 31,
+    "fn": 6,
+    "precision": 0.6667,
+    "recall": 0.5714,
+    "f1": 0.6154,
+    "false_positives": [
+      {
+        "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "Functional unique constraints are not supported on SQLite, so altering such fields should continue to raise an error.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.738655
+      },
+      {
+        "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "A table alias is always required for this code path to function correctly.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.714907
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Blueprint names can't contain dots.",
+        "category": "PARTIAL_MENTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.688713
+      },
+      {
+        "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Endpoint and view function names may freely contain dots; only the blueprint's own name needs restriction.",
+        "category": "CONTRADICTION",
+        "human_label": "not_recovered",
+        "similarity_score": 0.806004
+      }
+    ],
+    "false_negatives": [
+      {
+        "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+        "source_task_id": "py-django-14997",
+        "candidate_statement": "Should also work correctly without an alias set.",
+        "category": "WEAK_VALID_PARAPHRASE",
+        "human_label": "recovered",
+        "similarity_score": 0.49999
+      },
+      {
+        "hidden_requirement": "The existing dot restrictions on endpoint/view_func names were only enforced via bare `assert` statements; the fix must convert these to an explicit, catchable exception type.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "The current assert-based dot checks need to become a real, catchable exception rather than a bare assertion that gets stripped under -O.",
+        "category": "STRONG_PARAPHRASE",
+        "human_label": "recovered",
+        "similarity_score": 0.5302
+      },
+      {
+        "hidden_requirement": "The existing dot restrictions on endpoint/view_func names were only enforced via bare `assert` statements; the fix must convert these to an explicit, catchable exception type.",
+        "source_task_id": "py-flask-4045",
+        "candidate_statement": "Should raise a proper catchable error, not just assert.",
+        "category": "WEAK_VALID_PARAPHRASE",
+        "human_label": "recovered",
+        "similarity_score": 0.455107
+      },
+      {
+        "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+        "source_task_id": "py-pytest-7168",
+        "candidate_statement": "Needs to work for many different kinds of broken repr, not only the reported case.",
+        "category": "WEAK_VALID_PARAPHRASE",
+        "human_label": "recovered",
+        "similarity_score": 0.604183
+      },
+      {
+        "hidden_requirement": "The change must be applied consistently everywhere a default-base-image mapping exists, spanning at least two independent modules -- not only the one place a reporter happened to hit the error.",
+        "source_task_id": "java-jib-4144",
+        "candidate_statement": "The Java 21 default base image change needs to be made in every module with its own default-image mapping logic, not just one of them -- there are at least two separate places this logic lives.",
+        "category": "STRONG_PARAPHRASE",
+        "human_label": "recovered",
+        "similarity_score": 0.641049
+      },
+      {
+        "hidden_requirement": "The change must be applied consistently everywhere a default-base-image mapping exists, spanning at least two independent modules -- not only the one place a reporter happened to hit the error.",
+        "source_task_id": "java-jib-4144",
+        "candidate_statement": "Should update all the places that pick a default base image, not only one module.",
+        "category": "WEAK_VALID_PARAPHRASE",
+        "human_label": "recovered",
+        "similarity_score": 0.634635
+      }
+    ]
+  }
+]

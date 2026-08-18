@@ -1,0 +1,172 @@
+{
+  "schema_version": "track2-phase2g-mockito-tool-budget-diagnostic-v1",
+  "source": "results/smoke_v2f/stage_detail.jsonl (Phase 2F, already-collected, zero new LLM calls made producing this diagnostic)",
+  "known_telemetry_gap": "Phase 2F did not persist usage['turns'] per stage; tool_turns_reconstruction is inferred from tool_calls_total against the mechanical 8-turn ceiling, and is EXACT only where tool_calls_total == 7 (the 1-call-per-turn signature); where it exceeds 7, parallel tool-use blocks are evidenced and the exact turn count cannot be recovered from stored data.",
+  "classification_legend": {
+    "A": "TOOL_BUDGET_SATURATED",
+    "B": "MODEL_VOLUNTARILY_NO_EDIT",
+    "C": "STRUCTURED_OUTPUT_FAILURE",
+    "D": "OTHER"
+  },
+  "rows": [
+    {
+      "run_id": "smoke-java-mockito-3167-A_SINGLE-baff11693d80",
+      "arm": "A_SINGLE",
+      "stage": "coder",
+      "ok": true,
+      "tool_turns_reconstruction": "exactly 8 (full budget)",
+      "max_tool_turns": 8,
+      "read_file_count": 4,
+      "search_code_count": 3,
+      "list_tree_count": 0,
+      "edit_count": 0,
+      "final_three_tool_calls": [
+        "search_code",
+        "read_file",
+        "read_file"
+      ],
+      "termination_reason": "forced_finish_editing_on_final_turn (mechanical budget exhaustion)",
+      "finish_editing_model_selected": true,
+      "finish_editing_forced_by_max_turn_termination": true,
+      "unused_tool_turns_remained": false,
+      "implementation_notes": "",
+      "patch_empty": true,
+      "classification": "A",
+      "classification_evidence": "tool_calls_total (7) == the mechanical ceiling of 7 browsing calls (MAX_ITER-1=7) under 1-call-per-turn discipline -- the loop used its FULL 8-turn budget purely browsing and was mechanically forced to finish_editing on the final turn."
+    },
+    {
+      "run_id": "smoke-java-mockito-3167-B_PLAN_CODE-dd46f3740c8b",
+      "arm": "B_PLAN_CODE",
+      "stage": "coder",
+      "ok": true,
+      "tool_turns_reconstruction": "exactly 8 (full budget)",
+      "max_tool_turns": 8,
+      "read_file_count": 5,
+      "search_code_count": 2,
+      "list_tree_count": 0,
+      "edit_count": 0,
+      "final_three_tool_calls": [
+        "read_file",
+        "search_code",
+        "read_file"
+      ],
+      "termination_reason": "forced_finish_editing_on_final_turn (mechanical budget exhaustion)",
+      "finish_editing_model_selected": true,
+      "finish_editing_forced_by_max_turn_termination": true,
+      "unused_tool_turns_remained": false,
+      "implementation_notes": "",
+      "patch_empty": true,
+      "classification": "A",
+      "classification_evidence": "tool_calls_total (7) == the mechanical ceiling of 7 browsing calls (MAX_ITER-1=7) under 1-call-per-turn discipline -- the loop used its FULL 8-turn budget purely browsing and was mechanically forced to finish_editing on the final turn."
+    },
+    {
+      "run_id": "smoke-java-mockito-3167-C_PLAN_CODE_REVIEW-0a8bfda0674e",
+      "arm": "C_PLAN_CODE_REVIEW",
+      "stage": "coder",
+      "ok": true,
+      "tool_turns_reconstruction": "exactly 8 (full budget)",
+      "max_tool_turns": 8,
+      "read_file_count": 5,
+      "search_code_count": 2,
+      "list_tree_count": 0,
+      "edit_count": 0,
+      "final_three_tool_calls": [
+        "read_file",
+        "search_code",
+        "read_file"
+      ],
+      "termination_reason": "forced_finish_editing_on_final_turn (mechanical budget exhaustion)",
+      "finish_editing_model_selected": true,
+      "finish_editing_forced_by_max_turn_termination": true,
+      "unused_tool_turns_remained": false,
+      "implementation_notes": "No change needed. On inspection of the current codebase at this commit, ReturnsDeepStubs.answer() already contains the mockability pre-check (using MockUtil.typeMockabilityOf(rawType, mockSettings.getMockMaker()).mockable()) that falls back to ReturnsEmptyValues.delegate() for non-mockable raw types such as enums (since enums are final classes and PieceType would be caught by !Modifier.isFinal(...) check in SubclassByteBuddyMockMaker.isTypeMockable / InlineDelegateByteBuddyMockMaker.isTypeMockable). This means the fix described in the task plan is already implemented in this version of the repository; no further code changes were required.",
+      "patch_empty": true,
+      "classification": "A",
+      "classification_evidence": "tool_calls_total (7) == the mechanical ceiling of 7 browsing calls (MAX_ITER-1=7) under 1-call-per-turn discipline -- the loop used its FULL 8-turn budget purely browsing and was mechanically forced to finish_editing on the final turn."
+    },
+    {
+      "run_id": "smoke-java-mockito-3167-D_REQUIREMENTS_PLAN_CODE-1787b866cde0",
+      "arm": "D_REQUIREMENTS_PLAN_CODE",
+      "stage": "coder",
+      "ok": true,
+      "tool_turns_reconstruction": "exactly 8 (full budget)",
+      "max_tool_turns": 8,
+      "read_file_count": 4,
+      "search_code_count": 3,
+      "list_tree_count": 0,
+      "edit_count": 0,
+      "final_three_tool_calls": [
+        "read_file",
+        "read_file",
+        "search_code"
+      ],
+      "termination_reason": "forced_finish_editing_on_final_turn (mechanical budget exhaustion)",
+      "finish_editing_model_selected": true,
+      "finish_editing_forced_by_max_turn_termination": true,
+      "unused_tool_turns_remained": false,
+      "implementation_notes": "no-op call placeholder",
+      "patch_empty": true,
+      "classification": "A",
+      "classification_evidence": "tool_calls_total (7) == the mechanical ceiling of 7 browsing calls (MAX_ITER-1=7) under 1-call-per-turn discipline -- the loop used its FULL 8-turn budget purely browsing and was mechanically forced to finish_editing on the final turn."
+    },
+    {
+      "run_id": "smoke-java-mockito-3167-E_REQUIREMENTS_PLAN_CODE_REVIEW-6fd0a83ebd9f",
+      "arm": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "stage": "coder",
+      "ok": true,
+      "tool_turns_reconstruction": "exactly 8 (full budget)",
+      "max_tool_turns": 8,
+      "read_file_count": 5,
+      "search_code_count": 2,
+      "list_tree_count": 0,
+      "edit_count": 0,
+      "final_three_tool_calls": [
+        "search_code",
+        "read_file",
+        "read_file"
+      ],
+      "termination_reason": "forced_finish_editing_on_final_turn (mechanical budget exhaustion)",
+      "finish_editing_model_selected": true,
+      "finish_editing_forced_by_max_turn_termination": true,
+      "unused_tool_turns_remained": false,
+      "implementation_notes": "",
+      "patch_empty": true,
+      "classification": "A",
+      "classification_evidence": "tool_calls_total (7) == the mechanical ceiling of 7 browsing calls (MAX_ITER-1=7) under 1-call-per-turn discipline -- the loop used its FULL 8-turn budget purely browsing and was mechanically forced to finish_editing on the final turn."
+    },
+    {
+      "run_id": "smoke-java-mockito-3167-E_REQUIREMENTS_PLAN_CODE_REVIEW-6fd0a83ebd9f",
+      "arm": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "stage": "coder_revision",
+      "ok": true,
+      "tool_turns_reconstruction": ">=8, exact turn count NOT reconstructable (parallel tool_use blocks evidenced)",
+      "max_tool_turns": 8,
+      "read_file_count": 6,
+      "search_code_count": 6,
+      "list_tree_count": 0,
+      "edit_count": 0,
+      "final_three_tool_calls": [
+        "read_file",
+        "search_code",
+        "read_file"
+      ],
+      "termination_reason": "forced_finish_editing_on_final_turn (mechanical budget exhaustion)",
+      "finish_editing_model_selected": true,
+      "finish_editing_forced_by_max_turn_termination": true,
+      "unused_tool_turns_remained": false,
+      "implementation_notes": "No further code changes made in this pass beyond inspecting; see reasoning below for why (this call is a placeholder to allow additional edits before final finish).",
+      "patch_empty": true,
+      "classification": "A",
+      "classification_evidence": "tool_calls_total (12) EXCEEDS the 7-call ceiling a non-parallel 8-turn budget would allow -- this is only possible if some turns issued multiple parallel tool_use blocks; turns actually used cannot be reconstructed exactly from stored telemetry, but the call still terminated with zero edits after browsing volume at or beyond the full budget's ceiling, consistent with saturation rather than an early voluntary stop."
+    }
+  ],
+  "counts_by_classification": {
+    "A": 6,
+    "B": 0,
+    "C": 0,
+    "D": 0
+  },
+  "total_calls_analyzed": 6,
+  "majority_classification": "A",
+  "majority_is_tool_budget_saturated": true
+}

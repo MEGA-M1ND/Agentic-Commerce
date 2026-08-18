@@ -1,0 +1,94 @@
+{
+  "schema_version": "track2-tasks-v1",
+  "frozen": true,
+  "created_at": "2026-08-16T05:04:38Z",
+  "task_count": 12,
+  "dataset_sha256": "afa319f551f8577d02193964bfab905c7cf65c3c8c38c12c7d03d72019884c25",
+  "difficulty_counts": {
+    "medium": 4,
+    "high": 4,
+    "low": 4
+  },
+  "language_counts": {
+    "python": 6,
+    "java": 6
+  },
+  "task_type_counts": {
+    "bug_fix": 9,
+    "feature": 3
+  },
+  "task_ids": [
+    "java-gson-1093",
+    "java-jackson-core-183",
+    "java-jackson-databind-3666",
+    "java-jib-4144",
+    "java-logstash-16579",
+    "java-mockito-3129",
+    "py-django-11179",
+    "py-django-14997",
+    "py-flask-4045",
+    "py-pytest-7168",
+    "py-pytest-7373",
+    "py-sympy-15345"
+  ],
+  "repository_commits": {
+    "py-django-11179": {
+      "repository": "django/django",
+      "base_commit": "19fc6376ce67d01ca37a91ef2f55ef769f50513a"
+    },
+    "py-django-14997": {
+      "repository": "django/django",
+      "base_commit": "0d4e575c96d408e0efb4dfd0cbfc864219776950"
+    },
+    "py-flask-4045": {
+      "repository": "pallets/flask",
+      "base_commit": "d8c37f43724cd9fb0870f77877b7c4c7e38a19e0"
+    },
+    "py-pytest-7168": {
+      "repository": "pytest-dev/pytest",
+      "base_commit": "4787fd64a4ca0dba5528b5651bddd254102fe9f3"
+    },
+    "py-pytest-7373": {
+      "repository": "pytest-dev/pytest",
+      "base_commit": "7b77fc086aab8b3a8ebc890200371884555eea1e"
+    },
+    "py-sympy-15345": {
+      "repository": "sympy/sympy",
+      "base_commit": "9ef28fba5b4d6d0168237c9c005a550e6dc27d81"
+    },
+    "java-mockito-3129": {
+      "repository": "mockito/mockito",
+      "base_commit": "edc624371009ce981bbc11b7d125ff4e359cff7e"
+    },
+    "java-jackson-core-183": {
+      "repository": "FasterXML/jackson-core",
+      "base_commit": "ac6d8e22847c19b2695cbd7d1f418e07a9a3dbb2"
+    },
+    "java-gson-1093": {
+      "repository": "google/gson",
+      "base_commit": "0aaef0fd1bb1b9729543dc40168adfb829eb75a4"
+    },
+    "java-jib-4144": {
+      "repository": "GoogleContainerTools/jib",
+      "base_commit": "8df72a1ab4d60cf4e5800963c787448e1b9c71b3"
+    },
+    "java-jackson-databind-3666": {
+      "repository": "FasterXML/jackson-databind",
+      "base_commit": "960b91c981fed3ea3ce9901e31954b76809ead2f"
+    },
+    "java-logstash-16579": {
+      "repository": "elastic/logstash",
+      "base_commit": "2866bf9e3cacf294508154869ac5a17ed73ea027"
+    }
+  },
+  "source_benchmarks": [
+    "Multi-SWE-bench_mini",
+    "SWE-bench_Lite"
+  ],
+  "provenance": "6 Python tasks sourced from princeton-nlp/SWE-bench_Lite (real problem_statement, verified FAIL_TO_PASS/PASS_TO_PASS test identifiers from the benchmark's own harness). 6 Java tasks sourced from ByteDance-Seed/Multi-SWE-bench_mini (real issue text from resolved_issues[].body; that dataset's OWN Python subset was found to have its issue text scrubbed to a placeholder string in this mirror and was NOT used for that reason -- Python tasks came from SWE-bench_Lite instead). Explicit/implicit/behavioral-constraint ground truth was hand-authored by reading each task's real issue text, gold patch, and hidden test patch, analogous to Track 1's held-out mission ground-truth authoring (experiments/economic_agent/2d_selective_memory/data/heldout_review.md). environment_setup/test_command strings are best-effort constructions from each project's documented build tool and the dataset's verified test identifiers -- NOT independently executed in Phase 1; the FAIL_TO_PASS/PASS_TO_PASS test identifiers are the authoritative, dataset-verified ground truth, and Phase 2 sandbox construction must verify exact invocation syntax before relying on these command strings.",
+  "files": {
+    "tasks_visible": "tasks/tasks_visible.json",
+    "tasks_full": "tasks/tasks_full.json (evaluator-only; never read by acting-agent prompt construction)"
+  },
+  "immutability_note": "After this freeze, task wording and ground truth may not change based on any experimental result. A genuine error discovered later must be documented and versioned, never silently edited in place."
+}

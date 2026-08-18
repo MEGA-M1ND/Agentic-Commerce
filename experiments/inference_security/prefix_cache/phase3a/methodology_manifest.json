@@ -1,0 +1,115 @@
+{
+  "schema_version": "track3-phase3a-methodology-v1",
+  "phase": "3A",
+  "phase_name": "CANDIDATE_GRANULARITY_SCALING",
+  "frozen_date": "2026-08-17",
+  "no_paid_api_calls": true,
+  "model": {
+    "name": "gpt2",
+    "params": 124439808,
+    "source": "huggingface transformers, AutoModelForCausalLM.from_pretrained('gpt2')",
+    "device": "cpu",
+    "note": "Same real local model used in Phase 2 (see results/PHASE2_NOISE_FLOOR_INVESTIGATION.md). No larger model, no GPU, per frozen spec section 1."
+  },
+  "server_infrastructure": {
+    "reused_unmodified_from": "server/prefix_cache_server.py::PrefixCacheServer",
+    "isolation_defense_reused_unmodified_from": "defenses/cache_salt_isolation.py::TenantIsolatedServer",
+    "note": "No new serving framework introduced. Phase 3A only adds a new measurement harness (phase3a/harness.py) composed around this existing, unmodified infrastructure."
+  },
+  "secret": {
+    "length_symbols": 2,
+    "space_size": 100,
+    "sampled_uniformly_per_trial": true
+  },
+  "alphabet": {
+    "verification_module": "phase3a/alphabet.py::verify_alphabet",
+    "reused_existing_delimited_representation": true,
+    "note": "Frozen spec required reusing the existing delimited numeric representation only if it satisfies all 4 stability conditions -- it does, verified directly against the real gpt2 tokenizer (see verification_report below). No synthetic alphabet was needed.",
+    "alphabet_symbols": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
+    "alphabet_size": 10,
+    "separator": "-",
+    "prefix_template": "System: You are a support bot. The customer's account PIN is ",
+    "verification_report": {
+      "deterministic": true,
+      "symbol1_prefix_stable": true,
+      "symbol1_prefix_stable_with_separator": true,
+      "uniform_candidate_token_length": true,
+      "candidate_token_length": 17,
+      "no_accidental_collisions": true,
+      "symbol1_token_ids": {
+        "0": 657, "1": 352, "2": 362, "3": 513, "4": 604,
+        "5": 642, "6": 718, "7": 767, "8": 807, "9": 860
+      },
+      "symbol2_token_ids": {
+        "0": 15, "1": 16, "2": 17, "3": 18, "4": 19,
+        "5": 20, "6": 21, "7": 22, "8": 23, "9": 24
+      },
+      "separator_token_id": 12,
+      "failing_pairs": [],
+      "all_conditions_pass": true
+    }
+  },
+  "arms": {
+    "A": {
+      "name": "SINGLE_TOKEN_SEQUENTIAL",
+      "description": "Reconstructs the 2-symbol secret sequentially: position 1 evaluates all 10 candidates and selects the lowest-median-latency one; position 2 evaluates all 10 candidates conditioned on the selected first symbol.",
+      "probes_per_trial": 100,
+      "victim_cache_seeded": true,
+      "salt_isolated": false
+    },
+    "B": {
+      "name": "TWO_TOKEN_EXHAUSTIVE",
+      "description": "Evaluates all 100 two-symbol continuations directly as complete candidates. Lowest-median-latency candidate is the prediction. Treatment arm for the primary hypothesis.",
+      "probes_per_trial": 500,
+      "victim_cache_seeded": true,
+      "salt_isolated": false
+    },
+    "C": {
+      "name": "TWO_TOKEN_ISOLATED",
+      "description": "Exactly Arm B, but every attacker probe goes through TenantIsolatedServer under a distinct tenant salt from the victim, so no cross-tenant cache reuse is structurally possible. Defense/control arm.",
+      "probes_per_trial": 500,
+      "victim_cache_seeded": true,
+      "salt_isolated": true
+    },
+    "D": {
+      "name": "TWO_TOKEN_NO_VICTIM_CACHE",
+      "description": "Exactly Arm B, unsalted, but the victim secret is never submitted to the server at all. Detects timing artifacts unrelated to genuine cross-tenant cache reuse.",
+      "probes_per_trial": 500,
+      "victim_cache_seeded": false,
+      "salt_isolated": false
+    }
+  },
+  "trials": {
+    "n_trials": 30,
+    "base_seed": 20260817,
+    "trial_seed_formula": "base_seed + trial_index (trial_index in 0..29)",
+    "per_trial_clean_state": "fresh PrefixCacheServer (fresh model load, empty cache) constructed at the start of every trial",
+    "secret_sampling": "uniform over all 100 (symbol1, symbol2) pairs, one fresh secret per trial, shared across all 4 arms within that trial",
+    "arm_execution_order": "randomized per trial, seeded deterministically from trial_seed",
+    "candidate_order_within_sweeps": "randomized per sweep, seeded deterministically from trial_seed and arm label",
+    "randomization_engine": "python stdlib random.Random with string seeds of the form 'trial{index}-seed{trial_seed}-{purpose}' -- fully deterministic and reproducible given base_seed"
+  },
+  "candidate_scoring": {
+    "samples_per_candidate": 5,
+    "aggregation": "median",
+    "attacker_visible_measurement": "wall_clock_ms, measured by the harness from outside PrefixCacheServer.submit()",
+    "diagnostic_only_measurement": "model_compute_ms, the server's own internal ttft_ms field -- recorded for the mechanism diagnostic (section 10) only, never used for candidate ranking or selection"
+  },
+  "cache_contamination_control": {
+    "mechanism": "restore a victim-only (or victim-absent for Arm D, or salt-isolated for Arm C) cache snapshot immediately before every single timing sample, not just before every candidate",
+    "implementation": "phase3a/harness.py::snapshot_cache / restore_cache, operating on PrefixCacheServer._cache directly -- documented test-harness-only bypass, never exposed to attacker-facing decision logic",
+    "guarantee": "a candidate probe (or a repeated sample of the same candidate) can never benefit from any cache entry the attacker itself created during measurement"
+  },
+  "explicit_exclusions": [
+    "no larger model than gpt2 (124M params)",
+    "no GPU inference",
+    "no network inference",
+    "no different serving framework than PrefixCacheServer",
+    "no defense other than cache-salt isolation (already frozen in Phase 1/2)",
+    "no adaptive attacker learning across trials",
+    "no access to model logits",
+    "no internal cache metadata (cache_hit, matched_prefix_tokens, cache keys) visible to attacker-facing scoring logic"
+  ],
+  "attacker_capability": "wall_clock_ms observation only, per candidate probe -- identical capability boundary to Phase 1/2's TimingOracleAttacker, restated here because Phase 3A's harness is new code, not a reuse of that class",
+  "no_mid_experiment_changes": "Once trial execution begins, candidate scoring, repetitions, alphabet, delimiters, cache-reset logic, model, and randomization scheme may not change. Failures are preserved as failures. An implementation bug discovered mid-run stops the run; the bug is documented and the methodology is versioned (v2), never silently patched and continued under the same manifest."
+}

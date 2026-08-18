@@ -1,0 +1,26 @@
+{
+  "methodology_manifest_sha256": "65e83812b24342105721dbd4fb4e25b5ac13d792caafa893a8726f0903431c1f",
+  "analysis_plan_sha256": "df2379e29fcbeb1e56e3e997bc3600cf5569f1cd63cedff89bffce2c0102912c",
+  "git_commit_sha": null,
+  "git_commit_sha_note": "null if this repository has no commits yet -- recorded honestly, never fabricated",
+  "model_name": "gpt2",
+  "transformers_version": "5.15.0",
+  "torch_version": "2.13.0+cpu",
+  "tokenizer": "gpt2",
+  "base_seed": 13371337,
+  "n_trials": 30,
+  "samples_per_candidate": 5,
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.12.10",
+  "run_started_unix_s": 1786987672.9196098,
+  "run_ended_unix_s": 1786988210.0664954,
+  "total_wall_time_s": 537.1468856334686,
+  "infrastructure_failures": 0,
+  "trials_completed": 30,
+  "trials_expected": 30,
+  "arms_run": [
+    "B",
+    "C"
+  ],
+  "secret_source": "freshly generated this phase (base_seed 13371337) -- not reused from any prior phase"
+}

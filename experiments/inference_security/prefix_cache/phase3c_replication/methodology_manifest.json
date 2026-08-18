@@ -1,0 +1,98 @@
+{
+  "schema_version": "track3-phase3c-replication-methodology-v1",
+  "phase": "3C-R",
+  "phase_name": "ANCHORED_PROBE_REPLICATION",
+  "frozen_date": "2026-08-17",
+  "no_paid_api_calls": true,
+  "not_a_new_attack_phase": "This phase adds no new probe construction, no new attack logic, and no new statistical machinery. It is a confirmatory replication of the single most surprising secondary result from Phase 3C (the Arm B vs Arm C ordering) on a fresh, independently-seeded sample. Every measurement/scoring function is imported unmodified from phase3c.harness and phase3c.probe_construction.",
+  "research_question": "Does the Phase 3C performance gap between HISTORICAL_ANCHORED_PER_SAMPLE (Arm B, varying deterministic nonce) and FIXED_ANCHOR_PER_SAMPLE (Arm C, constant anchor) reproduce on a fresh independent sample of secrets, candidate orderings, and nonce values?",
+  "explicit_non_goals": [
+    "Do not explain the mechanism behind Phase 3C's Arm C inversion.",
+    "Do not tune either arm's probe construction.",
+    "Do not add new probe constructions.",
+    "Do not change Arm B based on the Phase 3C result.",
+    "Do not repeatedly inspect intermediate accuracy and adjust anything before the frozen 30-trial run."
+  ],
+  "model": {
+    "name": "gpt2",
+    "params": 124439808,
+    "device": "cpu",
+    "note": "Identical to Phase 3A/3B/3C's model."
+  },
+  "reused_from_phase3c_unmodified": [
+    "phase3c/harness.py::run_arm (the entire measurement/scoring path: sequential 2-position sweep, PER_SAMPLE_RESTORE before every timing sample, median-of-5 aggregation, argmin candidate selection, true-candidate-rank computation)",
+    "phase3c/harness.py::ArmResult (result dataclass shape)",
+    "phase3c/probe_construction.py::historical_anchored_probe, fixed_anchored_probe, deterministic_historical_nonce, FIXED_ANCHOR, CONSTRUCTORS, CONSTRUCTOR_NAMES (byte-for-byte identical probe constructions)",
+    "phase3c/statistics.py (re-exported unmodified via phase3c_replication/statistics.py) -- the corrected McNemar (originally Phase 3B's fix), Cohen's d, overlap_rate",
+    "phase3a/alphabet.py (ALPHABET, MODEL_NAME)",
+    "phase3a/harness.py::sample_secret, snapshot_cache, restore_cache, victim_prompt (the last two transitively, via run_arm)",
+    "server/prefix_cache_server.py::PrefixCacheServer, unmodified"
+  ],
+  "what_this_phase_adds": [
+    "phase3c_replication/harness.py::run_trial -- ONLY the trial-orchestration layer: fresh secret sampling, fresh candidate-order sampling, fresh arm-order sampling, all seeded from a 'phase3c-replication-' namespaced string distinct from Phase 3A/3B/3C's own seed-string namespaces."
+  ],
+  "arms": {
+    "B": {
+      "name": "HISTORICAL_ANCHORED_PER_SAMPLE",
+      "role": "primary treatment arm, reproduced exactly from Phase 3C",
+      "probe_construction": "identical to Phase 3C Arm B: bare candidate text + trailing deterministic nonce (newline + 8 lowercase hex chars derived from base_seed/trial_index/position/candidate/sample_index via random.Random)"
+    },
+    "C": {
+      "name": "FIXED_ANCHOR_PER_SAMPLE",
+      "role": "secondary/optional arm in Phase 3C, PRIMARY comparison target in this phase, reproduced exactly",
+      "probe_construction": "identical to Phase 3C Arm C: bare candidate text + constant string '\\n~END~'"
+    },
+    "excluded": {
+      "A": "BARE_PER_SAMPLE deliberately excluded per the frozen spec -- Arm A's near-total ceiling is already established beyond reasonable doubt by Phase 3B (30/30) and Phase 3C (30/30); this phase tests only the surprising B-vs-C secondary ordering, not the primary bare-vs-anchored effect."
+    }
+  },
+  "cache_policy": "PER_SAMPLE_RESTORE exclusively, for both arms, identical to Phase 3C -- reset discipline is not compared or varied in this phase.",
+  "tokenizer_validation": {
+    "performed_before_freeze": true,
+    "method": "phase3c/probe_construction.py::verify_probe_construction, re-run with THIS phase's own base_seed (13371337) rather than Phase 3C's 77777700",
+    "result_file": "results/phase3c_replication/tokenizer_validation.json",
+    "result": "all_conditions_pass: true, zero failing_cases -- construction (algorithm, format, prefix-stability, no-collision, no-length-correlation guarantees) matches Phase 3C exactly.",
+    "disclosed_difference_from_phase3c": "historical_post_candidate_token_counts_range is (4,8) at position 1 (matches Phase 3C exactly) and (5,9) at position 2 (Phase 3C: (4,8)) -- this is an EXPECTED, DISCLOSED consequence of using a different base_seed (different nonce hex content drawn), not a construction deviation. The construction function, format, and every invariant it must satisfy are byte-for-byte identical to Phase 3C (same imported function, zero modification). A genuinely independent replication necessarily draws different nonce values; if the range had come out identical that would itself be suspicious.",
+    "stop_condition_note": "Per the frozen spec's instruction to stop and document if anything differs: the above range difference was inspected and judged to be the expected consequence of fresh nonce sampling, not evidence of a construction bug. verify_probe_construction's own pass/fail logic (prefix-stability, always-adds-tokens, uniform-fixed-length, no-length-correlation, no-collision) is unaffected by this range difference and reports all_conditions_pass=true. Execution proceeded."
+  },
+  "independent_trial_generation": {
+    "n_trials": 30,
+    "base_seed": 13371337,
+    "base_seed_choice_note": "Arbitrarily chosen, fixed before any trial execution or measurement. Deliberately distinct from every prior Track 3 phase's seed space (Phase 3A: 20260817, Phase 3B: 88888880, Phase 3C: 77777700) so this phase's randomness stream cannot coincide with theirs at any trial index.",
+    "secret_and_order_source": "FRESHLY GENERATED for this phase -- NOT reused from Phase 3B or Phase 3C's frozen trial data (unlike Phase 3C itself, which deliberately reused Phase 3B's secrets). This is the frozen spec's explicit 'Independent trial requirement': reusing prior secrets would not test whether the Arm B/C gap reproduces on a genuinely new sample.",
+    "generation_method": "phase3c_replication/harness.py::run_trial -- secret via phase3a.harness.sample_secret seeded 'phase3c-replication-trial{i}-seed{base_seed+i}-secret'; pos1_order/pos2_order via ALPHABET shuffles seeded analogously; arm execution order (B, C only) shuffled per trial.",
+    "per_trial_clean_state": "fresh PrefixCacheServer (fresh model load, empty cache) constructed at the start of every trial, exactly as Phase 3A/3B/3C did.",
+    "seed_frozen_before_measurement": true,
+    "no_seed_search": "Only base_seed=13371337 was ever used to generate trial data. No alternative seeds were inspected or discarded."
+  },
+  "measurement": {
+    "samples_per_candidate": 5,
+    "aggregation": "median",
+    "attacker_visible_measurement": "wall_clock_ms, measured by the harness from outside PrefixCacheServer.submit() -- identical to Phase 3A/3B/3C",
+    "diagnostic_only_measurement": "model_compute_ms (server's internal ttft_ms), cache_size_before/cache_size_after, and (computed post-hoc during analysis, never during measurement or candidate selection) anchor_token_length per probe -- never used for candidate ranking or selection"
+  },
+  "primary_endpoint": "per-token extraction accuracy (Historical Anchored minus Fixed Anchor), matching Phase 3C's own primary-endpoint choice",
+  "primary_comparison": "Arm B (HISTORICAL_ANCHORED_PER_SAMPLE) vs Arm C (FIXED_ANCHOR_PER_SAMPLE), paired per-token outcomes",
+  "statistics_reused_unmodified": [
+    "phase3b/statistics.py::mcnemar_exact -- the CORRECTED implementation. Phase 3A's buggy mcnemar_exact is never imported or used anywhere in this phase (enforced by a dedicated regression test, mirroring Phase 3C's own).",
+    "phase3a/statistics.py (paired_bootstrap_diff, binomial_test_vs_chance, holm_correction, exact_binomial_sf)",
+    "phase3c/statistics.py::cohens_d, overlap_rate"
+  ],
+  "matched_prefix_diagnostic": {
+    "availability_note": "matched_prefix_tokens is a ground-truth field on PrefixCacheServer's RequestResult that is intentionally NEVER exposed to attacker-facing candidate-selection logic anywhere in Track 3 (a standing invariant since Phase 1, re-verified by this phase's own tests). No 'number of fresh tokens computed' field exists in PrefixCacheServer's public API either. cache_size_before/cache_size_after (already recorded by phase3c.harness.ProbeRecord, reused unmodified here) are the closest existing length-only diagnostic, consistent with Phase 3A/3B/3C's own precedent -- reported as a diagnostic field, never read by candidate-selection code."
+  },
+  "explicit_exclusions": [
+    "no larger model than gpt2 (124M params)",
+    "no GPU inference",
+    "no network inference",
+    "no reset-discipline comparison (fixed at PER_SAMPLE_RESTORE for both arms)",
+    "no defense arm",
+    "no adaptive attacker learning across trials",
+    "no access to model logits",
+    "no internal cache metadata (cache_hit, matched_prefix_tokens) visible to candidate-selection logic",
+    "no real/unconstrained system randomness (secrets.token_hex, random.random(), os.urandom) anywhere in the frozen 30-trial measurement path",
+    "no reuse of Phase 3B or Phase 3C trial secrets/orders",
+    "no tuning of either arm's probe construction based on observed results"
+  ],
+  "no_mid_experiment_changes": "Once trial execution begins, candidate scoring, repetitions, alphabet, anchor construction, cache-reset logic, model, candidate ordering, and randomization scheme may not change. No repeated accuracy inspection or seed search. If an implementation bug is discovered mid-run that invalidates the experiment, execution stops, the bug is documented, and the methodology is versioned -- never silently patched and continued under the same manifest."
+}

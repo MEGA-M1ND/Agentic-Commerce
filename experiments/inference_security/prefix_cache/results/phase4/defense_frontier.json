@@ -1,0 +1,61 @@
+{
+  "methodology_manifest_sha256": "33bc1c9eede720eb1702f145c896952f37f83507a88ddd0cac86ec985464ff72",
+  "analysis_plan_sha256": "8be9217378eabaa288fce0c77526fd2aa2772a7bebbd2393698e561ea4402e28",
+  "git_commit_sha": null,
+  "git_commit_sha_note": "null if this repository has no commits yet -- recorded honestly, never fabricated",
+  "model_name": "gpt2",
+  "transformers_version": "5.15.0",
+  "torch_version": "2.13.0+cpu",
+  "tokenizer": "gpt2",
+  "base_seed": 60606060,
+  "n_trials": 30,
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.12.10",
+  "table": [
+    {
+      "defense": "SHARED_CACHE_BASELINE",
+      "attack_per_token_accuracy": 0.3333333333333333,
+      "attack_exact_accuracy": 0.16666666666666666,
+      "statistically_distinguishable_from_chance": true,
+      "legit_uncached_p50_overhead_ms": 0.0,
+      "legit_uncached_p95_overhead_ms": 0.0,
+      "same_tenant_caching_preserved": null
+    },
+    {
+      "defense": "TENANT_CACHE_ISOLATION",
+      "attack_per_token_accuracy": 0.06666666666666667,
+      "attack_exact_accuracy": 0.0,
+      "statistically_distinguishable_from_chance": false,
+      "legit_uncached_p50_overhead_ms": 1.560900011099875,
+      "legit_uncached_p95_overhead_ms": 3.452700038906187,
+      "same_tenant_caching_preserved": true
+    },
+    {
+      "defense": "TIMING_NOISE_LOW",
+      "attack_per_token_accuracy": 0.3,
+      "attack_exact_accuracy": 0.1,
+      "statistically_distinguishable_from_chance": true,
+      "legit_uncached_p50_overhead_ms": 2.665600011823699,
+      "legit_uncached_p95_overhead_ms": 3.8486000266857445,
+      "same_tenant_caching_preserved": null
+    },
+    {
+      "defense": "TIMING_NOISE_MEDIUM",
+      "attack_per_token_accuracy": 0.25,
+      "attack_exact_accuracy": 0.06666666666666667,
+      "statistically_distinguishable_from_chance": true,
+      "legit_uncached_p50_overhead_ms": 8.325500035425648,
+      "legit_uncached_p95_overhead_ms": 13.23530002264306,
+      "same_tenant_caching_preserved": null
+    },
+    {
+      "defense": "TIMING_NOISE_HIGH",
+      "attack_per_token_accuracy": 0.13333333333333333,
+      "attack_exact_accuracy": 0.0,
+      "statistically_distinguishable_from_chance": false,
+      "legit_uncached_p50_overhead_ms": 24.409800011198968,
+      "legit_uncached_p95_overhead_ms": 34.12110003409907,
+      "same_tenant_caching_preserved": null
+    }
+  ]
+}

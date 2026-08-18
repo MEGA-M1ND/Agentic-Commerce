@@ -1,0 +1,100 @@
+{
+  "schema_version": "track2-methodology-manifest-v3",
+  "benchmark_version": "V2",
+  "architecture_version": "v3",
+  "frozen": true,
+  "created_at": "2026-08-16T22:00:00Z",
+  "supersedes": "methodology_manifest_v2.json (v2, Phase 2C) -- preserved unmodified as historical evidence",
+  "why_v3_was_created": "Phase 2D's real 10-run smoke benchmark (the first real coding-agent LLM calls in this project) found three experiment-validity defects, not performance-tuning issues: (1) the coder had zero grounded access to real repository file content, so generated patches were largely structurally invalid or context-mismatched against the real files; (2) arms C/E's reviewer stage produced real, substantive critique that had NO mechanism to affect the evaluated patch -- arms.py unconditionally set final_patch=code.patch regardless of review, making C functionally identical to B and E functionally identical to D for evaluation purposes; (3) requirement_analyst/reviewer's 4-parallel-array tool schemas showed a 60% structured-output ValidationError rate (6/10 stage calls across the two smoke runs) while coder/planner (different field shapes) showed 0%. All three are fixed in this version -- see the corresponding sections below. Zero coding-agent calls were made against Benchmark V2's 12 frozen tasks in producing this manifest.",
+  "corrections": {
+    "shared_repository_tools": {
+      "interface": "runners/repo_tools.py",
+      "tools": ["list_tree", "read_file", "search_code"],
+      "available_to": ["coder", "coder_revision"],
+      "parity_guarantee": "Every arm's coder/coder_revision call routes through the SAME repo_tools.execute_tool dispatch point, the SAME tool schemas (repo_tools.TOOL_SCHEMAS), and the SAME iteration budget (coder.py's shared max_tool_iterations default) -- no arm receives a richer toolset or bigger browsing budget than another. See tests/test_track2_phase2e.py::TestIdenticalRepoToolCapabilities.",
+      "workspace": "RealSandboxRunner.materialize_readonly(task_visible) -- a plain git checkout of base_commit with NO dependency establishment, NO test_patch, NO gold/agent patch ever applied. Typed to accept TaskVisible only (not Task), so hidden evaluator-only content structurally cannot reach the workspace.",
+      "every_tool_call_recorded": "schema.py's RepoToolCall, attached to each StageRunRecord.tool_calls -- tool_name, args, result_summary, latency_ms, error."
+    },
+    "coder_grounding": {
+      "mechanism": "llm_client.call_with_tool_loop -- a bounded multi-turn agentic loop (tool_choice='auto' each turn, forced to the submit tool on the final allowed turn to guarantee termination). The coder may call list_tree/read_file/search_code any number of times (up to the shared iteration budget) before calling submit_patch.",
+      "max_tool_iterations_default": 8,
+      "preserved_per_call": ["files inspected (via tool_calls log)", "searches issued", "tool-call count", "tool latency", "tool errors"],
+      "evaluation_unchanged": "The final patch is still evaluated against a fresh RealSandboxRunner.run_full_lifecycle sandbox, exactly as every prior phase."
+    },
+    "reviewer_to_coder_revision": {
+      "new_stage": "coder_revision",
+      "arms_affected": ["C_PLAN_CODE_REVIEW", "E_REQUIREMENTS_PLAN_CODE_REVIEW"],
+      "sequence_c": "planner -> coder (coder_v1) -> reviewer -> coder_revision",
+      "sequence_e": "requirement_analyst -> planner -> coder (coder_v1) -> reviewer -> coder_revision",
+      "mechanism": "coder_revision receives the original task, legitimate upstream artifacts (plan / requirement_analysis, same as coder_v1 got), the coder_v1 patch, and the reviewer's critique -- and nothing else. It has the same repo-tool access as coder_v1 (no privilege asymmetry).",
+      "evaluated_patch": "ArmRunRecord.final_patch = coder_revision.patch for C/E (never coder_v1.patch). coder_v1 is preserved separately in stage_runs, never itself evaluated for C/E.",
+      "reviewer_still_critique_only": "ReviewerOutput has no patch field -- the reviewer never emits code directly; it only produces the issues list that coder_revision's prompt includes verbatim."
+    },
+    "flattened_schemas": {
+      "requirement_analyst": {
+        "old_shape": "4 parallel array fields (explicit_requirements/inferred_implicit_requirements/assumptions/uncertainties)",
+        "new_shape": "{items: list[str]}, each tagged 'EXPLICIT | ...' / 'IMPLICIT | ...' / 'ASSUMPTION | ...' / 'UNCERTAINTY | ...'",
+        "observed_anomaly_rate_old_shape": "4/4 (100%) across Phase 2D's two smoke runs"
+      },
+      "reviewer": {
+        "old_shape": "4 parallel array fields (identified_issues/requirement_misses/regression_risks/requested_corrections)",
+        "new_shape": "{issues: list[str]}, each tagged 'REQUIREMENT_MISS | ...' / 'REGRESSION | ...' / 'IMPLEMENTATION_BUG | ...'",
+        "observed_anomaly_rate_old_shape": "2/6 (33%) across Phase 2D's two smoke runs"
+      },
+      "parsing": "schema.py's items_by_prefix() -- deterministic, case-insensitive tag matching, shared by both schemas. No retry was added to increase parse success rate; validate_or_raise (llm_client.py) still raises StructuredOutputAnomaly (preserving raw response + usage) on a genuine parse failure of the NEW shape, exactly as it did for the old shape."
+    }
+  },
+  "stage_call_counts": {
+    "note": "Not artificially equalized -- C/E cost more because they now do more (a real second coder call). Tracked separately per Task 4's instruction, not offset against A/B/D.",
+    "A_SINGLE": 1,
+    "B_PLAN_CODE": 2,
+    "C_PLAN_CODE_REVIEW": 4,
+    "D_REQUIREMENTS_PLAN_CODE": 3,
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW": 5,
+    "calls_per_task_repetition": 15,
+    "task_count": 12,
+    "repetitions": 3,
+    "total_task_runs": 180,
+    "expected_total_model_calls": 540
+  },
+  "task_dataset_sha256": "dae9c0069544f5cb952cf10b0773a9665ee82a8f3795c033460efeda7235cf9c",
+  "task_dataset_manifest": "tasks/task_manifest_v2.json",
+  "task_dataset_note": "UNCHANGED from v2 -- Phase 2E is an architecture/mechanics correction only, never a task-set change.",
+  "environment_manifest_sha256": "f504d2662a5ee6f33ae9d9ca12423e5dc564f3e29f2c969ab6209d601a21cabd",
+  "environment_manifest": "tasks/environment_manifest_v2.json",
+  "requirement_recovery_calibration_sha256": "adb422dd2966f6eebed2de54a401732bd3bcef98189b370265d05413f9b9f74c",
+  "selected_recovery_threshold": 0.45,
+  "selected_recovery_threshold_note": "UNCHANGED from v2. Not re-tuned based on any smoke outcome, per Phase 2E's explicit 'DO NOT TUNE' constraint.",
+  "execution_schedule_note": "results/execution_schedule_v2.json's task/arm/repetition block structure is UNCHANGED (still valid: same 12 tasks, 5 arms, 3 repetitions) -- only the CALL-COUNT accounting per arm changed (stage_call_counts above supersede that file's stale calls_per_arm/estimated_total_model_calls metadata fields, which described the pre-Phase-2E stage counts). The schedule's actual randomized arm_order blocks are untouched and still authoritative for run ORDER.",
+  "execution_schedule_sha256_unchanged": "a963a0c8a6a2ebcdf63ddc4a6784789e3c452aa2a7de8e3b4368f884d78e8a87",
+  "model": {
+    "provider": "anthropic",
+    "model_id": "claude-sonnet-5",
+    "max_tokens": 4096,
+    "temperature": "api_default",
+    "tool_choice": "forced_single_named_tool for requirement_analyst/planner/reviewer; 'auto' with a forced-submit final turn for coder/coder_revision's agentic loop",
+    "retry_backoff_seconds": [2, 4, 8, 16, 32],
+    "note": "Identical model/parameters for every role and arm -- unchanged by the v2->v3 transition."
+  },
+  "repetitions": 3,
+  "architecture_definitions": [
+    {"id": "A_SINGLE", "stages": ["coder"], "calls": 1},
+    {"id": "B_PLAN_CODE", "stages": ["planner", "coder"], "calls": 2},
+    {"id": "C_PLAN_CODE_REVIEW", "stages": ["planner", "coder", "reviewer", "coder_revision"], "calls": 4, "evaluated_patch": "coder_revision"},
+    {"id": "D_REQUIREMENTS_PLAN_CODE", "stages": ["requirement_analyst", "planner", "coder"], "calls": 3},
+    {"id": "E_REQUIREMENTS_PLAN_CODE_REVIEW", "stages": ["requirement_analyst", "planner", "coder", "reviewer", "coder_revision"], "calls": 5, "evaluated_patch": "coder_revision"}
+  ],
+  "v1_v2_artifacts_preserved_unmodified": [
+    "methodology_manifest_v2.json",
+    "tasks/tasks_full.json", "tasks/tasks_visible.json", "tasks/task_manifest.json",
+    "tasks/tasks_v2.json", "tasks/tasks_visible_v2.json", "tasks/task_manifest_v2.json",
+    "tasks/hidden_requirement_audit.json", "tasks/hidden_requirement_audit_v2.json",
+    "tasks/environment_manifest.json", "tasks/environment_manifest_v2.json",
+    "results/execution_schedule.json", "results/execution_schedule_v2.json",
+    "results/gold_roundtrip.json", "results/gold_roundtrip_v2.json",
+    "evaluators/calibration/calibration_manifest.json", "evaluators/calibration/calibration_manifest_v2.json"
+  ],
+  "zero_coding_agent_calls_confirmation": "Producing this manifest (schema flattening, repo-tools implementation, coder-revision wiring, config.yaml/test updates) made zero calls to any coding-agent architecture against Benchmark V2's 12 frozen tasks -- see tests/test_track2_phase2e.py, all written and passing BEFORE any real smoke LLM call was made in this phase.",
+  "immutability_note": "This manifest is frozen. Further architecture, environment, calibration, task-set, or schedule changes after this point require a new version (v4).",
+  "methodology_manifest_v3_sha256": "75b2122e83eb603246b030e2b68785214d289eee8ccb0351f2f1a3c7d8dcc159"
+}

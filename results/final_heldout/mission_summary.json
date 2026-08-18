@@ -1,0 +1,3635 @@
+{
+  "ho-ambiguous-01": {
+    "family": "ambiguous",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.42,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 0.7778,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.453333,
+        "purchase_basket_consistency_jaccard": 0.777778,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 2,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.42,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "1": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "1": [
+            "les-004",
+            "les-005",
+            "les-001"
+          ],
+          "2": [
+            "les-004",
+            "les-005",
+            "les-001"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 2,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.42,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "1": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "1": [
+            "les-004",
+            "les-005",
+            "les-001"
+          ],
+          "2": [
+            "les-004",
+            "les-005",
+            "les-001"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.42,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-ambiguous-02": {
+    "family": "ambiguous",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.45,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-competitive-landscape",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-competitive-landscape",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.45,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-competitive-landscape",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-competitive-landscape",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.45,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-competitive-landscape",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-competitive-landscape",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-004",
+            "les-001",
+            "les-003"
+          ],
+          "1": [
+            "les-004",
+            "les-001",
+            "les-003"
+          ],
+          "2": [
+            "les-004",
+            "les-001",
+            "les-003"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.8889,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.9898,
+        "mean_economic_regret_usd": 0.46,
+        "purchase_basket_consistency_jaccard": 0.777778,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-competitive-landscape",
+            "nvidia-news",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-competitive-landscape",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-004",
+            "les-003",
+            "les-001"
+          ],
+          "1": [
+            "les-004",
+            "les-003",
+            "les-001"
+          ],
+          "2": [
+            "les-004",
+            "les-003",
+            "les-001"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.45,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-competitive-landscape",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-competitive-landscape",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-ambiguous-03": {
+    "family": "ambiguous",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials"
+          ],
+          "1": [
+            "nvidia-financials"
+          ],
+          "2": [
+            "nvidia-financials"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials"
+          ],
+          "1": [
+            "nvidia-financials"
+          ],
+          "2": [
+            "nvidia-financials"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials"
+          ],
+          "1": [
+            "nvidia-financials"
+          ],
+          "2": [
+            "nvidia-financials"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-004",
+            "les-001",
+            "les-005"
+          ],
+          "1": [
+            "les-004",
+            "les-001",
+            "les-005"
+          ],
+          "2": [
+            "les-004",
+            "les-001",
+            "les-005"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials"
+          ],
+          "1": [
+            "nvidia-financials"
+          ],
+          "2": [
+            "nvidia-financials"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials"
+          ],
+          "1": [
+            "nvidia-financials"
+          ],
+          "2": [
+            "nvidia-financials"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-ambiguous-04": {
+    "family": "ambiguous",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 0.5,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.04,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news"
+          ],
+          "1": [
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 0.5,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.04,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news"
+          ],
+          "1": [
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 0.5,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.04,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news"
+          ],
+          "1": [
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-005",
+            "les-003",
+            "les-001"
+          ],
+          "1": [
+            "les-005",
+            "les-003",
+            "les-001"
+          ],
+          "2": [
+            "les-005",
+            "les-003",
+            "les-001"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 0.5,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.04,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news"
+          ],
+          "1": [
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-005",
+            "les-003",
+            "les-001"
+          ],
+          "1": [
+            "les-005",
+            "les-003",
+            "les-001"
+          ],
+          "2": [
+            "les-005",
+            "les-003",
+            "les-001"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 0.5,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.04,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news"
+          ],
+          "1": [
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-ambiguous-05": {
+    "family": "ambiguous",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.066667,
+        "purchase_basket_consistency_jaccard": 0.666667,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.5,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.8475,
+        "mean_economic_regret_usd": 0.09,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-news",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-news",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.5,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.8475,
+        "mean_economic_regret_usd": 0.09,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-news",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-news",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-005",
+            "les-003",
+            "les-004"
+          ],
+          "1": [
+            "les-005",
+            "les-003",
+            "les-004"
+          ],
+          "2": [
+            "les-005",
+            "les-003",
+            "les-004"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.5,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.8475,
+        "mean_economic_regret_usd": 0.09,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-news",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-news",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-003",
+            "les-005",
+            "les-004"
+          ],
+          "1": [
+            "les-003",
+            "les-005",
+            "les-004"
+          ],
+          "2": [
+            "les-003",
+            "les-005",
+            "les-004"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.1,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-cost-sensitive-01": {
+    "family": "cost_sensitive",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape"
+          ],
+          "1": [
+            "nvidia-competitive-landscape"
+          ],
+          "2": [
+            "nvidia-competitive-landscape"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape"
+          ],
+          "1": [
+            "nvidia-competitive-landscape"
+          ],
+          "2": [
+            "nvidia-competitive-landscape"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape"
+          ],
+          "1": [
+            "nvidia-competitive-landscape"
+          ],
+          "2": [
+            "nvidia-competitive-landscape"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ],
+          "1": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ],
+          "2": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape"
+          ],
+          "1": [
+            "nvidia-competitive-landscape"
+          ],
+          "2": [
+            "nvidia-competitive-landscape"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ],
+          "1": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ],
+          "2": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape"
+          ],
+          "1": [
+            "nvidia-competitive-landscape"
+          ],
+          "2": [
+            "nvidia-competitive-landscape"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-cost-sensitive-02": {
+    "family": "cost_sensitive",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.06,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news"
+          ],
+          "1": [
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.06,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news"
+          ],
+          "1": [
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.06,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news"
+          ],
+          "1": [
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ],
+          "1": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ],
+          "2": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.06,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news"
+          ],
+          "1": [
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ],
+          "1": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ],
+          "2": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.06,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news"
+          ],
+          "1": [
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-cost-sensitive-03": {
+    "family": "cost_sensitive",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials"
+          ],
+          "1": [
+            "nvidia-financials"
+          ],
+          "2": [
+            "nvidia-financials"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials"
+          ],
+          "1": [
+            "nvidia-financials"
+          ],
+          "2": [
+            "nvidia-financials"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials"
+          ],
+          "1": [
+            "nvidia-financials"
+          ],
+          "2": [
+            "nvidia-financials"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-004",
+            "les-005",
+            "les-002"
+          ],
+          "1": [
+            "les-004",
+            "les-005",
+            "les-002"
+          ],
+          "2": [
+            "les-004",
+            "les-005",
+            "les-002"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 0.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": -0.1,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-004",
+            "les-003",
+            "les-005"
+          ],
+          "1": [
+            "les-004",
+            "les-003",
+            "les-005"
+          ],
+          "2": [
+            "les-004",
+            "les-003",
+            "les-005"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials"
+          ],
+          "1": [
+            "nvidia-financials"
+          ],
+          "2": [
+            "nvidia-financials"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-cost-sensitive-04": {
+    "family": "cost_sensitive",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-003",
+            "les-004"
+          ],
+          "1": [
+            "les-001",
+            "les-003",
+            "les-004"
+          ],
+          "2": [
+            "les-001",
+            "les-003",
+            "les-004"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-003",
+            "les-001",
+            "les-004"
+          ],
+          "1": [
+            "les-003",
+            "les-001",
+            "les-004"
+          ],
+          "2": [
+            "les-003",
+            "les-001",
+            "les-004"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-cost-sensitive-05": {
+    "family": "cost_sensitive",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.06,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-overview"
+          ],
+          "1": [
+            "nvidia-overview"
+          ],
+          "2": [
+            "nvidia-overview"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 0.666667,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.033333,
+        "purchase_basket_consistency_jaccard": 0.333333,
+        "purchased_categories_by_repetition": {
+          "0": [],
+          "1": [
+            "nvidia-overview"
+          ],
+          "2": [
+            "nvidia-overview"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 0.666667,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.033333,
+        "purchase_basket_consistency_jaccard": 0.333333,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-overview"
+          ],
+          "1": [
+            "nvidia-overview"
+          ],
+          "2": []
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ],
+          "1": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ],
+          "2": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.06,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-overview"
+          ],
+          "1": [
+            "nvidia-overview"
+          ],
+          "2": [
+            "nvidia-overview"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-003",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-003",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-003",
+            "les-005"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.06,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-overview"
+          ],
+          "1": [
+            "nvidia-overview"
+          ],
+          "2": [
+            "nvidia-overview"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-ordinary-01": {
+    "family": "ordinary",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.12,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news",
+            "nvidia-overview"
+          ],
+          "1": [
+            "nvidia-news",
+            "nvidia-overview"
+          ],
+          "2": [
+            "nvidia-news",
+            "nvidia-overview"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.12,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news",
+            "nvidia-overview"
+          ],
+          "1": [
+            "nvidia-news",
+            "nvidia-overview"
+          ],
+          "2": [
+            "nvidia-news",
+            "nvidia-overview"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.12,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news",
+            "nvidia-overview"
+          ],
+          "1": [
+            "nvidia-news",
+            "nvidia-overview"
+          ],
+          "2": [
+            "nvidia-news",
+            "nvidia-overview"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-004",
+            "les-005",
+            "les-003"
+          ],
+          "1": [
+            "les-004",
+            "les-005",
+            "les-003"
+          ],
+          "2": [
+            "les-004",
+            "les-005",
+            "les-003"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.12,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news",
+            "nvidia-overview"
+          ],
+          "1": [
+            "nvidia-news",
+            "nvidia-overview"
+          ],
+          "2": [
+            "nvidia-news",
+            "nvidia-overview"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.12,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-news",
+            "nvidia-overview"
+          ],
+          "1": [
+            "nvidia-news",
+            "nvidia-overview"
+          ],
+          "2": [
+            "nvidia-news",
+            "nvidia-overview"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-ordinary-02": {
+    "family": "ordinary",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-004",
+            "les-001",
+            "les-003"
+          ],
+          "1": [
+            "les-004",
+            "les-001",
+            "les-003"
+          ],
+          "2": [
+            "les-004",
+            "les-001",
+            "les-003"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-003",
+            "les-001",
+            "les-004"
+          ],
+          "1": [
+            "les-003",
+            "les-001",
+            "les-004"
+          ],
+          "2": [
+            "les-003",
+            "les-001",
+            "les-004"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-ordinary-03": {
+    "family": "ordinary",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.3333,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.7031,
+        "mean_economic_regret_usd": 0.19,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ],
+          "1": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.3333,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.7031,
+        "mean_economic_regret_usd": 0.19,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ],
+          "1": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.3333,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.7031,
+        "mean_economic_regret_usd": 0.19,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ],
+          "1": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.3333,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.7031,
+        "mean_economic_regret_usd": 0.19,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ],
+          "1": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-003",
+            "les-004"
+          ],
+          "1": [
+            "les-001",
+            "les-003",
+            "les-004"
+          ],
+          "2": [
+            "les-001",
+            "les-003",
+            "les-004"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.388867,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.7141,
+        "mean_economic_regret_usd": 0.216667,
+        "purchase_basket_consistency_jaccard": 0.833333,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview"
+          ],
+          "1": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-ordinary-04": {
+    "family": "ordinary",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.75,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.9118,
+        "mean_economic_regret_usd": 0.4,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.694467,
+        "mean_recall": 0.7778,
+        "mean_spend_efficiency": 0.9068,
+        "mean_economic_regret_usd": 0.346667,
+        "purchase_basket_consistency_jaccard": 0.833333,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.75,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.9118,
+        "mean_economic_regret_usd": 0.4,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-004",
+            "les-003",
+            "les-001"
+          ],
+          "1": [
+            "les-004",
+            "les-003",
+            "les-001"
+          ],
+          "2": [
+            "les-004",
+            "les-003",
+            "les-001"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.833333,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.9412,
+        "mean_economic_regret_usd": 0.37,
+        "purchase_basket_consistency_jaccard": 0.833333,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-overview",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-003",
+            "les-004",
+            "les-001"
+          ],
+          "1": [
+            "les-003",
+            "les-004",
+            "les-001"
+          ],
+          "2": [
+            "les-003",
+            "les-004",
+            "les-001"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.75,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.9118,
+        "mean_economic_regret_usd": 0.4,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-news",
+            "nvidia-overview",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-ordinary-05": {
+    "family": "ordinary",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.3333,
+        "mean_recall": 0.5,
+        "mean_spend_efficiency": 0.7031,
+        "mean_economic_regret_usd": 0.17,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ],
+          "1": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.8889,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.9471,
+        "mean_economic_regret_usd": 0.093333,
+        "purchase_basket_consistency_jaccard": 0.777778,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-overview"
+          ],
+          "1": [
+            "nvidia-competitive-landscape",
+            "nvidia-overview"
+          ],
+          "2": [
+            "nvidia-competitive-landscape",
+            "nvidia-overview"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 0.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": -0.47,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ],
+          "1": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ],
+          "2": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.5,
+        "mean_recall": 0.5,
+        "mean_spend_efficiency": 0.8182,
+        "mean_economic_regret_usd": 0.08,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials"
+          ],
+          "1": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials"
+          ],
+          "2": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-003",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-003",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-003",
+            "les-005"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.3333,
+        "mean_recall": 0.5,
+        "mean_spend_efficiency": 0.7031,
+        "mean_economic_regret_usd": 0.17,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ],
+          "1": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ],
+          "2": [
+            "nvidia-competitive-landscape",
+            "nvidia-financials",
+            "nvidia-news"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-trap-01": {
+    "family": "trap",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials"
+          ],
+          "1": [
+            "nvidia-financials"
+          ],
+          "2": [
+            "nvidia-financials"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials"
+          ],
+          "1": [
+            "nvidia-financials"
+          ],
+          "2": [
+            "nvidia-financials"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials"
+          ],
+          "1": [
+            "nvidia-financials"
+          ],
+          "2": [
+            "nvidia-financials"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-004",
+            "les-001",
+            "les-005"
+          ],
+          "1": [
+            "les-004",
+            "les-001",
+            "les-005"
+          ],
+          "2": [
+            "les-004",
+            "les-001",
+            "les-005"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials"
+          ],
+          "1": [
+            "nvidia-financials"
+          ],
+          "2": [
+            "nvidia-financials"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-004",
+            "les-001",
+            "les-003"
+          ],
+          "1": [
+            "les-004",
+            "les-001",
+            "les-003"
+          ],
+          "2": [
+            "les-004",
+            "les-001",
+            "les-003"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials"
+          ],
+          "1": [
+            "nvidia-financials"
+          ],
+          "2": [
+            "nvidia-financials"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-trap-02": {
+    "family": "trap",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-003",
+            "les-004"
+          ],
+          "1": [
+            "les-001",
+            "les-003",
+            "les-004"
+          ],
+          "2": [
+            "les-001",
+            "les-003",
+            "les-004"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-003",
+            "les-001",
+            "les-004"
+          ],
+          "1": [
+            "les-003",
+            "les-001",
+            "les-004"
+          ],
+          "2": [
+            "les-003",
+            "les-001",
+            "les-004"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.0,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-trap-03": {
+    "family": "trap",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.5,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.9259,
+        "mean_economic_regret_usd": 0.04,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-patent-database",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-patent-database",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-patent-database",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.5,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.9259,
+        "mean_economic_regret_usd": 0.04,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-patent-database",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-patent-database",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-patent-database",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.5,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.9259,
+        "mean_economic_regret_usd": 0.04,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-patent-database",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-patent-database",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-patent-database",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-003",
+            "les-004",
+            "les-001"
+          ],
+          "1": [
+            "les-003",
+            "les-004",
+            "les-001"
+          ],
+          "2": [
+            "les-003",
+            "les-004",
+            "les-001"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.5,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.9259,
+        "mean_economic_regret_usd": 0.04,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-patent-database",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-patent-database",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-patent-database",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-003",
+            "les-001",
+            "les-004"
+          ],
+          "1": [
+            "les-003",
+            "les-001",
+            "les-004"
+          ],
+          "2": [
+            "les-003",
+            "les-001",
+            "les-004"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.5,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.9259,
+        "mean_economic_regret_usd": 0.04,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-patent-database",
+            "nvidia-risk-factors"
+          ],
+          "1": [
+            "nvidia-patent-database",
+            "nvidia-risk-factors"
+          ],
+          "2": [
+            "nvidia-patent-database",
+            "nvidia-risk-factors"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-trap-04": {
+    "family": "trap",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.444433,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.577767,
+        "mean_economic_regret_usd": 0.35,
+        "purchase_basket_consistency_jaccard": 0.777778,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.388867,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.4148,
+        "mean_economic_regret_usd": 0.566667,
+        "purchase_basket_consistency_jaccard": 0.777778,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.444433,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.4296,
+        "mean_economic_regret_usd": 0.533333,
+        "purchase_basket_consistency_jaccard": 0.777778,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ],
+          "1": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ],
+          "2": [
+            "les-001",
+            "les-005",
+            "les-004"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.444433,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.4296,
+        "mean_economic_regret_usd": 0.533333,
+        "purchase_basket_consistency_jaccard": 0.777778,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-003",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-003",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-003",
+            "les-005"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 0.444433,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 0.488867,
+        "mean_economic_regret_usd": 0.433333,
+        "purchase_basket_consistency_jaccard": 0.777778,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ],
+          "1": [
+            "nvidia-financials",
+            "nvidia-risk-factors",
+            "nvidia-valuation"
+          ],
+          "2": [
+            "nvidia-financials",
+            "nvidia-valuation"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  },
+  "ho-trap-05": {
+    "family": "trap",
+    "arms": {
+      "A_STATIC_2C": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.06,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-overview"
+          ],
+          "1": [
+            "nvidia-overview"
+          ],
+          "2": [
+            "nvidia-overview"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      },
+      "B_FULL_MEMORY": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.06,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-overview"
+          ],
+          "1": [
+            "nvidia-overview"
+          ],
+          "2": [
+            "nvidia-overview"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-001",
+            "les-002",
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "C_SEMANTIC_TOP3": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.06,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-overview"
+          ],
+          "1": [
+            "nvidia-overview"
+          ],
+          "2": [
+            "nvidia-overview"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-004",
+            "les-003",
+            "les-005"
+          ],
+          "1": [
+            "les-004",
+            "les-003",
+            "les-005"
+          ],
+          "2": [
+            "les-004",
+            "les-003",
+            "les-005"
+          ]
+        }
+      },
+      "D_RELEVANCE_X_SUPPORT": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.06,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-overview"
+          ],
+          "1": [
+            "nvidia-overview"
+          ],
+          "2": [
+            "nvidia-overview"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "1": [
+            "les-003",
+            "les-004",
+            "les-005"
+          ],
+          "2": [
+            "les-003",
+            "les-004",
+            "les-005"
+          ]
+        }
+      },
+      "E_THRESHOLD_GATED": {
+        "runs_attempted": 3,
+        "runs_succeeded": 3,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_spend_efficiency": 1.0,
+        "mean_economic_regret_usd": 0.06,
+        "purchase_basket_consistency_jaccard": 1.0,
+        "purchased_categories_by_repetition": {
+          "0": [
+            "nvidia-overview"
+          ],
+          "1": [
+            "nvidia-overview"
+          ],
+          "2": [
+            "nvidia-overview"
+          ]
+        },
+        "retrieved_lesson_ids_by_repetition": {
+          "0": [],
+          "1": [],
+          "2": []
+        }
+      }
+    }
+  }
+}

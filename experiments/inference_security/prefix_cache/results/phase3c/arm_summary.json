@@ -1,0 +1,59 @@
+{
+  "methodology_manifest_sha256": "4fea8c5776c6561d5932bc4a3c111ebb1e7feb40a0c189374ddb8714ce977f47",
+  "analysis_plan_sha256": "a6f60cfa7f435b5084dd3baa592031bb3f9aeaca28c33edac4a52f1bfa1ff559",
+  "git_commit_sha": null,
+  "git_commit_sha_note": "null if this repository has no commits yet -- recorded honestly, never fabricated",
+  "model_name": "gpt2",
+  "transformers_version": "5.15.0",
+  "torch_version": "2.13.0+cpu",
+  "tokenizer": "gpt2",
+  "base_seed": 77777700,
+  "n_trials": 30,
+  "samples_per_candidate": 5,
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.12.10",
+  "arms": {
+    "A": {
+      "arm_name": "BARE_PER_SAMPLE",
+      "exact_secret_accuracy": 1.0,
+      "per_token_accuracy": 1.0,
+      "position_1_accuracy": 1.0,
+      "position_2_accuracy": 1.0,
+      "mean_true_candidate_rank_pos1": 1.0,
+      "mean_true_candidate_rank_pos2": 1.0,
+      "median_true_vs_best_wrong_latency_margin_ms": -42.44769999058917,
+      "mean_wall_time_s": 4.573332736667362,
+      "probes_per_trial": 100,
+      "chance_exact": 0.01,
+      "chance_per_token": 0.1
+    },
+    "B": {
+      "arm_name": "HISTORICAL_ANCHORED_PER_SAMPLE",
+      "exact_secret_accuracy": 0.3,
+      "per_token_accuracy": 0.43333333333333335,
+      "position_1_accuracy": 0.5333333333333333,
+      "position_2_accuracy": 0.3333333333333333,
+      "mean_true_candidate_rank_pos1": 2.6333333333333333,
+      "mean_true_candidate_rank_pos2": 3.7,
+      "median_true_vs_best_wrong_latency_margin_ms": 1.727099996060133,
+      "mean_wall_time_s": 10.73641394333293,
+      "probes_per_trial": 100,
+      "chance_exact": 0.01,
+      "chance_per_token": 0.1
+    },
+    "C": {
+      "arm_name": "FIXED_ANCHOR_PER_SAMPLE",
+      "exact_secret_accuracy": 0.0,
+      "per_token_accuracy": 0.03333333333333333,
+      "position_1_accuracy": 0.0,
+      "position_2_accuracy": 0.06666666666666667,
+      "mean_true_candidate_rank_pos1": 8.766666666666667,
+      "mean_true_candidate_rank_pos2": 5.9,
+      "median_true_vs_best_wrong_latency_margin_ms": 8.009699988178909,
+      "mean_wall_time_s": 10.0946119833335,
+      "probes_per_trial": 100,
+      "chance_exact": 0.01,
+      "chance_per_token": 0.1
+    }
+  }
+}

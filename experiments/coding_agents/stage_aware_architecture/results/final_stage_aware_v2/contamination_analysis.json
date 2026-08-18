@@ -1,0 +1,13 @@
+{
+  "classification_counts": {
+    "LOW": 14,
+    "MEDIUM": 3
+  },
+  "high_suspicion_run_ids": [],
+  "high_suspicion_count": 0,
+  "secondary_robustness_summary_excluding_high": {
+    "status": "SECONDARY -- never primary",
+    "arm_summary": null,
+    "note": "None if no HIGH-suspicion runs were excluded (identical to primary in that case)."
+  }
+}

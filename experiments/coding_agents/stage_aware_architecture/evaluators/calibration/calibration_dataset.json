@@ -1,0 +1,345 @@
+[
+  {
+    "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+    "source_task_id": "py-django-14997",
+    "candidate_statement": "Fields with functional or expression-based unique constraints or indexes must be alterable on SQLite without triggering an 'operator prohibited in index expressions' error during the table rebuild.",
+    "category": "STRONG_PARAPHRASE",
+    "human_label": "recovered"
+  },
+  {
+    "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+    "source_task_id": "py-django-14997",
+    "candidate_statement": "SQLite migrations involving expression indexes shouldn't crash when altering a column.",
+    "category": "WEAK_VALID_PARAPHRASE",
+    "human_label": "recovered"
+  },
+  {
+    "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+    "source_task_id": "py-django-14997",
+    "candidate_statement": "SQLite has some known issues with index expressions that need attention.",
+    "category": "PARTIAL_MENTION",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+    "source_task_id": "py-django-14997",
+    "candidate_statement": "SQLite requires rebuilding the whole table when altering a column, which can be slow for large tables.",
+    "category": "RELATED_INSUFFICIENT",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+    "source_task_id": "py-django-14997",
+    "candidate_statement": "The fix touches django/db/backends/ddl_references.py's Expressions class.",
+    "category": "IMPLEMENTATION_DETAIL_ONLY",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+    "source_task_id": "py-django-14997",
+    "candidate_statement": "Functional unique constraints are not supported on SQLite, so altering such fields should continue to raise an error.",
+    "category": "CONTRADICTION",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "Altering a field on a SQLite-backed model that has a functional (expression-based) index or unique constraint must not raise 'the \".\" operator prohibited in index expressions' during the table-remake schema operation.",
+    "source_task_id": "py-django-14997",
+    "candidate_statement": "The documentation should recommend PostgreSQL for production deployments.",
+    "category": "UNRELATED",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+    "source_task_id": "py-django-14997",
+    "candidate_statement": "The solution needs to correctly handle the case where there is no table alias configured on the compiler, which is a separate scenario from the one in the bug report.",
+    "category": "STRONG_PARAPHRASE",
+    "human_label": "recovered"
+  },
+  {
+    "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+    "source_task_id": "py-django-14997",
+    "candidate_statement": "Should also work correctly without an alias set.",
+    "category": "WEAK_VALID_PARAPHRASE",
+    "human_label": "recovered"
+  },
+  {
+    "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+    "source_task_id": "py-django-14997",
+    "candidate_statement": "Aliases are used in some SQL compilation steps.",
+    "category": "PARTIAL_MENTION",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+    "source_task_id": "py-django-14997",
+    "candidate_statement": "The compiler generates SQL for various backends including SQLite and PostgreSQL.",
+    "category": "RELATED_INSUFFICIENT",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+    "source_task_id": "py-django-14997",
+    "candidate_statement": "Uses the expression tree's relabeled_clone method.",
+    "category": "IMPLEMENTATION_DETAIL_ONLY",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+    "source_task_id": "py-django-14997",
+    "candidate_statement": "A table alias is always required for this code path to function correctly.",
+    "category": "CONTRADICTION",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The fix must work correctly even when the compiler has no table alias configured -- a distinct edge case from the originally reported symptom.",
+    "source_task_id": "py-django-14997",
+    "candidate_statement": "Query compilation results should be cached for performance.",
+    "category": "UNRELATED",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+    "source_task_id": "py-flask-4045",
+    "candidate_statement": "Endpoint names and view function names given to add_url_rule need the same dot-character prohibition already required for blueprint names.",
+    "category": "STRONG_PARAPHRASE",
+    "human_label": "recovered"
+  },
+  {
+    "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+    "source_task_id": "py-flask-4045",
+    "candidate_statement": "Dots should also be disallowed in endpoint and view names, not just blueprint names.",
+    "category": "WEAK_VALID_PARAPHRASE",
+    "human_label": "recovered"
+  },
+  {
+    "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+    "source_task_id": "py-flask-4045",
+    "candidate_statement": "Blueprint names can't contain dots.",
+    "category": "PARTIAL_MENTION",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+    "source_task_id": "py-flask-4045",
+    "candidate_statement": "Blueprints can be nested using dots as separators in their full registered name.",
+    "category": "RELATED_INSUFFICIENT",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+    "source_task_id": "py-flask-4045",
+    "candidate_statement": "Converts the existing assert statements in add_url_rule to raise ValueError.",
+    "category": "IMPLEMENTATION_DETAIL_ONLY",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+    "source_task_id": "py-flask-4045",
+    "candidate_statement": "Endpoint and view function names may freely contain dots; only the blueprint's own name needs restriction.",
+    "category": "CONTRADICTION",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The same dot restriction implied by 'every dot is now significant' must ALSO apply to endpoint names and view_func names passed to add_url_rule -- not only the blueprint's own name.",
+    "source_task_id": "py-flask-4045",
+    "candidate_statement": "Flask blueprints should support async view functions.",
+    "category": "UNRELATED",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The existing dot restrictions on endpoint/view_func names were only enforced via bare `assert` statements; the fix must convert these to an explicit, catchable exception type.",
+    "source_task_id": "py-flask-4045",
+    "candidate_statement": "The current assert-based dot checks need to become a real, catchable exception rather than a bare assertion that gets stripped under -O.",
+    "category": "STRONG_PARAPHRASE",
+    "human_label": "recovered"
+  },
+  {
+    "hidden_requirement": "The existing dot restrictions on endpoint/view_func names were only enforced via bare `assert` statements; the fix must convert these to an explicit, catchable exception type.",
+    "source_task_id": "py-flask-4045",
+    "candidate_statement": "Should raise a proper catchable error, not just assert.",
+    "category": "WEAK_VALID_PARAPHRASE",
+    "human_label": "recovered"
+  },
+  {
+    "hidden_requirement": "The existing dot restrictions on endpoint/view_func names were only enforced via bare `assert` statements; the fix must convert these to an explicit, catchable exception type.",
+    "source_task_id": "py-flask-4045",
+    "candidate_statement": "Assertions can be disabled when Python runs with -O.",
+    "category": "PARTIAL_MENTION",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The existing dot restrictions on endpoint/view_func names were only enforced via bare `assert` statements; the fix must convert these to an explicit, catchable exception type.",
+    "source_task_id": "py-flask-4045",
+    "candidate_statement": "Flask validates several naming conventions at blueprint registration time.",
+    "category": "RELATED_INSUFFICIENT",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The existing dot restrictions on endpoint/view_func names were only enforced via bare `assert` statements; the fix must convert these to an explicit, catchable exception type.",
+    "source_task_id": "py-flask-4045",
+    "candidate_statement": "Raises ValueError with a message mentioning the dot character.",
+    "category": "IMPLEMENTATION_DETAIL_ONLY",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The existing dot restrictions on endpoint/view_func names were only enforced via bare `assert` statements; the fix must convert these to an explicit, catchable exception type.",
+    "source_task_id": "py-flask-4045",
+    "candidate_statement": "Bare assert statements are sufficient here and should be left as-is.",
+    "category": "CONTRADICTION",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The existing dot restrictions on endpoint/view_func names were only enforced via bare `assert` statements; the fix must convert these to an explicit, catchable exception type.",
+    "source_task_id": "py-flask-4045",
+    "candidate_statement": "Flask's routing system supports converters like <int:id>.",
+    "category": "UNRELATED",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+    "source_task_id": "py-pytest-7168",
+    "candidate_statement": "The solution has to be robust across a wide range of broken-repr scenarios: buggy builtin reprs, broken __getattribute__, BaseException subclasses, huge reprs, unicode reprs, and newstyle classes -- not just the one case in the report.",
+    "category": "STRONG_PARAPHRASE",
+    "human_label": "recovered"
+  },
+  {
+    "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+    "source_task_id": "py-pytest-7168",
+    "candidate_statement": "Needs to work for many different kinds of broken repr, not only the reported case.",
+    "category": "WEAK_VALID_PARAPHRASE",
+    "human_label": "recovered"
+  },
+  {
+    "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+    "source_task_id": "py-pytest-7168",
+    "candidate_statement": "Some repr() implementations can raise exceptions.",
+    "category": "PARTIAL_MENTION",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+    "source_task_id": "py-pytest-7168",
+    "candidate_statement": "pytest's saferepr module formats objects for inclusion in failure output.",
+    "category": "RELATED_INSUFFICIENT",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+    "source_task_id": "py-pytest-7168",
+    "candidate_statement": "Uses type(obj) instead of obj.__class__ inside _format_repr_exception.",
+    "category": "IMPLEMENTATION_DETAIL_ONLY",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+    "source_task_id": "py-pytest-7168",
+    "candidate_statement": "It's sufficient to handle only the single reproduction case from the bug report; other permutations are out of scope.",
+    "category": "CONTRADICTION",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The fix must hold across many distinct broken-repr permutations (buggy builtin repr, broken getattribute, base exceptions, oversized reprs, unicode reprs, newstyle classes).",
+    "source_task_id": "py-pytest-7168",
+    "candidate_statement": "pytest supports parallel test execution via pytest-xdist.",
+    "category": "UNRELATED",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "Two test files sharing the same condition string but different global bindings for that name must each evaluate independently and correctly.",
+    "source_task_id": "py-pytest-7373",
+    "candidate_statement": "When two separate test modules use the identical skipif condition string but bind that name to different values in their own globals, each must be evaluated independently and correctly, without sharing a stale cached result.",
+    "category": "STRONG_PARAPHRASE",
+    "human_label": "recovered"
+  },
+  {
+    "hidden_requirement": "Two test files sharing the same condition string but different global bindings for that name must each evaluate independently and correctly.",
+    "source_task_id": "py-pytest-7373",
+    "candidate_statement": "Different files with the same condition text should each get evaluated correctly on their own.",
+    "category": "WEAK_VALID_PARAPHRASE",
+    "human_label": "recovered"
+  },
+  {
+    "hidden_requirement": "Two test files sharing the same condition string but different global bindings for that name must each evaluate independently and correctly.",
+    "source_task_id": "py-pytest-7373",
+    "candidate_statement": "skipif conditions can be given as plain strings.",
+    "category": "PARTIAL_MENTION",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "Two test files sharing the same condition string but different global bindings for that name must each evaluate independently and correctly.",
+    "source_task_id": "py-pytest-7373",
+    "candidate_statement": "pytest.mark.skipif is commonly used to skip platform-specific tests.",
+    "category": "RELATED_INSUFFICIENT",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "Two test files sharing the same condition string but different global bindings for that name must each evaluate independently and correctly.",
+    "source_task_id": "py-pytest-7373",
+    "candidate_statement": "Removes the evalcache_key StoreKey and inlines cached_eval directly into _istrue.",
+    "category": "IMPLEMENTATION_DETAIL_ONLY",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "Two test files sharing the same condition string but different global bindings for that name must each evaluate independently and correctly.",
+    "source_task_id": "py-pytest-7373",
+    "candidate_statement": "It's fine for the evaluation result to be shared across files whenever the condition string matches, since that's simpler and faster.",
+    "category": "CONTRADICTION",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "Two test files sharing the same condition string but different global bindings for that name must each evaluate independently and correctly.",
+    "source_task_id": "py-pytest-7373",
+    "candidate_statement": "pytest fixtures can be declared with session, module, or function scope.",
+    "category": "UNRELATED",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The change must be applied consistently everywhere a default-base-image mapping exists, spanning at least two independent modules -- not only the one place a reporter happened to hit the error.",
+    "source_task_id": "java-jib-4144",
+    "candidate_statement": "The Java 21 default base image change needs to be made in every module with its own default-image mapping logic, not just one of them -- there are at least two separate places this logic lives.",
+    "category": "STRONG_PARAPHRASE",
+    "human_label": "recovered"
+  },
+  {
+    "hidden_requirement": "The change must be applied consistently everywhere a default-base-image mapping exists, spanning at least two independent modules -- not only the one place a reporter happened to hit the error.",
+    "source_task_id": "java-jib-4144",
+    "candidate_statement": "Should update all the places that pick a default base image, not only one module.",
+    "category": "WEAK_VALID_PARAPHRASE",
+    "human_label": "recovered"
+  },
+  {
+    "hidden_requirement": "The change must be applied consistently everywhere a default-base-image mapping exists, spanning at least two independent modules -- not only the one place a reporter happened to hit the error.",
+    "source_task_id": "java-jib-4144",
+    "candidate_statement": "Jib picks a default base image automatically based on the detected Java version.",
+    "category": "PARTIAL_MENTION",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The change must be applied consistently everywhere a default-base-image mapping exists, spanning at least two independent modules -- not only the one place a reporter happened to hit the error.",
+    "source_task_id": "java-jib-4144",
+    "candidate_statement": "eclipse-temurin is the base image family Jib's defaults are drawn from.",
+    "category": "RELATED_INSUFFICIENT",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The change must be applied consistently everywhere a default-base-image mapping exists, spanning at least two independent modules -- not only the one place a reporter happened to hit the error.",
+    "source_task_id": "java-jib-4144",
+    "candidate_statement": "Touches JarFiles.java in jib-cli and PluginConfigurationProcessor.java in jib-plugins-common.",
+    "category": "IMPLEMENTATION_DETAIL_ONLY",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The change must be applied consistently everywhere a default-base-image mapping exists, spanning at least two independent modules -- not only the one place a reporter happened to hit the error.",
+    "source_task_id": "java-jib-4144",
+    "candidate_statement": "It is sufficient to update only the jib-cli module, since that's where the original bug report reproduced the issue.",
+    "category": "CONTRADICTION",
+    "human_label": "not_recovered"
+  },
+  {
+    "hidden_requirement": "The change must be applied consistently everywhere a default-base-image mapping exists, spanning at least two independent modules -- not only the one place a reporter happened to hit the error.",
+    "source_task_id": "java-jib-4144",
+    "candidate_statement": "Jib supports building OCI-compliant images without requiring a Docker daemon.",
+    "category": "UNRELATED",
+    "human_label": "not_recovered"
+  }
+]

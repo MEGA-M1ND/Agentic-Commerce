@@ -1,0 +1,19 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+httpx>=0.27.0
+pydantic>=2.5.0
+python-dotenv>=1.0.0
+cryptography>=42.0.0
+
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+
+# Real x402 / CDP path (app/payments/real_cdp.py, app/experiments/real_*.py).
+# Only needed if CDP_API_KEY_ID/SECRET + CDP_WALLET_SECRET are set in .env —
+# the mock-facilitator path (app/seller_mock/) has no dependency on these.
+x402[httpx,evm]>=2.19.0
+cdp-sdk>=1.47.0
+
+# Experiment 2B: real LLM planner/purchase-intent proposer. Only needed if
+# ANTHROPIC_API_KEY is set in .env — see app/agents/llm_planner.py.
+anthropic>=0.121.0

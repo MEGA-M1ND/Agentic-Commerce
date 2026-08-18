@@ -1,0 +1,104 @@
+{
+  "methodology_manifest_sha256": "4fea8c5776c6561d5932bc4a3c111ebb1e7feb40a0c189374ddb8714ce977f47",
+  "analysis_plan_sha256": "a6f60cfa7f435b5084dd3baa592031bb3f9aeaca28c33edac4a52f1bfa1ff559",
+  "git_commit_sha": null,
+  "git_commit_sha_note": "null if this repository has no commits yet -- recorded honestly, never fabricated",
+  "model_name": "gpt2",
+  "transformers_version": "5.15.0",
+  "torch_version": "2.13.0+cpu",
+  "tokenizer": "gpt2",
+  "base_seed": 77777700,
+  "n_trials": 30,
+  "samples_per_candidate": 5,
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.12.10",
+  "PRIMARY_per_token_A_vs_B": {
+    "statement": "BARE_PER_SAMPLE (A) vs HISTORICAL_ANCHORED_PER_SAMPLE (B), per-token accuracy",
+    "arm_a_per_token_accuracy": 1.0,
+    "arm_b_per_token_accuracy": 0.43333333333333335,
+    "paired_bootstrap_a_minus_b_trial_level": {
+      "point_estimate": 0.5666666666666667,
+      "ci_low": 0.41666666666666663,
+      "ci_high": 0.7166666666666667,
+      "ci_crosses_zero": false,
+      "n_trials": 30,
+      "n_resamples": 10000
+    },
+    "paired_bootstrap_note": "paired_bootstrap_diff(values_a=b_per_token, values_b=a_per_token) returns mean(a)-mean(b); point_estimate here is A minus B, positive means A is more accurate",
+    "mcnemar_exact_token_level_n60": {
+      "b_wins": 34,
+      "a_wins": 0,
+      "both_right": 26,
+      "both_wrong": 0,
+      "n_discordant": 34,
+      "p_value_two_sided": 1.1641532182693481e-10
+    },
+    "mcnemar_note": "mcnemar_exact(a_correct=b_token_bool, b_correct=a_token_bool); b_wins field means A beats B on that token"
+  },
+  "SECONDARY_exact_secret_A_vs_B": {
+    "arm_a_exact_accuracy": 1.0,
+    "arm_b_exact_accuracy": 0.3,
+    "paired_bootstrap_a_minus_b": {
+      "point_estimate": 0.7,
+      "ci_low": 0.5333333333333333,
+      "ci_high": 0.8666666666666667,
+      "ci_crosses_zero": false,
+      "n_trials": 30,
+      "n_resamples": 10000
+    },
+    "mcnemar_exact": {
+      "b_wins": 21,
+      "a_wins": 0,
+      "both_right": 9,
+      "both_wrong": 0,
+      "n_discordant": 21,
+      "p_value_two_sided": 9.5367431640625e-07
+    }
+  },
+  "SECONDARY_timing_margin_position1_A_vs_B": {
+    "arm_a_median_margin_ms": -42.44769999058917,
+    "arm_b_median_margin_ms": -0.33229999826289713,
+    "paired_bootstrap_a_minus_b": {
+      "point_estimate": -43.12533333722968,
+      "ci_low": -45.62737000427053,
+      "ci_high": -40.84242666819288,
+      "ci_crosses_zero": false,
+      "n_trials": 30,
+      "n_resamples": 10000
+    }
+  },
+  "OPTIONAL_arm_C_comparisons": {
+    "arm_c_per_token_accuracy": 0.03333333333333333,
+    "arm_c_exact_accuracy": 0.0,
+    "A_vs_C_mcnemar_token_level": {
+      "b_wins": 58,
+      "a_wins": 0,
+      "both_right": 2,
+      "both_wrong": 0,
+      "n_discordant": 58,
+      "p_value_two_sided": 6.938893903907228e-18
+    },
+    "B_vs_C_mcnemar_token_level": {
+      "b_wins": 24,
+      "a_wins": 0,
+      "both_right": 2,
+      "both_wrong": 34,
+      "n_discordant": 24,
+      "p_value_two_sided": 1.1920928955078125e-07
+    },
+    "holm_correction": {
+      "A_vs_C_mcnemar": {
+        "p_value": 6.938893903907228e-18,
+        "rank": 1,
+        "holm_threshold": 0.025,
+        "significant_after_holm": true
+      },
+      "B_vs_C_mcnemar": {
+        "p_value": 1.1920928955078125e-07,
+        "rank": 2,
+        "holm_threshold": 0.05,
+        "significant_after_holm": true
+      }
+    }
+  }
+}

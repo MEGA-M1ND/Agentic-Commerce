@@ -1,0 +1,28 @@
+{
+  "experiment": "2D",
+  "phase": "3",
+  "heldout_dataset_sha256": "3256ecdb5119a35bbcae97708c6e3d4926e4419fd7fef79acbbd7efd6282a83c",
+  "lessons_v2_sha256": "a5045b96181e7dd092a1c0aab81eb486cada43a887c201fe0446e5a479ece2a9",
+  "lesson_embeddings_sha256": "089c59eddb9df41b27dbf9807eaffff33d5b7e4a5cf1f67a8e17f9dda7ae49da",
+  "arm_e_threshold": 0.6,
+  "execution_schedule_sha256": "6ca7553fe66db63f0709f852aaef673eac2d37d82c8d5ca184593e2deee77e65",
+  "experiment_seed": 20260813,
+  "total_runs_scheduled": 300,
+  "total_runs_recorded": 300,
+  "total_runs_succeeded": 298,
+  "total_runs_failed": 2,
+  "bootstrap_iterations": 10000,
+  "bootstrap_seed": 20260813,
+  "result_artifacts": [
+    "results/final_heldout/execution_schedule.json",
+    "results/final_heldout/run_detail.jsonl",
+    "results/final_heldout/arm_summary.json",
+    "results/final_heldout/mission_summary.json",
+    "results/final_heldout/family_summary.json",
+    "results/final_heldout/memory_analysis.json",
+    "results/final_heldout/negative_transfer.json",
+    "results/final_heldout/bootstrap_comparisons.json",
+    "results/final_heldout/robustness_16_missions.json",
+    "results/final_heldout/experiment_manifest.json"
+  ]
+}

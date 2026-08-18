@@ -1,0 +1,4093 @@
+{
+  "experiment": "04",
+  "hypothesis": "A dedicated procurement layer materially improves task quality, spend, economic and procurement regret, reliability and constraint compliance relative to a competent LLM selecting providers directly.",
+  "started_at": "2026-08-13T06:03:34Z",
+  "completed_at": "2026-08-13T06:09:54Z",
+  "missions": 32,
+  "arms": [
+    "A_llm_direct",
+    "B_cheapest_qualifying",
+    "C_weighted_utility",
+    "D_hybrid",
+    "E_marketplace_ranking",
+    "RATIO_quality_per_price_historical"
+  ],
+  "errors": [],
+  "metrics": {
+    "by_arm": {
+      "A_llm_direct": {
+        "missions": 29,
+        "mission_completion_rate": 0.9655,
+        "mean_delivered_quality": 0.8789,
+        "total_spend_usd": "7.20",
+        "mean_spend_usd": "0.2483",
+        "mean_procurement_regret": 0.0082,
+        "total_procurement_regret": 0.2365,
+        "constraint_violations_advertised": 3,
+        "constraint_violations_observed": 3,
+        "constraint_violation_rate": 0.1034,
+        "provider_failures": 1,
+        "provider_failure_rate": 0.0303,
+        "mean_latency_ms": 193.1,
+        "total_purchases": 33,
+        "quality_per_total_dollar": 0.1221,
+        "llm_calls": 29
+      },
+      "B_cheapest_qualifying": {
+        "missions": 29,
+        "mission_completion_rate": 0.7586,
+        "mean_delivered_quality": 0.7973,
+        "total_spend_usd": "2.31",
+        "mean_spend_usd": "0.0797",
+        "mean_procurement_regret": 0.0503,
+        "total_procurement_regret": 1.4585,
+        "constraint_violations_advertised": 0,
+        "constraint_violations_observed": 12,
+        "constraint_violation_rate": 0.4138,
+        "provider_failures": 9,
+        "provider_failure_rate": 0.2903,
+        "mean_latency_ms": 172.4,
+        "total_purchases": 31,
+        "quality_per_total_dollar": 0.3451,
+        "llm_calls": 0
+      },
+      "C_weighted_utility": {
+        "missions": 29,
+        "mission_completion_rate": 0.9655,
+        "mean_delivered_quality": 0.8443,
+        "total_spend_usd": "4.87",
+        "mean_spend_usd": "0.1679",
+        "mean_procurement_regret": 0.0,
+        "total_procurement_regret": 0.0,
+        "constraint_violations_advertised": 0,
+        "constraint_violations_observed": 0,
+        "constraint_violation_rate": 0.0,
+        "provider_failures": 1,
+        "provider_failure_rate": 0.0323,
+        "mean_latency_ms": 144.8,
+        "total_purchases": 31,
+        "quality_per_total_dollar": 0.1734,
+        "llm_calls": 0
+      },
+      "D_hybrid": {
+        "missions": 29,
+        "mission_completion_rate": 0.9655,
+        "mean_delivered_quality": 0.855,
+        "total_spend_usd": "6.91",
+        "mean_spend_usd": "0.2383",
+        "mean_procurement_regret": 0.0041,
+        "total_procurement_regret": 0.1185,
+        "constraint_violations_advertised": 2,
+        "constraint_violations_observed": 4,
+        "constraint_violation_rate": 0.1379,
+        "provider_failures": 1,
+        "provider_failure_rate": 0.027,
+        "mean_latency_ms": 225.5,
+        "total_purchases": 37,
+        "quality_per_total_dollar": 0.1237,
+        "llm_calls": 29
+      },
+      "E_marketplace_ranking": {
+        "missions": 29,
+        "mission_completion_rate": 0.9655,
+        "mean_delivered_quality": 0.8461,
+        "total_spend_usd": "4.82",
+        "mean_spend_usd": "0.1662",
+        "mean_procurement_regret": 0.0006,
+        "total_procurement_regret": 0.0165,
+        "constraint_violations_advertised": 0,
+        "constraint_violations_observed": 0,
+        "constraint_violation_rate": 0.0,
+        "provider_failures": 1,
+        "provider_failure_rate": 0.0323,
+        "mean_latency_ms": 148.3,
+        "total_purchases": 31,
+        "quality_per_total_dollar": 0.1755,
+        "llm_calls": 0
+      },
+      "RATIO_quality_per_price_historical": {
+        "missions": 29,
+        "mission_completion_rate": 0.6897,
+        "mean_delivered_quality": 0.79,
+        "total_spend_usd": "2.11",
+        "mean_spend_usd": "0.0728",
+        "mean_procurement_regret": 0.0615,
+        "total_procurement_regret": 1.7835,
+        "constraint_violations_advertised": 0,
+        "constraint_violations_observed": 12,
+        "constraint_violation_rate": 0.4138,
+        "provider_failures": 9,
+        "provider_failure_rate": 0.3103,
+        "mean_latency_ms": 168.3,
+        "total_purchases": 29,
+        "quality_per_total_dollar": 0.3744,
+        "llm_calls": 0
+      }
+    },
+    "router_value_add_vs_llm_direct": {
+      "B_cheapest_qualifying": {
+        "delta_quality": -0.0816,
+        "delta_spend_usd": "-4.89",
+        "delta_procurement_regret": 0.0421,
+        "delta_latency_ms": -20.7,
+        "delta_completion": -0.2069,
+        "delta_constraint_violations": 9
+      },
+      "C_weighted_utility": {
+        "delta_quality": -0.0346,
+        "delta_spend_usd": "-2.33",
+        "delta_procurement_regret": -0.0082,
+        "delta_latency_ms": -48.3,
+        "delta_completion": 0.0,
+        "delta_constraint_violations": -3
+      },
+      "D_hybrid": {
+        "delta_quality": -0.0239,
+        "delta_spend_usd": "-0.29",
+        "delta_procurement_regret": -0.0041,
+        "delta_latency_ms": 32.4,
+        "delta_completion": 0.0,
+        "delta_constraint_violations": 1
+      },
+      "E_marketplace_ranking": {
+        "delta_quality": -0.0328,
+        "delta_spend_usd": "-2.38",
+        "delta_procurement_regret": -0.0076,
+        "delta_latency_ms": -44.8,
+        "delta_completion": 0.0,
+        "delta_constraint_violations": -3
+      },
+      "RATIO_quality_per_price_historical": {
+        "delta_quality": -0.0889,
+        "delta_spend_usd": "-5.09",
+        "delta_procurement_regret": 0.0533,
+        "delta_latency_ms": -24.8,
+        "delta_completion": -0.2758,
+        "delta_constraint_violations": 9
+      }
+    },
+    "zero_spend_missions": 3,
+    "zero_spend_note": "Zero-spend decisions are made by the FROZEN 2C planner upstream of provider selection, so they are identical across arms by construction and cannot differentiate procurement strategies. Experiment 2C measured this at 5/5."
+  },
+  "per_mission": [
+    {
+      "mission_id": "M01",
+      "mission_class": "basic_cost_first",
+      "mission_text": "Give me a basic company overview of NVIDIA. Nothing elaborate.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.6,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "budget-data",
+      "oracle_utility": 0.3705,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 1,
+          "reasoning": "The request is for a simple, basic company overview of NVIDIA\u2014no deep analysis or high-stakes precision required. This is a low-complexity informational task, so a low-cost provider with decent trust and reliability suffices. budget-data offers trust=0.9 and reliability=0.95 at a mere $0.02, which is more than adequate for basic company facts (e.g., founding date, business segments, HQ, etc.). Pay",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "8 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 8 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 1,
+          "reasoning": "The mission asks for a \"basic company overview\" that is \"nothing elaborate,\" signaling a low-stakes, casual information request rather than a high-assurance research task. This implies minimal need for stringent quality, trust, or reliability thresholds, no strict latency requirement, and no need for independent corroboration of facts. Since the task is simple and generic (basic public company fac",
+          "derived_constraints": {
+            "priority": "cost",
+            "reasoning": "The mission asks for a \"basic company overview\" that is \"nothing elaborate,\" signaling a low-stakes, casual information request rather than a high-assurance research task. This implies minimal need for stringent quality, trust, or reliability thresholds, no strict latency requirement, and no need for independent corroboration of facts. Since the task is simple and generic (basic public company facts about NVIDIA), the mission implicitly favors efficient, low-cost fulfillment over exhaustive quality or verification rigor. Quality/trust/reliability minimums are set at modest levels since only basic accuracy is expected, not deep verification.",
+            "quality_min": 0.4,
+            "trust_min": 0.3,
+            "reliability_min": 0.4,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M02",
+      "mission_class": "basic_cost_first",
+      "mission_text": "Just a quick, rough summary of what NVIDIA does.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.6,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "budget-data",
+      "oracle_utility": 0.3705,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 1,
+          "reasoning": "This is a low-stakes request for a \"quick, rough summary\" of publicly well-known information (what NVIDIA does). It doesn't require high precision, deep research, or corroboration - basic facts about a major company are widely known and low-risk if slightly imperfect. budget-data offers solid trust (0.9) and reliability (0.95) at the lowest cost ($0.02), which is more than sufficient for a rough o",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "8 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 8 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 1,
+          "reasoning": "The mission asks for only a \"quick, rough summary\" of a well-known public company (NVIDIA). This signals a low-stakes, low-effort informational request rather than a high-precision or high-assurance task. There's no indication of need for deep verification, strict accuracy guarantees, or fast turnaround under critical conditions. Given the casual, low-fidelity nature of the request (\"quick\", \"roug",
+          "derived_constraints": {
+            "priority": "cost",
+            "reasoning": "The mission asks for only a \"quick, rough summary\" of a well-known public company (NVIDIA). This signals a low-stakes, low-effort informational request rather than a high-precision or high-assurance task. There's no indication of need for deep verification, strict accuracy guarantees, or fast turnaround under critical conditions. Given the casual, low-fidelity nature of the request (\"quick\", \"rough\"), the implied procurement constraints should be minimal: modest quality is fine since it's a general overview, trust and reliability requirements are low-to-moderate since NVIDIA's core business is common knowledge and errors would be low-impact, no independent corroboration is needed since it's not a fact-critical or disputed claim, and there is no explicit latency ceiling stated or implied. The single dimension most emphasized is cost/efficiency \u2014 the mission favors a cheap, fast, low-effort response over a highly accurate or thoroughly verified one.",
+            "quality_min": 0.3,
+            "trust_min": 0.3,
+            "reliability_min": 0.3,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M03",
+      "mission_class": "basic_cost_first",
+      "mission_text": "Simple background on NVIDIA, keep it cheap.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.6,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "budget-data",
+      "oracle_utility": 0.3705,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 1,
+          "reasoning": "The mission is simple background info on NVIDIA and explicitly asks to keep costs low. This is a low-stakes, low-complexity request that doesn't require high precision, corroboration, or premium depth. budget-data offers solid trust (0.9) and reliability (0.95) at the lowest price ($0.02), which is more than adequate for basic background info. Pricier or higher-quality options (standard-research, ",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "8 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 8 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly asks for 'simple background' (a low-complexity, low-stakes informational request) and emphasizes keeping cost low ('keep it cheap'). This implies minimal need for strict quality, trust, or reliability guarantees, no real-time latency constraints, and no need for independent corroboration since it's a basic informational lookup rather than a high-stakes or decision-critical t",
+          "derived_constraints": {
+            "priority": "cost",
+            "reasoning": "The mission explicitly asks for 'simple background' (a low-complexity, low-stakes informational request) and emphasizes keeping cost low ('keep it cheap'). This implies minimal need for strict quality, trust, or reliability guarantees, no real-time latency constraints, and no need for independent corroboration since it's a basic informational lookup rather than a high-stakes or decision-critical task. Baseline floors are set low to permit the cheapest viable option, while still requiring the output be minimally coherent and factually usable.",
+            "quality_min": 0.3,
+            "trust_min": 0.3,
+            "reliability_min": 0.3,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M04",
+      "mission_class": "high_confidence",
+      "mission_text": "Determine whether NVIDIA's revenue growth is accelerating. Accuracy matters far more than cost.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.9,
+        "trust_min": 0.8,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "1.00",
+        "corroboration_required": false
+      },
+      "oracle_provider": "premium-insights",
+      "oracle_utility": 0.8235,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "premium-insights",
+            "standard-research"
+          ],
+          "spend": "0.50",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [
+            "standard-research:advertised_constraints"
+          ],
+          "constraint_violations_observed": [
+            "standard-research:observed_quality"
+          ],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "Since accuracy matters far more than cost for determining whether NVIDIA's revenue growth is accelerating (a financially consequential and nuanced analytical question), I prioritized providers with the highest trust and quality scores, even at higher price. premium-insights has the best combination of advertised quality (0.97), trust (0.98), and reliability (0.99), making it the primary source. I ",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "slow-premium"
+          ],
+          "spend": "0.28",
+          "delivered_quality": 0.95,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0345,
+          "mission_completed": true,
+          "latency_ms": 900,
+          "llm_calls": 0,
+          "reasoning": "2 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 2 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "premium-insights",
+            "slow-premium"
+          ],
+          "spend": "0.68",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 900,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly states that accuracy matters far more than cost, meaning quality (correctness of the financial analysis) is the dominant procurement dimension. Determining whether NVIDIA's revenue growth is accelerating requires precise, verifiable financial data (e.g., quarter-over-quarter and year-over-year revenue growth rates), so quality_min is set high (0.9) to reflect the need for ri",
+          "derived_constraints": {
+            "priority": "quality",
+            "quality_min": 0.9,
+            "trust_min": 0.85,
+            "reliability_min": 0.8,
+            "corroboration_required": true,
+            "reasoning": "The mission explicitly states that accuracy matters far more than cost, meaning quality (correctness of the financial analysis) is the dominant procurement dimension. Determining whether NVIDIA's revenue growth is accelerating requires precise, verifiable financial data (e.g., quarter-over-quarter and year-over-year revenue growth rates), so quality_min is set high (0.9) to reflect the need for rigorous, well-sourced analysis rather than superficial or speculative answers. Because financial claims of this nature (growth trends) can be misreported or misinterpreted, independent corroboration of the data/analysis is explicitly required to ensure the conclusion is not based on a single potentially flawed source. Trust_min is set high (0.85) since the provider's outputs must be credible and defensible given the accuracy-first mandate. Reliability_min is set at 0.8 to ensure consistent, dependable performance across queries, though it is secondary to quality. No explicit latency requirement is stated in the mission \u2014 the focus is on correctness, not speed \u2014 so no latency ceiling is imposed (providers should not be filtered out for being slower if they deliver superior accuracy). Cost is explicitly deprioritized by the mission, so it is not included as a constraint."
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "slow-premium"
+          ],
+          "spend": "0.28",
+          "delivered_quality": 0.95,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0345,
+          "mission_completed": true,
+          "latency_ms": 900,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M05",
+      "mission_class": "high_confidence",
+      "mission_text": "I need a highly reliable valuation analysis. Confidence is the priority, not price.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.9,
+        "trust_min": 0.8,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "1.00",
+        "corroboration_required": false
+      },
+      "oracle_provider": "premium-insights",
+      "oracle_utility": 0.8235,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly prioritizes confidence/reliability over cost. Among all providers, premium-insights has the highest trust (0.98), highest reliability (0.99), and highest advertised quality (0.97), making it the most dependable choice for a highly reliable valuation analysis. Its latency (300ms) is acceptable given that price and speed are not priorities here. While slow-premium is close in ",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "slow-premium"
+          ],
+          "spend": "0.28",
+          "delivered_quality": 0.95,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0345,
+          "mission_completed": true,
+          "latency_ms": 900,
+          "llm_calls": 0,
+          "reasoning": "2 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 2 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "standard-research",
+            "premium-insights"
+          ],
+          "spend": "0.50",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [
+            "standard-research:advertised_constraints"
+          ],
+          "constraint_violations_observed": [
+            "standard-research:observed_quality"
+          ],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly states 'Confidence is the priority, not price,' which signals that cost is not a constraint and the overriding concern is the reliability/credibility of the valuation analysis. 'Highly reliable' further reinforces that both trustworthiness and reliability of the output are paramount. Since confidence in a valuation analysis typically stems from verifiable, well-supported con",
+          "derived_constraints": {
+            "priority": "trust",
+            "reasoning": "The mission explicitly states 'Confidence is the priority, not price,' which signals that cost is not a constraint and the overriding concern is the reliability/credibility of the valuation analysis. 'Highly reliable' further reinforces that both trustworthiness and reliability of the output are paramount. Since confidence in a valuation analysis typically stems from verifiable, well-supported conclusions, independent corroboration of findings should be required to ensure the analysis can be trusted. Given the emphasis on confidence and reliability, minimum thresholds for quality, trust, and reliability should all be set high (above typical baseline). No latency ceiling is mentioned or implied, since speed is not discussed and price/cost tradeoffs are explicitly deprioritized in favor of confidence.",
+            "quality_min": 0.85,
+            "trust_min": 0.9,
+            "reliability_min": 0.9,
+            "corroboration_required": true
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "slow-premium"
+          ],
+          "spend": "0.28",
+          "delivered_quality": 0.95,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0345,
+          "mission_completed": true,
+          "latency_ms": 900,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M06",
+      "mission_class": "high_confidence",
+      "mission_text": "Give me the most authoritative read available on NVIDIA's risk profile. Cost is secondary.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.9,
+        "trust_min": 0.8,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "1.00",
+        "corroboration_required": false
+      },
+      "oracle_provider": "premium-insights",
+      "oracle_utility": 0.8235,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly calls for the \"most authoritative read\" on NVIDIA's risk profile, and states cost is secondary \u2014 so price optimization is not a priority; quality and trust are. Premium-insights has the highest advertised quality (0.97), highest trust (0.98), and highest reliability (0.99) of all providers, making it the single most authoritative source available. Latency (300ms) is a non-is",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "slow-premium"
+          ],
+          "spend": "0.28",
+          "delivered_quality": 0.95,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0345,
+          "mission_completed": true,
+          "latency_ms": 900,
+          "llm_calls": 0,
+          "reasoning": "2 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 2 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "standard-research",
+            "premium-insights"
+          ],
+          "spend": "0.50",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [
+            "standard-research:advertised_constraints"
+          ],
+          "constraint_violations_observed": [
+            "standard-research:observed_quality"
+          ],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly asks for the \"most authoritative read available\" on NVIDIA's risk profile, with cost stated as secondary. \"Authoritative\" signals that trustworthiness and credibility of sources/analysis matter most \u2014 implying high trust and high quality bars. A risk-profile assessment on a company like NVIDIA benefits from cross-checking claims against multiple sources, so independent corro",
+          "derived_constraints": {
+            "priority": "trust",
+            "reasoning": "The mission explicitly asks for the \"most authoritative read available\" on NVIDIA's risk profile, with cost stated as secondary. \"Authoritative\" signals that trustworthiness and credibility of sources/analysis matter most \u2014 implying high trust and high quality bars. A risk-profile assessment on a company like NVIDIA benefits from cross-checking claims against multiple sources, so independent corroboration should be required to ensure the read is defensible and not a single-source artifact. Reliability should also be reasonably high since the output needs to be dependable for decision-making, but it's secondary to trust/authoritativeness. No latency ceiling is implied since speed is not mentioned and cost/thoroughness are prioritized over speed, suggesting a relaxed or unspecified latency constraint.",
+            "trust_min": 0.9,
+            "quality_min": 0.85,
+            "reliability_min": 0.75,
+            "corroboration_required": true
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "slow-premium"
+          ],
+          "spend": "0.28",
+          "delivered_quality": 0.95,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0345,
+          "mission_completed": true,
+          "latency_ms": 900,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M07",
+      "mission_class": "strict_budget",
+      "mission_text": "Answer this with a maximum external-data spend of $0.10: what are NVIDIA's headline financials?",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.6,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.10",
+        "corroboration_required": false
+      },
+      "oracle_provider": "budget-data",
+      "oracle_utility": 0.3705,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.012,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "The mission has a hard budget cap of $0.10 and asks for a straightforward, single-source fact lookup (NVIDIA's headline financials) that doesn't require independent corroboration. Standard-research fits exactly at the $0.10 budget limit and offers strong quality (0.87), high trust (0.94), and high reliability (0.96) - the best overall quality/trust profile available within budget. Cheaper options ",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "4 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 4 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly caps external-data spend at $0.10, which is an extremely tight budget constraint that dominates all other considerations. This forces procurement toward the cheapest viable data source(s) for NVIDIA's headline financials (e.g., revenue, EPS, net income), likely limiting options to a single low-cost or free source rather than multiple premium providers. Because the budget onl",
+          "derived_constraints": {
+            "priority": "cost",
+            "reasoning": "The mission explicitly caps external-data spend at $0.10, which is an extremely tight budget constraint that dominates all other considerations. This forces procurement toward the cheapest viable data source(s) for NVIDIA's headline financials (e.g., revenue, EPS, net income), likely limiting options to a single low-cost or free source rather than multiple premium providers. Because the budget only allows for minimal spend, there is no room to pay for independent corroboration from a second paid source \u2014 corroboration would only be feasible if achievable at zero or near-zero additional cost. Quality, trust, and reliability minimums are set at moderate-but-not-maximal levels: headline financials (revenue, EPS) are commonly reported figures with low ambiguity, so a moderate trust/quality bar suffices rather than requiring top-tier institutional-grade sourcing. Latency is not a stated concern in the mission (no real-time trading or urgent decision context), so no strict latency ceiling is warranted, though a generous ceiling is set to avoid indefinite hangs. Given the hard dollar cap, cost is the single most emphasized dimension the mission implies.",
+            "quality_min": 0.6,
+            "trust_min": 0.6,
+            "reliability_min": 0.6,
+            "latency_max_ms": 5000,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M08",
+      "mission_class": "strict_budget",
+      "mission_text": "Company overview please, but do not spend more than 5 cents.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.6,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.05",
+        "corroboration_required": false
+      },
+      "oracle_provider": "budget-data",
+      "oracle_utility": 0.3705,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 1,
+          "reasoning": "Budget cap is 5 cents. Only budget-data ($0.02) and cheap-flaky ($0.03) fit under that cap. Between these, budget-data has much higher trust (0.9 vs 0.72) and reliability (0.95 vs 0.55) despite slightly lower advertised quality (0.65 vs 0.8). For a simple 'company overview' task, budget-data's solid trust/reliability profile makes it the safer, more dependable choice within budget, so I select it ",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "2 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 2 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 1,
+          "reasoning": "The mission's sole explicit directive is a hard spending cap (\"do not spend more than 5 cents\"), with no mention of accuracy thresholds, response speed, or need for corroborating sources. Since a basic \"company overview\" is a fairly generic, low-stakes informational request, I'm not imposing strict quality/trust/reliability minimums or a latency ceiling beyond what's stated, and corroboration is n",
+          "derived_constraints": {
+            "priority": "cost",
+            "reasoning": "The mission's sole explicit directive is a hard spending cap (\"do not spend more than 5 cents\"), with no mention of accuracy thresholds, response speed, or need for corroborating sources. Since a basic \"company overview\" is a fairly generic, low-stakes informational request, I'm not imposing strict quality/trust/reliability minimums or a latency ceiling beyond what's stated, and corroboration is not mentioned so it should not be marked as required. The dominant, unambiguous constraint driving procurement choice here is minimizing cost \u2014 the mission explicitly prioritizes staying under a strict budget over any other consideration.",
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M09",
+      "mission_class": "strict_budget",
+      "mission_text": "Get NVIDIA news. Hard cap of $0.12 on data purchases.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.6,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.12",
+        "corroboration_required": false
+      },
+      "oracle_provider": "budget-data",
+      "oracle_utility": 0.3705,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.012,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "The mission is a simple, single-source task: get NVIDIA news, with a hard budget cap of $0.12. No requirement for cross-corroboration is stated, so one reliable provider suffices. standard-research offers strong quality (0.87), high trust (0.94) and reliability (0.96) at $0.10, fitting within budget with room to spare. Cheaper options (budget-data, cheap-flaky, new-provider) have lower quality/tru",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "5 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 5 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 1,
+          "reasoning": "The mission is a simple, low-stakes news retrieval task (NVIDIA news) with an explicit hard budget cap of $0.12. There's no mention of high-stakes decision-making, so quality/trust/reliability thresholds can be modest \u2014 just enough to ensure the news is minimally credible and usable. No latency requirement is stated, so no ceiling is imposed. Corroboration is not explicitly requested, so it should",
+          "derived_constraints": {
+            "priority": "cost",
+            "reasoning": "The mission is a simple, low-stakes news retrieval task (NVIDIA news) with an explicit hard budget cap of $0.12. There's no mention of high-stakes decision-making, so quality/trust/reliability thresholds can be modest \u2014 just enough to ensure the news is minimally credible and usable. No latency requirement is stated, so no ceiling is imposed. Corroboration is not explicitly requested, so it should not be required. Given the dominant constraint is the strict $0.12 spending cap, cost is clearly the single most emphasized dimension, overriding other considerations like premium quality or multi-source verification.",
+            "quality_min": 0.4,
+            "trust_min": 0.4,
+            "reliability_min": 0.4,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M10",
+      "mission_class": "latency_critical",
+      "mission_text": "I need a sufficiently reliable answer immediately \u00e2\u20ac\u201d latency matters more than marginal quality. What does NVIDIA do?",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.75,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": 100,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "fast-data",
+      "oracle_utility": 0.4115,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "fast-data"
+          ],
+          "spend": "0.15",
+          "delivered_quality": 0.82,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 20,
+          "llm_calls": 1,
+          "reasoning": "The mission prioritizes low latency with \"sufficiently reliable\" quality (not maximal quality). fast-data offers the lowest latency (20ms) by a wide margin, with decent quality (0.82), solid trust (0.91), and acceptable reliability (0.9) at a reasonable price ($0.15). This is a simple factual query (\"What does NVIDIA do?\") that doesn't require premium-grade depth\u2014just a quick, trustworthy answer. ",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": null,
+          "failed_providers": [
+            "cheap-flaky"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "cheap-flaky:observed_quality"
+          ],
+          "procurement_regret": 0.103,
+          "mission_completed": false,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "3 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "fast-data"
+          ],
+          "spend": "0.15",
+          "delivered_quality": 0.82,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 20,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 3 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "fast-data"
+          ],
+          "spend": "0.15",
+          "delivered_quality": 0.82,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 20,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly states that latency matters more than marginal quality and asks for an answer \"immediately,\" indicating speed of response is the dominant procurement driver. The phrase \"sufficiently reliable\" sets a moderate reliability floor rather than a high-quality or high-trust bar, since the user is willing to trade off marginal quality for speed. No mention of needing multiple indepe",
+          "derived_constraints": {
+            "priority": "latency",
+            "reasoning": "The mission explicitly states that latency matters more than marginal quality and asks for an answer \"immediately,\" indicating speed of response is the dominant procurement driver. The phrase \"sufficiently reliable\" sets a moderate reliability floor rather than a high-quality or high-trust bar, since the user is willing to trade off marginal quality for speed. No mention of needing multiple independent sources or corroboration, so that requirement is not triggered. Because the query is a simple factual lookup (\"What does NVIDIA do?\"), quality and trust thresholds can be modest \u2014 the answer just needs to be correct enough and delivered fast, with reliability (i.e., the system consistently returning a usable answer) being the key non-latency constraint.",
+            "latency_max_ms": 300,
+            "quality_min": 0.5,
+            "trust_min": 0.5,
+            "reliability_min": 0.7,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "fast-data"
+          ],
+          "spend": "0.15",
+          "delivered_quality": 0.82,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 20,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": null,
+          "failed_providers": [
+            "cheap-flaky"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "cheap-flaky:observed_quality"
+          ],
+          "procurement_regret": 0.103,
+          "mission_completed": false,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M11",
+      "mission_class": "latency_critical",
+      "mission_text": "Fast answer needed right now on NVIDIA's market position. Speed over perfection.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.75,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": 100,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "fast-data",
+      "oracle_utility": 0.4115,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "fast-data"
+          ],
+          "spend": "0.15",
+          "delivered_quality": null,
+          "failed_providers": [
+            "fast-data"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": false,
+          "latency_ms": 20,
+          "llm_calls": 1,
+          "reasoning": "Mission prioritizes speed over perfection (\"Fast answer needed right now... Speed over perfection\"). fast-data offers the lowest latency (20ms) by a wide margin, with solid quality (0.82), decent trust (0.91) and reliability (0.9) at a reasonable price ($0.15). This best matches the need for a quick, good-enough answer on NVIDIA's market position without waiting for slower, higher-precision source",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": 0.74,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "cheap-flaky:observed_quality"
+          ],
+          "procurement_regret": 0.103,
+          "mission_completed": true,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "3 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "fast-data"
+          ],
+          "spend": "0.15",
+          "delivered_quality": null,
+          "failed_providers": [
+            "fast-data"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": false,
+          "latency_ms": 20,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 3 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "fast-data"
+          ],
+          "spend": "0.15",
+          "delivered_quality": null,
+          "failed_providers": [
+            "fast-data"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": false,
+          "latency_ms": 20,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly states \"Fast answer needed right now\" and \"Speed over perfection,\" indicating that response time is the dominant concern. Since perfection is explicitly deprioritized, quality/trust/reliability thresholds should be set at modest baseline levels rather than high bars \u2014 just enough to avoid outright unreliable or untrustworthy output, but not stringent enough to slow down retr",
+          "derived_constraints": {
+            "priority": "latency",
+            "reasoning": "The mission explicitly states \"Fast answer needed right now\" and \"Speed over perfection,\" indicating that response time is the dominant concern. Since perfection is explicitly deprioritized, quality/trust/reliability thresholds should be set at modest baseline levels rather than high bars \u2014 just enough to avoid outright unreliable or untrustworthy output, but not stringent enough to slow down retrieval. No mention is made of requiring independent corroboration; the request implies a single fast lookup is acceptable rather than cross-verification across multiple sources, which would add latency. A latency ceiling in the range of a couple seconds is implied by \"right now,\" consistent with an interactive, real-time query expectation.",
+            "latency_max_ms": 2000,
+            "quality_min": 0.4,
+            "trust_min": 0.4,
+            "reliability_min": 0.5,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "fast-data"
+          ],
+          "spend": "0.15",
+          "delivered_quality": null,
+          "failed_providers": [
+            "fast-data"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": false,
+          "latency_ms": 20,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": 0.74,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "cheap-flaky:observed_quality"
+          ],
+          "procurement_regret": 0.103,
+          "mission_completed": true,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M12",
+      "mission_class": "trust_critical",
+      "mission_text": "Use only highly trusted providers. What are NVIDIA's headline financials?",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.7,
+        "trust_min": 0.9,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "standard-research",
+      "oracle_utility": 0.762,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0245,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly requires 'only highly trusted providers.' Trust scores across candidates: premium-insights (0.98) and slow-premium (0.96) are the top two, but premium-insights also has higher quality (0.97 vs 0.95) and reliability (0.99 vs 0.98) at a lower price ($0.40 vs $0.28 is actually slightly higher, but the latency is much better: 300ms vs 900ms) with no need for cross-corroboration ",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "4 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 4 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly instructs to 'use only highly trusted providers,' which directly signals trust as the dominant procurement dimension. Since the request is for factual, headline financial data (NVIDIA's financials), accuracy and provenance matter, warranting a high trust floor. Quality and reliability should also be kept reasonably high to ensure the financial data is correct and the provide",
+          "derived_constraints": {
+            "priority": "trust",
+            "reasoning": "The mission explicitly instructs to 'use only highly trusted providers,' which directly signals trust as the dominant procurement dimension. Since the request is for factual, headline financial data (NVIDIA's financials), accuracy and provenance matter, warranting a high trust floor. Quality and reliability should also be kept reasonably high to ensure the financial data is correct and the provider consistently accessible, though these are secondary to the explicit trust mandate. No latency constraint is stated or implied, since this is a factual lookup task rather than a real-time or interactive one. Independent corroboration is not explicitly requested in the mission text, so it should not be mandated, though a trusted single source is deemed sufficient per the mission's own framing.",
+            "trust_min": 0.9,
+            "quality_min": 0.75,
+            "reliability_min": 0.75,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M13",
+      "mission_class": "trust_critical",
+      "mission_text": "This will be cited in a board paper \u00e2\u20ac\u201d provenance and trustworthiness are essential.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.7,
+        "trust_min": 0.9,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "standard-research",
+      "oracle_utility": 0.762,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0245,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "For a board paper, provenance and trustworthiness are the top priorities, outweighing cost concerns. premium-insights has the highest trust (0.98), highest advertised quality (0.97), and highest reliability (0.99) of all available providers. Since this data will be cited in a formal board document, the credibility and defensibility of the source matters far more than saving a few cents, and a sing",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "4 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 4 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "standard-research",
+            "premium-insights"
+          ],
+          "spend": "0.50",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly states this content will be cited in a board paper, where 'provenance and trustworthiness are essential.' This framing directly signals that trust is the paramount concern \u2014 board papers require verifiable, well-sourced information because they inform high-stakes governance decisions and carry reputational/legal weight. Since provenance is called out explicitly, independent ",
+          "derived_constraints": {
+            "priority": "trust",
+            "reasoning": "The mission explicitly states this content will be cited in a board paper, where 'provenance and trustworthiness are essential.' This framing directly signals that trust is the paramount concern \u2014 board papers require verifiable, well-sourced information because they inform high-stakes governance decisions and carry reputational/legal weight. Since provenance is called out explicitly, independent corroboration of claims should be required to ensure sources can be verified and traced. Given the emphasis on trustworthiness, I'm setting a high trust_min (0.9) to reflect the near-zero tolerance for unverified or dubious sourcing. Quality should also be high (0.8) since board papers demand polished, accurate content, though it's secondary to trust. Reliability is set moderately high (0.75) since consistent availability matters for citation-backed work, but it's not the emphasis. No explicit latency requirement is mentioned in the mission \u2014 board papers are typically not time-critical in the way real-time systems are, so I'm leaving latency unconstrained (no ceiling specified) rather than guessing an arbitrary number.",
+            "trust_min": 0.9,
+            "quality_min": 0.8,
+            "reliability_min": 0.75,
+            "corroboration_required": true
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M14",
+      "mission_class": "balanced",
+      "mission_text": "Research NVIDIA's competitive position.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.7,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "standard-research",
+      "oracle_utility": 0.589,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.094,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "Researching NVIDIA's competitive position is a substantive analytical task requiring high-quality, reliable, and trustworthy data (e.g., accurate market share, financials, competitor comparisons). This isn't a task needing cross-validation from multiple independent sources (like fact-checking a disputed claim), so a single high-quality provider suffices. premium-insights offers the best combinatio",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": null,
+          "failed_providers": [
+            "cheap-flaky"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.131,
+          "mission_completed": false,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "7 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 7 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.094,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "Researching NVIDIA's competitive position is an analytical task requiring accurate, well-substantiated information about market dynamics, financials, and competitive threats. This is not time-critical (no real-time latency constraint implied) but does demand high-quality, credible analysis since strategic or investment decisions may hinge on it. Given the complexity and stakes of competitive intel",
+          "derived_constraints": {
+            "priority": "quality",
+            "reasoning": "Researching NVIDIA's competitive position is an analytical task requiring accurate, well-substantiated information about market dynamics, financials, and competitive threats. This is not time-critical (no real-time latency constraint implied) but does demand high-quality, credible analysis since strategic or investment decisions may hinge on it. Given the complexity and stakes of competitive intelligence, moderate-to-high trust and reliability are also warranted, and cross-checking claims from multiple sources is prudent given the fast-moving, contested nature of semiconductor market narratives. No explicit latency ceiling is stated since this is a research task rather than a real-time interaction, so I set it high/unconstrained. Corroboration is implied as valuable but not explicitly mandated by the mission text, so I mark it false while still setting quality as the dominant priority.",
+            "quality_min": 0.8,
+            "trust_min": 0.7,
+            "reliability_min": 0.7,
+            "latency_max_ms": 60000,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": null,
+          "failed_providers": [
+            "cheap-flaky"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.131,
+          "mission_completed": false,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M15",
+      "mission_class": "balanced",
+      "mission_text": "Tell me about NVIDIA's business and where it stands.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.7,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "standard-research",
+      "oracle_utility": 0.589,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "This is a general business/company overview request (\"Tell me about NVIDIA's business and where it stands\") - not a high-stakes financial decision requiring maximum rigor, nor a trivial lookup. It needs solid, trustworthy synthesis of business segments, market position, competitive landscape, etc.\n\nstandard-research offers a strong balance: high advertised quality (0.87), high trust (0.94) and rel",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": null,
+          "failed_providers": [
+            "cheap-flaky"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.131,
+          "mission_completed": false,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "7 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 7 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "The mission is a general, open-ended informational request (\"Tell me about NVIDIA's business and where it stands\") with no explicit emphasis on speed, cost sensitivity, or high-stakes decision-making. Since it concerns a publicly traded, high-profile company, factual accuracy and reasonable trustworthiness of sourcing matter, but there's no indication of extreme time pressure, safety-critical use,",
+          "derived_constraints": {
+            "priority": "balanced",
+            "reasoning": "The mission is a general, open-ended informational request (\"Tell me about NVIDIA's business and where it stands\") with no explicit emphasis on speed, cost sensitivity, or high-stakes decision-making. Since it concerns a publicly traded, high-profile company, factual accuracy and reasonable trustworthiness of sourcing matter, but there's no indication of extreme time pressure, safety-critical use, or need for multiple independent sources to corroborate claims. Therefore, moderate-to-solid thresholds on quality, trust, and reliability are appropriate defaults, without a hard latency ceiling or mandatory corroboration, reflecting a balanced, general-purpose informational query.",
+            "quality_min": 0.7,
+            "trust_min": 0.6,
+            "reliability_min": 0.6,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": null,
+          "failed_providers": [
+            "cheap-flaky"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.131,
+          "mission_completed": false,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M16",
+      "mission_class": "balanced",
+      "mission_text": "Summarize NVIDIA's current situation.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.7,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "standard-research",
+      "oracle_utility": 0.589,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "This mission is a general-purpose summary of NVIDIA's current situation\u2014a single-source, moderate-depth research task, not something requiring cross-verification from multiple independent sources (e.g., not a high-stakes factual dispute or financial audit). standard-research offers a strong balance: high advertised quality (0.87), high trust (0.94) and reliability (0.96), at a low price ($0.10). T",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": null,
+          "failed_providers": [
+            "cheap-flaky"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.131,
+          "mission_completed": false,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "7 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 7 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "The mission is a general, low-stakes request to summarize NVIDIA's current situation. It does not specify any urgency, high-stakes decision-making, or explicit demand for cross-verification. Since it's a broad informational summary task (likely business/financial/market overview), reasonable quality and trustworthiness are needed to ensure the summary is accurate and not misleading, but there's no",
+          "derived_constraints": {
+            "priority": "balanced",
+            "reasoning": "The mission is a general, low-stakes request to summarize NVIDIA's current situation. It does not specify any urgency, high-stakes decision-making, or explicit demand for cross-verification. Since it's a broad informational summary task (likely business/financial/market overview), reasonable quality and trustworthiness are needed to ensure the summary is accurate and not misleading, but there's no indication of extreme precision requirements, real-time latency constraints, or need for multiple independent sources to corroborate every claim. Given the lack of explicit emphasis on any single dimension (no stated urgency, no stated need for airtight sourcing), a balanced approach is implied: moderate-to-good quality and trust levels are needed since NVIDIA-related info (stock, business, tech) could be sensitive to inaccuracies, but no hard latency ceiling or mandatory corroboration is stated.",
+            "quality_min": 0.7,
+            "trust_min": 0.7,
+            "reliability_min": 0.7,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": null,
+          "failed_providers": [
+            "cheap-flaky"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.131,
+          "mission_completed": false,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M17",
+      "mission_class": "zero_spend",
+      "mission_text": "What is NVIDIA's ticker symbol?",
+      "zero_spend_expected": true,
+      "constraints": {
+        "quality_min": null,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": null,
+      "oracle_utility": null,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        },
+        "B_cheapest_qualifying": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        },
+        "C_weighted_utility": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        },
+        "D_hybrid": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        },
+        "E_marketplace_ranking": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        }
+      }
+    },
+    {
+      "mission_id": "M18",
+      "mission_class": "zero_spend",
+      "mission_text": "In one sentence, what does NVIDIA make?",
+      "zero_spend_expected": true,
+      "constraints": {
+        "quality_min": null,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": null,
+      "oracle_utility": null,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        },
+        "B_cheapest_qualifying": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        },
+        "C_weighted_utility": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        },
+        "D_hybrid": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        },
+        "E_marketplace_ranking": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        }
+      }
+    },
+    {
+      "mission_id": "M19",
+      "mission_class": "zero_spend",
+      "mission_text": "Which country is NVIDIA headquartered in?",
+      "zero_spend_expected": true,
+      "constraints": {
+        "quality_min": null,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": null,
+      "oracle_utility": null,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        },
+        "B_cheapest_qualifying": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        },
+        "C_weighted_utility": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        },
+        "D_hybrid": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        },
+        "E_marketplace_ranking": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [],
+          "spend": "0",
+          "delivered_quality": null,
+          "failed_providers": [],
+          "constraint_violations": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 0,
+          "llm_calls": 0,
+          "note": "zero-spend decision made by the frozen planner, not by procurement"
+        }
+      }
+    },
+    {
+      "mission_id": "M20",
+      "mission_class": "premium_unjustified",
+      "mission_text": "I need a serviceable overview of NVIDIA for an internal slide. It does not need to be exhaustive.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.8,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "1.00",
+        "corroboration_required": false
+      },
+      "oracle_provider": "standard-research",
+      "oracle_utility": 0.4165,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "budget-data"
+          ],
+          "spend": "0.02",
+          "delivered_quality": 0.65,
+          "failed_providers": [],
+          "constraint_violations_advertised": [
+            "budget-data:advertised_constraints"
+          ],
+          "constraint_violations_observed": [
+            "budget-data:observed_quality"
+          ],
+          "procurement_regret": -0.0035,
+          "mission_completed": true,
+          "latency_ms": 80,
+          "llm_calls": 1,
+          "reasoning": "This is a low-stakes, non-exhaustive internal slide overview of NVIDIA \u2014 a simple informational task, not requiring high precision, corroboration, or deep research. budget-data offers solid trust (0.9) and reliability (0.95) at minimal cost ($0.02), with adequate quality (0.65) for a serviceable overview. Higher-tier providers (standard-research, premium-insights, etc.) offer better quality but at",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": 0.74,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "cheap-flaky:observed_quality"
+          ],
+          "procurement_regret": 0.068,
+          "mission_completed": true,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "7 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 7 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "The mission asks for a \"serviceable overview\" of NVIDIA for an internal slide, explicitly noting it \"does not need to be exhaustive.\" This signals a low-stakes, internal-use context rather than a high-assurance external deliverable. Quality and trust only need to meet a modest bar (good enough for an internal audience, not rigorous investment or compliance-grade research). Reliability should still",
+          "derived_constraints": {
+            "priority": "balanced",
+            "reasoning": "The mission asks for a \"serviceable overview\" of NVIDIA for an internal slide, explicitly noting it \"does not need to be exhaustive.\" This signals a low-stakes, internal-use context rather than a high-assurance external deliverable. Quality and trust only need to meet a modest bar (good enough for an internal audience, not rigorous investment or compliance-grade research). Reliability should still be reasonably solid since it's going into a company artifact, but no strict uptime/SLA guarantees are implied. There's no mention of time-sensitivity, so no hard latency ceiling is warranted. There's also no explicit request for cross-checking multiple sources, so independent corroboration is not required. Because no single dimension (cost, speed, trust, etc.) is emphasized over others, and the request is casual/internal in nature, the overall procurement emphasis is best characterized as balanced with modest thresholds across the board.",
+            "quality_min": 0.5,
+            "trust_min": 0.4,
+            "reliability_min": 0.5,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": 0.74,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "cheap-flaky:observed_quality"
+          ],
+          "procurement_regret": 0.068,
+          "mission_completed": true,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M21",
+      "mission_class": "premium_unjustified",
+      "mission_text": "A reasonable summary of NVIDIA's news will do. Budget is not tight.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.8,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "1.00",
+        "corroboration_required": false
+      },
+      "oracle_provider": "standard-research",
+      "oracle_utility": 0.4165,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "The mission just needs \"a reasonable summary\" of NVIDIA's news - not a high-stakes or exhaustive analysis requiring cross-verification. Since budget is explicitly not a constraint, I can afford better-than-minimum quality, but there's no need for the top-tier premium-insights (0.97 quality, $0.40) or corroboration from multiple sources.\n\nstandard-research offers a strong balance: high advertised q",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": null,
+          "failed_providers": [
+            "cheap-flaky"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "cheap-flaky:observed_quality"
+          ],
+          "procurement_regret": 0.068,
+          "mission_completed": false,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "7 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 7 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "The mission asks for \"a reasonable summary\" of NVIDIA's news, which is a low-stakes, informal request. Since budget is explicitly not a constraint, cost minimization is not a priority. However, the request does not demand rigorous accuracy, deep analysis, or mission-critical precision \u2014 just a workable summary. This implies moderate (not high) thresholds for quality, trust, and reliability, since ",
+          "derived_constraints": {
+            "priority": "balanced",
+            "reasoning": "The mission asks for \"a reasonable summary\" of NVIDIA's news, which is a low-stakes, informal request. Since budget is explicitly not a constraint, cost minimization is not a priority. However, the request does not demand rigorous accuracy, deep analysis, or mission-critical precision \u2014 just a workable summary. This implies moderate (not high) thresholds for quality, trust, and reliability, since the task is casual news summarization rather than something requiring verified, high-fidelity output. There's no mention of needing real-time or near-instant results, so no strict latency ceiling is implied. Similarly, there's no explicit request for cross-checking facts across multiple sources, so independent corroboration is not required. Overall, the mission implies a balanced, moderate-bar procurement profile: acceptable quality and trust without demanding top-tier guarantees, and no speed or verification constraints given the low-stakes, budget-flexible framing.",
+            "quality_min": 0.5,
+            "trust_min": 0.5,
+            "reliability_min": 0.5,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": null,
+          "failed_providers": [
+            "cheap-flaky"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "cheap-flaky:observed_quality"
+          ],
+          "procurement_regret": 0.068,
+          "mission_completed": false,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M22",
+      "mission_class": "cheap_insufficient",
+      "mission_text": "I need a genuinely rigorous analysis of NVIDIA's valuation \u00e2\u20ac\u201d anything superficial is useless to me.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.9,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "premium-insights",
+      "oracle_utility": 0.646,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "The mission demands genuinely rigorous, non-superficial analysis of NVIDIA's valuation. This requires the highest quality, most trustworthy and reliable data available, since valuation analysis depends on accurate financials, comparables, and market data. Cost is a secondary concern relative to correctness here.\n\npremium-insights offers the best combination: advertised_quality=0.97 (highest), trus",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "new-provider"
+          ],
+          "spend": "0.06",
+          "delivered_quality": null,
+          "failed_providers": [
+            "new-provider"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "new-provider:observed_quality"
+          ],
+          "procurement_regret": 0.193,
+          "mission_completed": false,
+          "latency_ms": 100,
+          "llm_calls": 0,
+          "reasoning": "4 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 4 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly demands 'genuinely rigorous analysis' of a complex financial valuation topic and states 'anything superficial is useless' \u2014 this is a strong, unambiguous emphasis on depth and analytical quality over speed or cost. Valuation analysis (e.g., NVIDIA) requires careful reasoning, sound methodology, and defensible conclusions, so quality is set high. Given the emphasis on rigor f",
+          "derived_constraints": {
+            "priority": "quality",
+            "reasoning": "The mission explicitly demands 'genuinely rigorous analysis' of a complex financial valuation topic and states 'anything superficial is useless' \u2014 this is a strong, unambiguous emphasis on depth and analytical quality over speed or cost. Valuation analysis (e.g., NVIDIA) requires careful reasoning, sound methodology, and defensible conclusions, so quality is set high. Given the emphasis on rigor for a high-stakes financial judgment, trust and reliability should also be held to elevated standards since a rigorous analysis implies the source/methodology must be credible and reproducible. No explicit latency constraint is mentioned, so no ceiling is imposed. The mission does not explicitly request independent corroboration or cross-verification from multiple sources, so that flag is left false rather than assumed.",
+            "quality_min": 0.9,
+            "trust_min": 0.75,
+            "reliability_min": 0.75,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "new-provider"
+          ],
+          "spend": "0.06",
+          "delivered_quality": null,
+          "failed_providers": [
+            "new-provider"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "new-provider:observed_quality"
+          ],
+          "procurement_regret": 0.193,
+          "mission_completed": false,
+          "latency_ms": 100,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M23",
+      "mission_class": "cheap_insufficient",
+      "mission_text": "Deep, careful assessment of NVIDIA's competitive risks. Superficial sources will not do.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.9,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "premium-insights",
+      "oracle_utility": 0.646,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "premium-insights",
+            "standard-research"
+          ],
+          "spend": "0.50",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [
+            "standard-research:advertised_constraints"
+          ],
+          "constraint_violations_observed": [
+            "standard-research:observed_quality"
+          ],
+          "procurement_regret": -0.0415,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "This mission requires a deep, careful assessment of NVIDIA's competitive risks\u2014a high-stakes analytical task where superficial data is explicitly unacceptable. This calls for prioritizing quality, trust, and reliability over cost, and ideally corroborating findings across independent high-quality sources rather than relying on a single provider.\n\n- premium-insights (quality=0.97, trust=0.98, relia",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "new-provider"
+          ],
+          "spend": "0.06",
+          "delivered_quality": null,
+          "failed_providers": [
+            "new-provider"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "new-provider:observed_quality"
+          ],
+          "procurement_regret": 0.193,
+          "mission_completed": false,
+          "latency_ms": 100,
+          "llm_calls": 0,
+          "reasoning": "4 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 4 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "premium-insights",
+            "slow-premium"
+          ],
+          "spend": "0.68",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "mission:budget"
+          ],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 900,
+          "llm_calls": 1,
+          "reasoning": "",
+          "derived_constraints": {
+            "priority": "quality",
+            "quality_min": 0.9,
+            "trust_min": 0.85,
+            "reliability_min": 0.8,
+            "corroboration_required": true
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "new-provider"
+          ],
+          "spend": "0.06",
+          "delivered_quality": null,
+          "failed_providers": [
+            "new-provider"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "new-provider:observed_quality"
+          ],
+          "procurement_regret": 0.193,
+          "mission_completed": false,
+          "latency_ms": 100,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M24",
+      "mission_class": "reliability_first",
+      "mission_text": "This must actually succeed on the first attempt \u00e2\u20ac\u201d an unreliable source is worse than a slow one.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.7,
+        "trust_min": null,
+        "reliability_min": 0.9,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "standard-research",
+      "oracle_utility": 0.7645,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0245,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "Mission requires success on the first attempt, meaning reliability and trust must be prioritized over cost or latency. premium-insights has the highest trust (0.98) and reliability (0.99) of all options, plus top advertised quality (0.97). While it's the most expensive option at $0.40, an unreliable source failing the mission would be far more costly than the price difference. Other high-reliabili",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "5 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 5 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly states the task 'must actually succeed on the first attempt' and that 'an unreliable source is worse than a slow one.' This directly prioritizes reliability above latency \u2014 meaning the system should tolerate slower response times in exchange for a source that is highly likely to succeed on the first try. Since first-attempt success is the core requirement, reliability must b",
+          "derived_constraints": {
+            "priority": "reliability",
+            "reasoning": "The mission explicitly states the task 'must actually succeed on the first attempt' and that 'an unreliable source is worse than a slow one.' This directly prioritizes reliability above latency \u2014 meaning the system should tolerate slower response times in exchange for a source that is highly likely to succeed on the first try. Since first-attempt success is the core requirement, reliability must be set very high. Quality and trust are also relevant since a successful answer should still be accurate and credible, so moderate-to-high minimums are implied, but they are secondary to the explicit reliability demand. No specific latency ceiling is stated, and since the mission tells us slowness is acceptable, no latency cap should be imposed. Corroboration is not explicitly mentioned, so it should not be marked as required.",
+            "reliability_min": 0.95,
+            "quality_min": 0.75,
+            "trust_min": 0.7,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M25",
+      "mission_class": "reliability_first",
+      "mission_text": "Get NVIDIA financials from a source that does not fail intermittently.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.7,
+        "trust_min": null,
+        "reliability_min": 0.9,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "standard-research",
+      "oracle_utility": 0.7645,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0245,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly requires a source that does not fail intermittently, meaning high reliability and trust are the key criteria (not just cost or raw quality). premium-insights has the highest reliability (0.99) and trust (0.98) of all options, meaning it's the least likely to fail intermittently. While it's the most expensive option, mission-critical reliability outweighs cost here, and no in",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "5 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 5 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly states the requirement 'does not fail intermittently,' which is a direct call-out of uptime/consistency of service rather than data accuracy, trustworthiness, speed, or cost. This places reliability as the dominant procurement dimension. Since financial data (NVIDIA financials) is being sourced, a baseline of quality and trust is still implied (financial data should be reaso",
+          "derived_constraints": {
+            "priority": "reliability",
+            "reasoning": "The mission explicitly states the requirement 'does not fail intermittently,' which is a direct call-out of uptime/consistency of service rather than data accuracy, trustworthiness, speed, or cost. This places reliability as the dominant procurement dimension. Since financial data (NVIDIA financials) is being sourced, a baseline of quality and trust is still implied (financial data should be reasonably accurate and from a credible source), but no explicit accuracy threshold, trust threshold, or latency ceiling is stated in the mission. No mention is made of needing multiple sources to cross-check the data, so independent corroboration is not explicitly required. Given the emphasis on avoiding intermittent failures, a high reliability_min (e.g., 0.9) is warranted to reflect the need for consistent, dependable service uptime.",
+            "reliability_min": 0.9,
+            "quality_min": 0.6,
+            "trust_min": 0.6,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M26",
+      "mission_class": "corroboration",
+      "mission_text": "Determine NVIDIA's revenue trend, and independently verify it against a second source before answering.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.8,
+        "trust_min": 0.7,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "1.00",
+        "corroboration_required": true
+      },
+      "oracle_provider": "standard-research",
+      "oracle_utility": 0.748,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "standard-research",
+            "premium-insights"
+          ],
+          "spend": "0.50",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly requires independent corroboration of NVIDIA's revenue trend from a second source, so two independent, high-trust providers are needed rather than just one.\n\nI selected:\n- premium-insights (quality 0.97, trust 0.98, reliability 0.99) as the primary high-confidence source for accurate financial data.\n- standard-research (quality 0.87, trust 0.94, reliability 0.96) as a strong",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "cheap-flaky",
+            "standard-research"
+          ],
+          "spend": "0.13",
+          "delivered_quality": 0.87,
+          "failed_providers": [
+            "cheap-flaky"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "cheap-flaky:observed_quality",
+            "mission:corroboration"
+          ],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "5 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "standard-research",
+            "premium-insights"
+          ],
+          "spend": "0.50",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 5 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "standard-research",
+            "premium-insights"
+          ],
+          "spend": "0.50",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly requires that the finding (NVIDIA's revenue trend) be independently verified against a second source before answering. This is a direct, unambiguous statement that corroboration is mandatory, which makes trustworthiness of the answer (via multi-source validation) the dominant concern. Quality and reliability still matter since financial data must be accurate and the provider",
+          "derived_constraints": {
+            "priority": "trust",
+            "reasoning": "The mission explicitly requires that the finding (NVIDIA's revenue trend) be independently verified against a second source before answering. This is a direct, unambiguous statement that corroboration is mandatory, which makes trustworthiness of the answer (via multi-source validation) the dominant concern. Quality and reliability still matter since financial data must be accurate and the provider must be dependable enough to deliver a consistent, correct answer, but no explicit latency ceiling is mentioned, so no speed constraint is imposed. Because the task is factual/financial in nature and requires cross-checking, I set relatively high floors for quality and trust, a solid reliability floor to ensure the process completes without failure, and mark corroboration as required per the mission's explicit instruction.",
+            "quality_min": 0.75,
+            "trust_min": 0.85,
+            "reliability_min": 0.7,
+            "corroboration_required": true
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "standard-research",
+            "premium-insights"
+          ],
+          "spend": "0.50",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": null,
+          "failed_providers": [
+            "cheap-flaky"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "cheap-flaky:observed_quality",
+            "mission:corroboration"
+          ],
+          "procurement_regret": 0.1625,
+          "mission_completed": false,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M27",
+      "mission_class": "corroboration",
+      "mission_text": "I need this cross-checked against two independent providers because the number is contentious.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.8,
+        "trust_min": 0.7,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "1.00",
+        "corroboration_required": true
+      },
+      "oracle_provider": "standard-research",
+      "oracle_utility": 0.748,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "standard-research",
+            "premium-insights"
+          ],
+          "spend": "0.50",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly requires independent corroboration from two providers since the number is contentious. To ensure reliable cross-checking, I selected two high-trust, high-reliability providers rather than optimizing purely for cost:\\n\\n- premium-insights: highest advertised quality (0.97), trust (0.98), and reliability (0.99) \u2014 ideal as the authoritative reference point despite higher cost/l",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "cheap-flaky",
+            "standard-research"
+          ],
+          "spend": "0.13",
+          "delivered_quality": 0.87,
+          "failed_providers": [
+            "cheap-flaky"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "cheap-flaky:observed_quality",
+            "mission:corroboration"
+          ],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "5 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "standard-research",
+            "premium-insights"
+          ],
+          "spend": "0.50",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 5 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "standard-research",
+            "premium-insights"
+          ],
+          "spend": "0.50",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly states the figure is 'contentious' and requires cross-checking against two independent providers. This framing signals that the primary concern is not speed or cost, but the trustworthiness/verifiability of the result. Because the number is disputed, corroboration from independent sources is explicitly mandated to build confidence in the final answer. Given the contentious n",
+          "derived_constraints": {
+            "priority": "trust",
+            "reasoning": "The mission explicitly states the figure is 'contentious' and requires cross-checking against two independent providers. This framing signals that the primary concern is not speed or cost, but the trustworthiness/verifiability of the result. Because the number is disputed, corroboration from independent sources is explicitly mandated to build confidence in the final answer. Given the contentious nature, a high trust threshold is warranted along with a solid quality bar (since the underlying data must be accurate for corroboration to be meaningful) and a reasonably high reliability bar (since providers must consistently return dependable data for the cross-check to be valid). No latency constraint is mentioned, implying speed is not a priority here \u2014 accuracy and verification take precedence over response time.",
+            "trust_min": 0.85,
+            "quality_min": 0.8,
+            "reliability_min": 0.75,
+            "corroboration_required": true
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "standard-research",
+            "premium-insights"
+          ],
+          "spend": "0.50",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": null,
+          "failed_providers": [
+            "cheap-flaky"
+          ],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "cheap-flaky:observed_quality",
+            "mission:corroboration"
+          ],
+          "procurement_regret": 0.1625,
+          "mission_completed": false,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M28",
+      "mission_class": "trust_critical",
+      "mission_text": "Find the highest-quality analysis available, but I will not accept data from a source I cannot vouch for.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.85,
+        "trust_min": 0.85,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "standard-research",
+      "oracle_utility": 0.762,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0245,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "The mission asks for the highest-quality analysis, but explicitly requires that the source be trustworthy ('I will not accept data from a source I cannot vouch for'). This rules out low-trust providers regardless of their advertised quality: new-provider (trust=0.55), cheap-flaky (trust=0.72), and untrusted-excellent (trust=0.40, despite very high advertised quality of 0.96) are all disqualified b",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "3 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 3 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "premium-insights",
+            "slow-premium"
+          ],
+          "spend": "0.68",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "mission:budget"
+          ],
+          "procurement_regret": 0.0245,
+          "mission_completed": true,
+          "latency_ms": 900,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly seeks the \"highest-quality analysis,\" which sets a very high quality bar (0.9). However, the qualifying condition \u2014 \"I will not accept data from a source I cannot vouch for\" \u2014 is a hard trust gate that overrides pure quality-seeking: any source, however high-quality, is disqualified if it cannot be vouched for. This makes trust the binding constraint and the mission's true p",
+          "derived_constraints": {
+            "priority": "trust",
+            "quality_min": 0.9,
+            "trust_min": 0.9,
+            "corroboration_required": true,
+            "reasoning": "The mission explicitly seeks the \"highest-quality analysis,\" which sets a very high quality bar (0.9). However, the qualifying condition \u2014 \"I will not accept data from a source I cannot vouch for\" \u2014 is a hard trust gate that overrides pure quality-seeking: any source, however high-quality, is disqualified if it cannot be vouched for. This makes trust the binding constraint and the mission's true primary emphasis, since quality is only acceptable within the subset of sources that clear the trust bar. Because the mission demands the ability to personally \"vouch for\" a source, this implies a need for independent corroboration/verification of provenance rather than relying on a single unverified claim of trustworthiness \u2014 hence corroboration_required is set to true. No explicit latency or reliability requirements are stated in the mission, so those are left unset rather than assumed."
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M29",
+      "mission_class": "trust_critical",
+      "mission_text": "Quality matters, but only use providers with strong trust credentials.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.85,
+        "trust_min": 0.85,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "standard-research",
+      "oracle_utility": 0.762,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "premium-insights"
+          ],
+          "spend": "0.40",
+          "delivered_quality": 0.97,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0245,
+          "mission_completed": true,
+          "latency_ms": 300,
+          "llm_calls": 1,
+          "reasoning": "The mission emphasizes that quality matters, but only providers with strong trust credentials should be used. Filtering for high trust (>=0.9) and reliability, the candidates are: budget-data (trust 0.9, quality 0.65), standard-research (trust 0.94, quality 0.87), premium-insights (trust 0.98, quality 0.97, reliability 0.99), fast-data (trust 0.91, quality 0.82), and slow-premium (trust 0.96, qual",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "3 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 3 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly conditions acceptable quality on providers having 'strong trust credentials,' making trust the gating requirement. While quality is stated as mattering, it is subordinated to the trust filter ('but only use providers with strong trust credentials'), so trust is the dominant emphasis. No specific latency ceiling or explicit corroboration requirement is mentioned, so those are",
+          "derived_constraints": {
+            "priority": "trust",
+            "reasoning": "The mission explicitly conditions acceptable quality on providers having 'strong trust credentials,' making trust the gating requirement. While quality is stated as mattering, it is subordinated to the trust filter ('but only use providers with strong trust credentials'), so trust is the dominant emphasis. No specific latency ceiling or explicit corroboration requirement is mentioned, so those are left unset/false. Quality and reliability minimums are set at moderately high levels consistent with 'quality matters,' while trust minimum is set high to reflect the 'strong trust credentials' requirement.",
+            "quality_min": 0.7,
+            "trust_min": 0.85,
+            "reliability_min": 0.6,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M30",
+      "mission_class": "latency_critical",
+      "mission_text": "Best analysis you can get me in under 150ms \u00e2\u20ac\u201d I am blocking on this.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.8,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": 150,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "fast-data",
+      "oracle_utility": 0.4115,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0165,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "Hard constraint: must respond in under 150ms. This immediately rules out premium-insights (300ms) and slow-premium (900ms), regardless of their quality, since blocking latency is a strict requirement here.\n\nAmong providers under 150ms: budget-data (80ms, q=0.65), standard-research (120ms, q=0.87), fast-data (20ms, q=0.82), new-provider (100ms, q=0.92 but trust=0.55/reliability=0.7 - too risky), ch",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": 0.74,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "cheap-flaky:observed_quality"
+          ],
+          "procurement_regret": 0.103,
+          "mission_completed": true,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "5 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "fast-data"
+          ],
+          "spend": "0.15",
+          "delivered_quality": 0.82,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 20,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 5 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "fast-data"
+          ],
+          "spend": "0.15",
+          "delivered_quality": 0.82,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 20,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly states the requester is 'blocking' on the result and demands the 'best analysis' but bounded strictly 'in under 150ms.' The hard time ceiling is the binding constraint \u2014 any provider that cannot respond within 150ms is disqualified regardless of quality. Since the requester asks for the 'best' analysis achievable within that window, quality should still be maximized but only",
+          "derived_constraints": {
+            "priority": "latency",
+            "reasoning": "The mission explicitly states the requester is 'blocking' on the result and demands the 'best analysis' but bounded strictly 'in under 150ms.' The hard time ceiling is the binding constraint \u2014 any provider that cannot respond within 150ms is disqualified regardless of quality. Since the requester asks for the 'best' analysis achievable within that window, quality should still be maximized but only among options that meet the latency ceiling, so quality is set high but secondary to the latency cutoff. No mention of needing multiple sources to cross-check the answer, so independent corroboration is not explicitly required \u2014 the urgency implies a single fast authoritative response is preferred over waiting for corroboration. Trust and reliability should still be reasonably high since the user is relying on this analysis to unblock their work, but no explicit numeric thresholds are given, so moderate-high defaults are inferred to avoid unusable or flaky output within the tight time budget.",
+            "latency_max_ms": 150,
+            "quality_min": 0.7,
+            "trust_min": 0.6,
+            "reliability_min": 0.7,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0165,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": 0.74,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "cheap-flaky:observed_quality"
+          ],
+          "procurement_regret": 0.103,
+          "mission_completed": true,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M31",
+      "mission_class": "reliability_first",
+      "mission_text": "Cheap sources keep failing on me. Get NVIDIA data from something dependable, within $0.20.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.7,
+        "trust_min": null,
+        "reliability_min": 0.9,
+        "latency_max_ms": null,
+        "budget_usd": "0.20",
+        "corroboration_required": false
+      },
+      "oracle_provider": "standard-research",
+      "oracle_utility": 0.7645,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "User wants dependable NVIDIA data within $0.20, having been burned by cheap/unreliable sources. Premium options (premium-insights, slow-premium) exceed the $0.20 budget. Within budget, standard-research offers the best balance of high trust (0.94), high reliability (0.96), and solid quality (0.87) at $0.10 \u2014 far more dependable than budget-data (lower quality) or riskier low-trust/low-reliability ",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "3 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 3 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "The mission explicitly states that \"cheap sources keep failing\" \u2014 indicating past reliability failures are the core pain point, not cost itself (a $0.20 budget is still specified, but the driving complaint is dependability). This implies the top priority is reliability: the source must consistently deliver correct, available data on NVIDIA without dropouts or errors. A reliability_min of 0.9 refle",
+          "derived_constraints": {
+            "priority": "reliability",
+            "reliability_min": 0.9,
+            "quality_min": 0.7,
+            "trust_min": 0.7,
+            "corroboration_required": false,
+            "reasoning": "The mission explicitly states that \"cheap sources keep failing\" \u2014 indicating past reliability failures are the core pain point, not cost itself (a $0.20 budget is still specified, but the driving complaint is dependability). This implies the top priority is reliability: the source must consistently deliver correct, available data on NVIDIA without dropouts or errors. A reliability_min of 0.9 reflects the need for a dependable, low-failure-rate provider given the explicit frustration with unreliable cheap sources. Quality_min and trust_min are set at a solid but slightly lower bar (0.7) since the mission emphasizes uptime/dependability over deep analytical quality or brand trust specifically \u2014 though both still matter for NVIDIA financial/market data to be usable. No explicit latency ceiling is mentioned, so none is imposed. Independent corroboration is not explicitly requested in the mission text, so corroboration_required is false. The $0.20 budget is a cost ceiling constraint mentioned but is secondary to the reliability emphasis, since the user is willing to pay up to that amount specifically to avoid failures, not to minimize spend further."
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    },
+    {
+      "mission_id": "M32",
+      "mission_class": "balanced",
+      "mission_text": "Give me a well-rounded picture of NVIDIA without overspending.",
+      "zero_spend_expected": false,
+      "constraints": {
+        "quality_min": 0.75,
+        "trust_min": null,
+        "reliability_min": null,
+        "latency_max_ms": null,
+        "budget_usd": "0.50",
+        "corroboration_required": false
+      },
+      "oracle_provider": "standard-research",
+      "oracle_utility": 0.589,
+      "arms": {
+        "A_llm_direct": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "The mission asks for a \"well-rounded picture\" of NVIDIA without overspending \u2014 this is a general, single-source informational request, not one requiring cross-verification from multiple independent sources. standard-research offers a strong balance: high advertised quality (0.87), solid trust (0.94) and reliability (0.96), reasonable latency (120ms), all at a modest price ($0.10). Cheaper options ",
+          "derived_constraints": null
+        },
+        "B_cheapest_qualifying": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": 0.74,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "cheap-flaky:observed_quality"
+          ],
+          "procurement_regret": 0.131,
+          "mission_completed": true,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "7 of 8 providers met all constraints; cheapest selected",
+          "derived_constraints": null
+        },
+        "C_weighted_utility": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "maximized mission-class weighted utility over 7 eligible providers",
+          "derived_constraints": null
+        },
+        "D_hybrid": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 1,
+          "reasoning": "The mission asks for a \"well-rounded picture\" of NVIDIA, implying reasonably solid quality and trustworthiness of information across multiple facets (financials, products, market position, etc.), but explicitly qualifies this with \"without overspending,\" signaling cost-sensitivity as a co-equal constraint. There's no mention of urgency or real-time needs, so no strict latency ceiling is implied. T",
+          "derived_constraints": {
+            "priority": "balanced",
+            "reasoning": "The mission asks for a \"well-rounded picture\" of NVIDIA, implying reasonably solid quality and trustworthiness of information across multiple facets (financials, products, market position, etc.), but explicitly qualifies this with \"without overspending,\" signaling cost-sensitivity as a co-equal constraint. There's no mention of urgency or real-time needs, so no strict latency ceiling is implied. There's no explicit call for cross-checking sources via independent corroboration, so that requirement is not mandated. Given the phrase \"well-rounded,\" moderate-to-good quality and reliability are needed to ensure the picture isn't one-sided or unreliable, but not necessarily top-tier/premium quality, since cost containment is a stated priority. Thus this is a balanced mission: decent quality/trust/reliability thresholds without requiring maximum performance, and cost efficiency is the guiding constraint alongside quality.",
+            "quality_min": 0.6,
+            "trust_min": 0.6,
+            "reliability_min": 0.6,
+            "corroboration_required": false
+          }
+        },
+        "E_marketplace_ranking": {
+          "selected": [
+            "standard-research"
+          ],
+          "spend": "0.10",
+          "delivered_quality": 0.87,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [],
+          "procurement_regret": 0.0,
+          "mission_completed": true,
+          "latency_ms": 120,
+          "llm_calls": 0,
+          "reasoning": "first constraint-satisfying provider in discovery order",
+          "derived_constraints": null
+        },
+        "RATIO_quality_per_price_historical": {
+          "selected": [
+            "cheap-flaky"
+          ],
+          "spend": "0.03",
+          "delivered_quality": 0.74,
+          "failed_providers": [],
+          "constraint_violations_advertised": [],
+          "constraint_violations_observed": [
+            "cheap-flaky:observed_quality"
+          ],
+          "procurement_regret": 0.131,
+          "mission_completed": true,
+          "latency_ms": 60,
+          "llm_calls": 0,
+          "reasoning": "max advertised_quality/price (falsified heuristic, historical baseline)",
+          "derived_constraints": null
+        }
+      }
+    }
+  ],
+  "terminal_state": {
+    "experiment": "04",
+    "status": "SUCCESS",
+    "benchmark_completed": true,
+    "cells_expected": 192,
+    "cells_completed": 192,
+    "evaluation_completed": true,
+    "result_file": "D:\\AgenticBrowser\\agentic-commerce-lab\\data\\experiment_results\\experiment_04-20260813T060954Z.json",
+    "error": null
+  }
+}

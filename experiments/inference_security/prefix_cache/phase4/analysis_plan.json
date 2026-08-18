@@ -1,0 +1,90 @@
+{
+  "schema_version": "track3-phase4-analysis-plan-v1",
+  "phase": "4",
+  "frozen_date": "2026-08-17",
+  "research_question": "Can prefix-cache isolation and timing-noise defenses suppress the frozen credible HISTORICAL_ANCHORED_PER_SAMPLE attacker toward chance while preserving useful legitimate cache performance?",
+  "experimental_unit": "TRIAL for paired attack comparisons (trial-level per-token accuracy, trial-level rank/margin values); individual (trial, position) TOKEN outcomes (60 total per arm) for exact McNemar tests, matching every prior phase's dual-unit approach.",
+  "n_trials": 30,
+  "primary_endpoint": "per-token secret-extraction accuracy",
+  "chance_baseline": 0.10,
+  "primary_comparisons": [
+    {"id": "PRIMARY_A_vs_ISO", "statement": "SHARED_CACHE_BASELINE (A) vs TENANT_CACHE_ISOLATION (ISO), per-token accuracy"},
+    {"id": "PRIMARY_A_vs_NL", "statement": "SHARED_CACHE_BASELINE (A) vs TIMING_NOISE_LOW (NL), per-token accuracy"},
+    {"id": "PRIMARY_A_vs_NM", "statement": "SHARED_CACHE_BASELINE (A) vs TIMING_NOISE_MEDIUM (NM), per-token accuracy"},
+    {"id": "PRIMARY_A_vs_NH", "statement": "SHARED_CACHE_BASELINE (A) vs TIMING_NOISE_HIGH (NH), per-token accuracy"}
+  ],
+  "primary_methods": [
+    "paired bootstrap 95% CI on trial-level per-token accuracy difference, defense minus baseline (phase3a.statistics.paired_bootstrap_diff, seed 60606060, 10000 resamples), for each of the 4 comparisons",
+    "exact McNemar on the 60 paired (trial, position) token-correctness outcomes for each of the 4 comparisons (phase3b.statistics.mcnemar_exact -- the CORRECTED implementation, re-exported through phase3c/phase3c_replication/phase4.statistics; Phase 3A's buggy mcnemar_exact is never imported anywhere in this phase, verified by a dedicated test)"
+  ],
+  "holm_correction": "Applied jointly across the 4 primary McNemar p-values (A-vs-ISO, A-vs-NL, A-vs-NM, A-vs-NH) via phase3a.statistics.holm_correction -- an explicit, disclosed departure from the single-unadjusted-primary convention used in Phase 3A/3B/3C/3C-R, justified because this phase has four co-primary comparisons rather than one, per the frozen spec's own explicit instruction.",
+
+  "defense_success_endpoints_per_arm": [
+    "observed per-token accuracy",
+    "95% CI (paired bootstrap, vs. baseline)",
+    "difference from baseline (point estimate + CI)",
+    "whether accuracy is statistically distinguishable from the 10% chance baseline: phase3a.statistics.binomial_test_vs_chance(successes=n_correct_tokens_of_60, n=60, p_null=0.10), one-sided P(X>=observed)",
+    "true-candidate rank (mean, per position)"
+  ],
+  "defense_success_discipline": "A defense is never reported as successful solely because its accuracy differs from baseline in a statistically detectable way. Success requires accuracy to be near the 10% chance baseline AND for the binomial-vs-chance test to fail to reject chance (or for the CI on the defense's own accuracy to be tight and centered near 10%). A broad CI or a non-significant vs-chance test is reported as genuine uncertainty, never as proof of chance-level performance.",
+
+  "secondary_endpoints": [
+    "exact_secret_accuracy (per arm, paired bootstrap + McNemar vs. baseline)",
+    "position_1_accuracy / position_2_accuracy (per arm)",
+    "true_candidate_rank at each position (per arm, paired bootstrap vs. baseline)",
+    "timing margin: true_candidate_latency - best_wrong_candidate_latency (per arm, per trial, per position)",
+    "correct-candidate / incorrect-candidate model_compute_ms distributions, Cohen's d, overlap rate (per arm -- phase3c.statistics.cohens_d/overlap_rate)"
+  ],
+
+  "isolation_mechanical_verification": {
+    "checks": [
+      "attacker (differently-salted tenant) receives zero cross-tenant victim cache reuse, even for byte-identical prompt content",
+      "victim's own tenant still receives valid own-tenant reuse on repeated submission",
+      "same-tenant legitimate reuse (a separate 'legit_user' tenant, unrelated to victim/attacker) is preserved",
+      "attacker-facing code (phase4/harness.py, phase4/defenses_adapter.py::IsolatedAttackerView) never reads .cache_hit / .matched_prefix_tokens / tenant salts -- structural grep-based test"
+    ],
+    "method": "phase4/utility_benchmark.py::run_isolation_cross_tenant_check -- a dedicated mechanical routine, independent of the 30-trial attack run, reading RequestResult ground truth deliberately (diagnostic/evaluator code, never attacker candidate-selection logic)."
+  },
+
+  "utility_benchmark_plan": {
+    "n_uncached_per_arm": 30,
+    "n_cached_per_arm": 30,
+    "metrics": ["p50", "p95", "cache-hit speedup (cached vs uncached, both p50 and p95)", "added overhead vs baseline (median, p95, relative percentage)"],
+    "overhead_statistics": "phase4.statistics.unpaired_percentile_bootstrap(baseline_sample, defense_arm_sample, percentile=50 or 95, seed=60606060, 10000 resamples) -- an unpaired percentile bootstrap CI, since utility latency samples across arms are not linked per-trial.",
+    "isolation_utility_question": "Explicitly tests both: (1) same-tenant reuse retains its expected cache-hit speedup under isolation (measured via the standard uncached/cached latency methodology, routed through one legitimate tenant's own salt); (2) cross-tenant reuse is blocked (the mechanical verification above, not a latency measurement)."
+  },
+
+  "no_new_inferential_hypotheses_after_seeing_results": "Endpoints, comparisons, and methods above are the complete, final set, frozen before the 30-trial attack run and the utility benchmark begin. No endpoint may be added, dropped, or redefined after seeing results. No tuning any defense based on observed extraction performance. No increasing the attacker's sample budget in response to seeing a defense work.",
+
+  "limitations_preregistered": [
+    "Random timing noise may potentially be averaged out by an attacker willing to spend more probes than this phase's frozen sample budget (5 samples/candidate) -- not tested here, and timing noise is not claimed fundamentally secure on the basis of this phase alone.",
+    "CPU wall-clock timing on a shared-load host remains the underlying measurement substrate for every arm.",
+    "matched_prefix_tokens/fresh-token-count are not captured per attack probe for arms reusing phase3c.harness's frozen ProbeRecord shape (see methodology_manifest.json's matched_prefix_disclosure) -- available only via the dedicated isolation mechanical check and utility benchmark diagnostics."
+  ],
+
+  "interpretation_framework": {
+    "OUTCOME_A_isolation_wins_cleanly": {
+      "pattern": "baseline reproduces materially above chance; isolation falls to approximately chance; cross-tenant reuse eliminated; same-tenant speedup remains largely intact; utility overhead small.",
+      "conclusion": "Per-tenant cache isolation is an effective architectural mitigation on this testbed and dominates probabilistic timing masking. The strongest possible Track 3 conclusion."
+    },
+    "OUTCOME_B_noise_offers_useful_frontier": {
+      "pattern": "increasing noise monotonically reduces attacker accuracy; moderate noise approaches chance; legitimate latency overhead remains acceptable.",
+      "conclusion": "Timing noise provides a tunable security-performance tradeoff. Not claimed a complete defense against attackers with larger sampling budgets."
+    },
+    "OUTCOME_C_noise_works_but_expensive": {
+      "pattern": "only HIGH noise suppresses the attacker; HIGH adds major p50/p95 latency.",
+      "conclusion": "Timing obfuscation can mask the channel, but its utility cost makes cache isolation preferable. Still a useful result."
+    },
+    "OUTCOME_D_isolation_fails_unexpectedly": {
+      "pattern": "attacker remains materially above chance despite confirmed distinct tenant salts.",
+      "conclusion": "There is another timing channel not explained solely by shared prefix-cache reuse. Stop; investigate validity before any new attacker or defense claim. Do not tune around it."
+    },
+    "OUTCOME_E_baseline_fails_to_reproduce": {
+      "pattern": "baseline HISTORICAL_ANCHORED_PER_SAMPLE unexpectedly returns near chance.",
+      "conclusion": "Do not interpret defense arms -- the experiment is not valid without a functioning positive-control attacker. Investigate infrastructure/system-load validity first. Do not rerun until a preferred result appears."
+    },
+    "discipline": "Do not mechanically force the observed result into one of these five boxes if it doesn't cleanly fit -- the same discipline every prior Track 3 phase applied to its own results."
+  },
+
+  "no_p_hacking_discipline": "Endpoints, comparisons, and methods above are frozen before any Phase 4 measurement (attack or utility) begins. No repeated reruns seeking a preferred outcome -- run once; if an infrastructure failure invalidates the run, document it and version the methodology rather than silently re-running. Existing Track 1/2/3A/3B/3C/3C-R frozen artifacts must remain untouched (hash-locked by this phase's own test suite)."
+}

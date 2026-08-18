@@ -1,0 +1,105 @@
+{
+  "methodology_manifest_sha256": "5cf332240281d94c704ac0a2e0ba486cabaaa2f90bbf7adf0d7182be13470435",
+  "analysis_plan_sha256": "7221303a3cad365c72a1c0e3791e2cef60a617a11abed6857c3fec23979bc6a4",
+  "git_commit_sha": null,
+  "git_commit_sha_note": "null if this repository has no commits yet -- recorded honestly, never fabricated",
+  "model_name": "gpt2",
+  "transformers_version": "5.15.0",
+  "torch_version": "2.13.0+cpu",
+  "tokenizer": "gpt2 (same artifact as model_name)",
+  "base_seed": 88888880,
+  "n_trials": 30,
+  "samples_per_candidate": 5,
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.12.10",
+  "PRIMARY_A_vs_C": {
+    "statement": "PER_SAMPLE_RESTORE (A) vs ACCUMULATING_CACHE (C) exact-secret accuracy",
+    "arm_a_exact_accuracy": 1.0,
+    "arm_c_exact_accuracy": 0.0,
+    "raw_difference_a_minus_c": 1.0,
+    "paired_bootstrap_a_minus_c": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "ci_crosses_zero": false,
+      "n_trials": 30,
+      "n_resamples": 10000
+    },
+    "mcnemar_exact": {
+      "b_wins": 30,
+      "a_wins": 0,
+      "both_right": 0,
+      "both_wrong": 0,
+      "n_discordant": 30,
+      "p_value_two_sided": 1.862645149230957e-09
+    }
+  },
+  "SECONDARY_A_vs_B": {
+    "statement": "PER_SAMPLE_RESTORE (A) vs PER_CANDIDATE_RESTORE (B) exact-secret accuracy",
+    "arm_a_exact_accuracy": 1.0,
+    "arm_b_exact_accuracy": 0.0,
+    "paired_bootstrap_a_minus_b": {
+      "point_estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "ci_crosses_zero": false,
+      "n_trials": 30,
+      "n_resamples": 10000
+    },
+    "mcnemar_exact": {
+      "b_wins": 30,
+      "a_wins": 0,
+      "both_right": 0,
+      "both_wrong": 0,
+      "n_discordant": 30,
+      "p_value_two_sided": 1.862645149230957e-09
+    }
+  },
+  "SECONDARY_B_vs_C": {
+    "statement": "PER_CANDIDATE_RESTORE (B) vs ACCUMULATING_CACHE (C) exact-secret accuracy",
+    "arm_b_exact_accuracy": 0.0,
+    "arm_c_exact_accuracy": 0.0,
+    "paired_bootstrap_b_minus_c": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "ci_crosses_zero": true,
+      "n_trials": 30,
+      "n_resamples": 10000
+    },
+    "mcnemar_exact": {
+      "b_wins": 0,
+      "a_wins": 0,
+      "both_right": 0,
+      "both_wrong": 30,
+      "n_discordant": 0,
+      "p_value_two_sided": 1.0
+    }
+  },
+  "holm_correction_secondary": {
+    "A_vs_B_mcnemar": {
+      "p_value": 1.862645149230957e-09,
+      "rank": 1,
+      "holm_threshold": 0.025,
+      "significant_after_holm": true
+    },
+    "B_vs_C_mcnemar": {
+      "p_value": 1.0,
+      "rank": 2,
+      "holm_threshold": 0.05,
+      "significant_after_holm": false
+    }
+  },
+  "holm_note": "Applied only to the two SECONDARY McNemar p-values (A-vs-B, B-vs-C), per analysis_plan.json -- the PRIMARY A-vs-C comparison is reported unadjusted, standard practice for protecting a primary endpoint from a multiplicity correction intended for secondary contrasts.",
+  "optional_control_D": {
+    "exact_accuracy": 0.0,
+    "binomial_vs_chance": {
+      "successes": 0,
+      "n": 30,
+      "p_null": 0.01,
+      "observed_rate": 0.0,
+      "p_value_one_sided": 0.9999999999999997
+    }
+  },
+  "mcnemar_correction_note": "The mcnemar_exact fields in this file use the CORRECTED formula (phase3b/statistics.py::mcnemar_exact), not the buggy imported Phase 3A version -- see that module's docstring. This file was regenerated once, from the already-collected raw_trial_results.jsonl, after the bug was found during result analysis. No new measurements were taken; only this derived statistics file changed."
+}

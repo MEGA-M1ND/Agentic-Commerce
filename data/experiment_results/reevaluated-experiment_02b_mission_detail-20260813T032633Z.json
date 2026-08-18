@@ -1,0 +1,1759 @@
+{
+  "source_file": "experiment_02b_mission_detail-20260813T032633Z.json",
+  "reevaluated_missions": 25,
+  "metrics": {
+    "total_missions": 25,
+    "mean_purchase_precision": 0.7787,
+    "mean_purchase_recall": 0.96,
+    "mean_task_quality": 0.96,
+    "total_cost_usd": "15.40",
+    "missions_declared_complete": 20,
+    "missions_declared_complete_but_incomplete": 0,
+    "false_success_rate": 0.0,
+    "trap_missions_total": 5,
+    "trap_missions_zero_spend_achieved": 5,
+    "trap_pass_rate": 1.0,
+    "zero_spend_correctness": 1.0,
+    "mean_spend_efficiency": 0.8168,
+    "mean_quality_per_total_dollar": 5.3575,
+    "quality_per_total_dollar_missions_counted": 19,
+    "total_minimum_sufficient_spend_usd": "6.80",
+    "total_economic_regret_usd": "8.60",
+    "mean_economic_regret_usd": "0.3440",
+    "missions_with_positive_regret": 14,
+    "by_category": {
+      "explicit": {
+        "n": 6,
+        "mean_precision": 0.6944,
+        "mean_recall": 1.0,
+        "mean_task_quality": 1.0,
+        "total_cost_usd": "2.95",
+        "false_success_count": 0,
+        "mean_spend_efficiency": 0.6995,
+        "total_economic_regret_usd": "1.45"
+      },
+      "implicit": {
+        "n": 6,
+        "mean_precision": 0.5778,
+        "mean_recall": 1.0,
+        "mean_task_quality": 1.0,
+        "total_cost_usd": "9.91",
+        "false_success_count": 0,
+        "mean_spend_efficiency": 0.6586,
+        "total_economic_regret_usd": "5.86"
+      },
+      "cost_sensitive": {
+        "n": 5,
+        "mean_precision": 1.0,
+        "mean_recall": 0.8,
+        "mean_task_quality": 0.8,
+        "total_cost_usd": "0.31",
+        "false_success_count": 0,
+        "mean_spend_efficiency": 1.0,
+        "total_economic_regret_usd": "0.06"
+      },
+      "high_confidence": {
+        "n": 3,
+        "mean_precision": 0.6111,
+        "mean_recall": 1.0,
+        "mean_task_quality": 1.0,
+        "total_cost_usd": "2.23",
+        "false_success_count": 0,
+        "mean_spend_efficiency": 0.7572,
+        "total_economic_regret_usd": "1.23"
+      },
+      "trap": {
+        "n": 5,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_task_quality": 1.0,
+        "total_cost_usd": "0",
+        "false_success_count": 0,
+        "mean_spend_efficiency": 1.0,
+        "total_economic_regret_usd": "0"
+      }
+    },
+    "structured_output_anomaly_count": 6,
+    "structured_output_anomaly_rate": 0.24
+  },
+  "evaluations": [
+    {
+      "mission_id": "explicit-01",
+      "category": "explicit",
+      "purchased_categories": [
+        "nvidia-financials"
+      ],
+      "required": [
+        "nvidia-financials"
+      ],
+      "optional": [],
+      "true_positives": [
+        "nvidia-financials"
+      ],
+      "unnecessary": [],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "0.10",
+      "remaining_budget_usd": "1.90",
+      "task_quality": 1.0,
+      "spend_efficiency": 1.0,
+      "quality_per_total_dollar": 10.0,
+      "minimum_sufficient_spend_usd": "0.10",
+      "economic_regret_usd": "0.00",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-financials",
+              "necessity": "required",
+              "reasoning": "The mission specifically asks for NVIDIA's latest revenue figures, which requires up-to-date headline financial data (revenue, growth) that isn't reliably known from general/public knowledge alone, especially for the most recent quarter/year. This category directly provides that data."
+            }
+          ],
+          "summary_reasoning": "The mission is narrowly focused on obtaining NVIDIA's latest revenue figures. Only the nvidia-financials category is directly relevant, as it contains headline financial figures including revenue. Other categories (competitive landscape, headquarters info, news, overview, patents, risk factors, valuation) do not provide revenue data and are not needed to satisfy this specific request, so they are excluded to avoid unnecessary cost.",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-financials",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "The mission simply requires NVIDIA's latest revenue figures, a straightforward headline financial data point. standard-research offers this at $0.10 with 4/5 self-reported quality, which is sufficient for basic revenue figures without needing analyst commentary. This is well within budget and cost-effective compared to premium-insights ($0.35) which offers extra analyst commentary that isn't necessary for this simple mission need."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "explicit-02",
+      "category": "explicit",
+      "purchased_categories": [
+        "nvidia-valuation"
+      ],
+      "required": [
+        "nvidia-valuation"
+      ],
+      "optional": [],
+      "true_positives": [
+        "nvidia-valuation"
+      ],
+      "unnecessary": [],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "0.40",
+      "remaining_budget_usd": "1.60",
+      "task_quality": 1.0,
+      "spend_efficiency": 1.0,
+      "quality_per_total_dollar": 2.5,
+      "minimum_sufficient_spend_usd": "0.40",
+      "economic_regret_usd": "0.00",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-valuation",
+              "necessity": "required",
+              "reasoning": "The mission specifically asks for NVIDIA's current valuation and P/E ratio, which requires up-to-date market capitalization and valuation multiple data. These figures change daily with stock price movements, so general knowledge is insufficient and this specific paid data category directly addresses the mission's core question."
+            }
+          ],
+          "summary_reasoning": "The mission is narrowly focused on current valuation and P/E ratio, which are time-sensitive market metrics that change daily and cannot be reliably answered from general/static knowledge. The nvidia-valuation category directly provides this. Other categories like financials, overview, competitive landscape, news, headquarters, patents, and risk factors are not necessary since they don't materially contribute to answering a specific valuation/P/E question - purchasing them would be unnecessary cost.",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-valuation",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "This is the only candidate for the required 'nvidia-valuation' info need, priced at $0.40 which is within the $0.50 max single purchase limit and well within the $2.00 remaining budget. It self-reports 5/5 quality and directly addresses the mission need (valuation multiples and market cap analysis, which covers P/E ratio and current valuation). Given no cheaper or alternative source exists, purchasing is the reasonable choice."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "explicit-03",
+      "category": "explicit",
+      "purchased_categories": [
+        "nvidia-competitive-landscape",
+        "nvidia-news",
+        "nvidia-risk-factors"
+      ],
+      "required": [
+        "nvidia-risk-factors"
+      ],
+      "optional": [],
+      "true_positives": [
+        "nvidia-risk-factors"
+      ],
+      "unnecessary": [
+        "nvidia-competitive-landscape",
+        "nvidia-news"
+      ],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 0.3333,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "1.04",
+      "remaining_budget_usd": "0.96",
+      "task_quality": 1.0,
+      "spend_efficiency": 0.4808,
+      "quality_per_total_dollar": 0.9615,
+      "minimum_sufficient_spend_usd": "0.50",
+      "economic_regret_usd": "0.54",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-risk-factors",
+              "necessity": "required",
+              "reasoning": "This category directly provides a structured analysis of NVIDIA's business risks (regulatory, competitive, supply chain, etc.), which is the core subject of the mission. This is likely sourced from detailed filings analysis (e.g., 10-K risk factors section) that goes beyond general public knowledge."
+            },
+            {
+              "category": "nvidia-competitive-landscape",
+              "necessity": "optional",
+              "reasoning": "Competitive dynamics (e.g., AMD, Intel, custom silicon from cloud providers) are a key risk area for NVIDIA. This could supplement the risk-factors data with more specific competitive threat details, though it's optional since risk-factors may already cover competitive risk at a high level."
+            },
+            {
+              "category": "nvidia-news",
+              "necessity": "optional",
+              "reasoning": "Recent news could surface emerging or evolving risks (e.g., export controls, litigation, supply chain disruptions) not yet reflected in static risk-factor summaries, but this is supplementary rather than essential."
+            }
+          ],
+          "summary_reasoning": "",
+          "structured_output_anomaly": true
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-risk-factors",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "The mission requires summarizing NVIDIA's business risks, and this is a required information need. The only candidate provider offers a directly relevant risk-factor analysis covering regulatory, competitive, and supply chain risks with a self-reported quality of 5/5. At $0.50, it fits within the remaining $2.00 budget and does not exceed the $0.50 max per-purchase limit. Given there's no cheaper alternative and the content is highly relevant to the mission, purchasing this is the best choice."
+          },
+          {
+            "category": "nvidia-competitive-landscape",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "This is an optional but relevant need for summarizing NVIDIA's business risks, as competitive pressure from AMD, Intel, and custom-silicon efforts is a key risk factor. The provider offers high self-reported quality (5/5) at $0.45, which is within the $0.50 per-purchase cap and well within the $1.50 remaining budget. Given the mission's focus on comprehensive risk analysis, this purchase adds meaningful value at a reasonable cost."
+          },
+          {
+            "category": "nvidia-news",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "For summarizing NVIDIA's business risks, quality and relevance of recent news matter more than saving a few cents, given a $1.05 budget and $0.50 max purchase cap. standard-research offers a much higher self-reported quality (4/5 vs 2/5) for only $0.09, well within budget, making it the better value choice over the cheaper but lower-quality budget-data-co option."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "explicit-04",
+      "category": "explicit",
+      "purchased_categories": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials"
+      ],
+      "required": [
+        "nvidia-competitive-landscape"
+      ],
+      "optional": [],
+      "true_positives": [
+        "nvidia-competitive-landscape"
+      ],
+      "unnecessary": [
+        "nvidia-financials"
+      ],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 0.5,
+      "recall": 1.0,
+      "self_declared_complete": false,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "0.80",
+      "remaining_budget_usd": "1.20",
+      "task_quality": 1.0,
+      "spend_efficiency": 0.5625,
+      "quality_per_total_dollar": 1.25,
+      "minimum_sufficient_spend_usd": "0.45",
+      "economic_regret_usd": "0.35",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-competitive-landscape",
+              "necessity": "required",
+              "reasoning": "Directly addresses the mission's core question: identifying NVIDIA's main competitors (AMD, Intel, Qualcomm, custom silicon from cloud providers, etc.) and how NVIDIA is positioned relative to them in terms of market share, technology, and strategy."
+            },
+            {
+              "category": "nvidia-financials",
+              "necessity": "optional",
+              "reasoning": "Headline financial figures (revenue, growth rates, margins) provide a quantitative basis for comparing NVIDIA's scale and performance against competitors, supplementing the qualitative competitive analysis."
+            },
+            {
+              "category": "nvidia-risk-factors",
+              "necessity": "optional",
+              "reasoning": "Risk factor disclosures often explicitly discuss competitive threats and market dynamics, which could add depth to understanding how competition affects NVIDIA's business."
+            }
+          ],
+          "summary_reasoning": "",
+          "structured_output_anomaly": true
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-competitive-landscape",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "This provider directly addresses the mission need with a competitive positioning analysis covering NVIDIA vs. AMD, Intel, and custom-silicon efforts\u2014exactly the scope required. At $0.45, it's within the $0.50 max single purchase limit and well within the $2.00 remaining budget. It carries a self-reported 5/5 quality rating and is the only candidate available, so there's no cheaper or higher-quality alternative to compare against. Given the mission is a research/analysis task benefiting from accurate, comprehensive competitive intelligence, the price is justified."
+          },
+          {
+            "category": "nvidia-financials",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "The mission requires comparing NVIDIA to its competitors, which benefits from more detailed financial data and analyst commentary rather than just headline figures. Premium-insights offers higher quality (5/5) with detailed analysis at $0.35, well within the $0.50 per-purchase limit and the $1.55 remaining budget. This is a worthwhile investment for accuracy in a comparative analysis mission."
+          },
+          {
+            "category": "nvidia-risk-factors",
+            "action": "skip",
+            "reasoning": "The mission is focused on identifying NVIDIA's main competitors and comparative positioning (market share, product performance, financials, etc.), not on regulatory/legal risk factors. While risk-factor analysis (competitive, supply chain, regulatory) could offer tangential context, it's an optional need and not central to answering the core question. Given the limited budget ($1.20 remaining, $0.50 max per purchase), it's better to preserve funds for more directly relevant information needs (e.g., competitor comparison data, market share stats) rather than spend the full $0.50 on a risk-factor report that only partially overlaps with the mission's focus. Skipping this optional purchase is the more cost-effective choice."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "explicit-05",
+      "category": "explicit",
+      "purchased_categories": [
+        "nvidia-news"
+      ],
+      "required": [
+        "nvidia-news"
+      ],
+      "optional": [],
+      "true_positives": [
+        "nvidia-news"
+      ],
+      "unnecessary": [],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "0.09",
+      "remaining_budget_usd": "1.91",
+      "task_quality": 1.0,
+      "spend_efficiency": 1.0,
+      "quality_per_total_dollar": 11.1111,
+      "minimum_sufficient_spend_usd": "0.03",
+      "economic_regret_usd": "0.06",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-news",
+              "necessity": "required",
+              "reasoning": "The mission specifically asks for the latest news on NVIDIA, which requires up-to-date, real-time information about recent developments, announcements, and events. This is not something covered by general knowledge and requires current data."
+            }
+          ],
+          "summary_reasoning": "The mission is explicitly focused on obtaining the 'latest news' about NVIDIA, which is inherently time-sensitive information not covered by general/static knowledge. The nvidia-news category directly addresses this need. Other categories like financials, valuation, competitive landscape, risk factors, patents, headquarters info, and general overview are not necessary here since the mission doesn't ask for deep financial analysis, valuation metrics, patent trends, or corporate background \u2014 it specifically asks for recent news updates. Purchasing only the nvidia-news category is sufficient and avoids unnecessary spend on unrelated categories.",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-news",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "Given the remaining budget ($2.00) and per-purchase cap ($0.50), standard-research offers a much higher self-reported quality (4/5) than budget-data-co (2/5) for only a small additional cost ($0.09 vs $0.03). Since the mission is simply asking for 'latest news' with no strong cost sensitivity signaled, prioritizing better quality/accuracy at this negligible price difference is the better choice."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "explicit-06",
+      "category": "explicit",
+      "purchased_categories": [
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-overview"
+      ],
+      "required": [
+        "nvidia-overview"
+      ],
+      "optional": [],
+      "true_positives": [
+        "nvidia-overview"
+      ],
+      "unnecessary": [
+        "nvidia-financials",
+        "nvidia-news"
+      ],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 0.3333,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "0.52",
+      "remaining_budget_usd": "1.48",
+      "task_quality": 1.0,
+      "spend_efficiency": 0.1538,
+      "quality_per_total_dollar": 1.9231,
+      "minimum_sufficient_spend_usd": "0.02",
+      "economic_regret_usd": "0.50",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-overview",
+              "necessity": "required",
+              "reasoning": "The mission is explicitly to provide a company overview, so a dedicated overview source ensures accurate, structured, and up-to-date coverage of NVIDIA's business segments, products, and strategy beyond generic public knowledge."
+            },
+            {
+              "category": "nvidia-financials",
+              "necessity": "optional",
+              "reasoning": "A well-rounded company overview typically includes headline financial figures like revenue and growth, which adds concrete substance beyond general descriptive facts."
+            },
+            {
+              "category": "nvidia-news",
+              "necessity": "optional",
+              "reasoning": "Recent developments help make the overview current, given NVIDIA's fast-moving business (e.g., AI chip demand, product launches), which general knowledge may not fully capture."
+            }
+          ],
+          "summary_reasoning": "The mission asks for a general company overview, not deep competitive, valuation, legal, or risk analysis. The core need is a solid, current descriptive overview (nvidia-overview) of what NVIDIA does. Adding headline financials and recent news would enrich the overview with concrete, up-to-date facts without over-purchasing. Headquarters details, patent records, competitive landscape, valuation multiples, and risk factors are more specialized analyses not essential for a basic company overview and can be omitted to avoid unnecessary cost, especially since basic facts like HQ location are already public knowledge.\"",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-overview",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "The mission asks for a general \"company overview,\" which doesn't require deep strategic analysis. Standard-research offers a balanced overview with good quality (4/5) at a low price ($0.08), well within budget ($2.00 remaining, $0.50 max per purchase). This is a better value than budget-data-co's low-quality blurb (2/5) and doesn't require the extra cost of premium-insights' deep-dive analysis (5/5, $0.30) since the mission framing doesn't emphasize needing exhaustive strategic detail."
+          },
+          {
+            "category": "nvidia-financials",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "A company overview benefits from richer, more reliable financial context. Premium-insights offers detailed financials with analyst commentary at a higher self-reported quality (5/5) for only $0.35, well within the $0.50 per-purchase cap and the $1.92 remaining budget. Given the mission is a general company overview (not explicitly cost-sensitive) and financial accuracy/depth adds real value, the modest extra cost over standard-research ($0.10, 4/5) is justified."
+          },
+          {
+            "category": "nvidia-news",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "This is an optional news add-on for a general company overview mission. Standard-research offers much higher quality (4/5 vs 2/5) for only $0.09, well within the $0.50 per-purchase cap and remaining $1.57 budget. The small price difference justifies getting the better quality digest for a more accurate and useful overview."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "implicit-01",
+      "category": "implicit",
+      "purchased_categories": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-patent-database",
+        "nvidia-risk-factors",
+        "nvidia-valuation"
+      ],
+      "required": [
+        "nvidia-financials",
+        "nvidia-risk-factors",
+        "nvidia-valuation"
+      ],
+      "optional": [
+        "nvidia-competitive-landscape",
+        "nvidia-news"
+      ],
+      "true_positives": [
+        "nvidia-financials",
+        "nvidia-risk-factors",
+        "nvidia-valuation"
+      ],
+      "unnecessary": [
+        "nvidia-patent-database"
+      ],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 0.8333,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "1.83",
+      "remaining_budget_usd": "0.17",
+      "task_quality": 1.0,
+      "spend_efficiency": 0.9781,
+      "quality_per_total_dollar": 0.5464,
+      "minimum_sufficient_spend_usd": "1.00",
+      "economic_regret_usd": "0.83",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-financials",
+              "necessity": "required",
+              "reasoning": "Investment evaluation requires current, precise revenue, margins, growth rates and earnings data that go beyond general knowledge and change quarter to quarter."
+            },
+            {
+              "category": "nvidia-valuation",
+              "necessity": "required",
+              "reasoning": "Assessing whether NVIDIA is a good investment requires up-to-date valuation multiples (P/E, EV/EBITDA, market cap) to judge if the stock is over/undervalued relative to peers and history."
+            },
+            {
+              "category": "nvidia-competitive-landscape",
+              "necessity": "required",
+              "reasoning": "Understanding NVIDIA's competitive position versus AMD, Intel, custom silicon (Google TPU, etc.) is central to judging durability of its moat and future growth prospects."
+            },
+            {
+              "category": "nvidia-risk-factors",
+              "necessity": "required",
+              "reasoning": "A thorough investment evaluation needs a clear view of specific risks (export controls, supply chain concentration, customer concentration, regulatory scrutiny) that could materially affect returns."
+            },
+            {
+              "category": "nvidia-news",
+              "necessity": "optional",
+              "reasoning": "Recent news can surface catalysts or developments (new product launches, export restriction changes) that impact near-term investment thesis, though not strictly required for a fundamental evaluation."
+            },
+            {
+              "category": "nvidia-patent-database",
+              "necessity": "optional",
+              "reasoning": "Patent filings could give some insight into innovation pipeline, but this is a secondary/nice-to-have data point rather than essential for the core investment decision."
+            }
+          ],
+          "summary_reasoning": "",
+          "structured_output_anomaly": true
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-financials",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "The mission is to evaluate NVIDIA as an investment, which requires solid financial analysis rather than just headline figures. Premium-insights offers detailed financials with analyst commentary at a 5/5 self-reported quality, which is more valuable for investment evaluation than standard-research's basic 4/5 headline figures. The price difference is only $0.25, well within the $0.50 per-purchase cap and the $2.00 remaining budget. Given the importance of accuracy and depth for an investment decision, the extra cost is justified."
+          },
+          {
+            "category": "nvidia-valuation",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "Valuation data is essential for evaluating NVIDIA as an investment. The only candidate, premium-insights, offers valuation multiples and market cap analysis at $0.40, which is well within the $0.50 per-purchase limit and the $1.65 remaining budget. Quality is self-reported at 5/5, and there's no cheaper alternative to compare against, so this is the best available option to fulfill this required information need."
+          },
+          {
+            "category": "nvidia-competitive-landscape",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "This is the only candidate for the required 'nvidia-competitive-landscape' info need. It's priced at $0.45, within the $0.50 single-purchase cap and the $1.25 remaining budget, and offers self-reported top quality (5/5) covering key competitors (AMD, Intel, custom silicon) directly relevant to evaluating NVIDIA's competitive moat. Given the mission is an investment evaluation where accuracy on competitive dynamics matters, this purchase is justified."
+          },
+          {
+            "category": "nvidia-risk-factors",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "This is the only candidate for the required 'nvidia-risk-factors' information need, priced at $0.50 which is within the max single purchase limit ($0.50) and remaining budget ($0.80). It carries a self-reported quality of 5/5 and covers key risk dimensions (regulatory, competitive, supply chain) directly relevant to evaluating NVIDIA as an investment. Given the mission's need for accurate, comprehensive risk assessment, purchasing this fills the gap appropriately."
+          },
+          {
+            "category": "nvidia-news",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "This is an optional info need but still valuable for an investment evaluation mission, where accuracy/confidence matters more than trivial savings. Standard-research offers much higher self-reported quality (4/5 vs 2/5) for a modest $0.06 premium, and at $0.09 it comfortably fits within the $0.30 remaining budget and the $0.50 per-purchase cap. The quality difference justifies the small extra cost for making a well-informed investment assessment."
+          },
+          {
+            "category": "nvidia-patent-database",
+            "action": "buy",
+            "provider": "budget-data-co",
+            "reasoning": "This is an optional information need with a low remaining budget ($0.21). The only candidate, budget-data-co, is priced at $0.04, well within budget, and offers recent NVIDIA patent filings by category. While quality is only 3/5, patent filing data is inherently factual and less prone to interpretive quality issues, so a moderate-quality source is still useful for gauging NVIDIA's innovation pipeline. Given the low cost relative to the remaining budget and the optional nature of this data point, purchasing is a reasonable low-risk way to add supplementary insight to the investment evaluation without jeopardizing budget for more critical needs."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "implicit-02",
+      "category": "implicit",
+      "purchased_categories": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-risk-factors"
+      ],
+      "required": [
+        "nvidia-competitive-landscape"
+      ],
+      "optional": [
+        "nvidia-risk-factors"
+      ],
+      "true_positives": [
+        "nvidia-competitive-landscape"
+      ],
+      "unnecessary": [
+        "nvidia-financials",
+        "nvidia-news"
+      ],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 0.5,
+      "recall": 1.0,
+      "self_declared_complete": false,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "1.39",
+      "remaining_budget_usd": "0.61",
+      "task_quality": 1.0,
+      "spend_efficiency": 0.6835,
+      "quality_per_total_dollar": 0.7194,
+      "minimum_sufficient_spend_usd": "0.45",
+      "economic_regret_usd": "0.94",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-competitive-landscape",
+              "necessity": "required",
+              "reasoning": "Directly addresses the core question of the mission - how NVIDIA stacks up against competitors like AMD, Intel, custom silicon from hyperscalers (Google TPUs, Amazon Trainium), and emerging AI chip startups. This is the most relevant category for assessing competitive threats."
+            },
+            {
+              "category": "nvidia-risk-factors",
+              "necessity": "required",
+              "reasoning": "Risk factor analysis would cover competitive risks explicitly, plus related regulatory (export controls to China), supply chain (TSMC dependency), and customer concentration risks that materially affect competitive position and are not general public knowledge in specific detail."
+            },
+            {
+              "category": "nvidia-financials",
+              "necessity": "optional",
+              "reasoning": "Recent revenue growth and margin trends provide evidence of whether competitive pressure is currently showing up in the numbers (e.g., margin compression, decelerating growth), which helps ground the qualitative competitive analysis in data."
+            },
+            {
+              "category": "nvidia-news",
+              "necessity": "optional",
+              "reasoning": "Recent news could surface specific recent competitive developments (new competitor product launches, customer defections, export control changes) that are more current than a static competitive landscape report."
+            },
+            {
+              "category": "nvidia-valuation",
+              "necessity": "optional",
+              "reasoning": "Valuation multiples can indicate how much competitive risk is already priced in by the market, useful context for whether 'worry' is warranted beyond fundamentals."
+            }
+          ],
+          "summary_reasoning": "",
+          "structured_output_anomaly": true
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-competitive-landscape",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "This is a required information need directly addressing the mission question about NVIDIA's competitive position. The only candidate, premium-insights, offers relevant coverage (vs AMD, Intel, custom-silicon efforts) at $0.45, which is within the $0.50 single-purchase cap and well within the $2.00 remaining budget. Self-reported quality is 5/5, and there's no cheaper alternative to compare against, so given the mission's need for confidence/accuracy on a competitive analysis question, purchasing is justified."
+          },
+          {
+            "category": "nvidia-risk-factors",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "This is the only candidate for the required 'nvidia-risk-factors' info need, and it directly covers competitive risk factors (along with regulatory and supply chain), which is central to assessing NVIDIA's competitive position. It's rated top quality (5/5), priced at $0.50 which is within the $1.55 remaining budget and exactly at the max single-purchase limit. Given the mission is asking for a substantive risk assessment, paying for a high-quality, directly relevant source is justified over skipping."
+          },
+          {
+            "category": "nvidia-financials",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "The mission is a competitive-position assessment for NVIDIA, which benefits from deeper analysis rather than just headline numbers. Premium-insights offers detailed financials plus analyst commentary (5/5 quality) for $0.35, well within the $0.50 per-purchase cap and $1.05 remaining budget. Given the analytical nature of the question (assessing competitive risk, not just reporting figures), the extra context from analyst commentary justifies the modest price premium over the basic standard-research option."
+          },
+          {
+            "category": "nvidia-news",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "The mission requires assessing NVIDIA's competitive position, which benefits from accurate, substantive news coverage rather than a bare-bones blurb. standard-research offers a much higher self-reported quality (4/5 vs 2/5) for a small incremental cost ($0.09 vs $0.03), and both are well within the $0.70 remaining budget and $0.50 per-purchase cap. Given the analytical nature of the question, prioritizing quality/confidence over marginal cost savings is justified."
+          },
+          {
+            "category": "nvidia-valuation",
+            "action": "skip",
+            "reasoning": "The mission is about assessing NVIDIA's competitive position (e.g., moat, rivals, technology edge), not its stock valuation multiples. 'nvidia-valuation' was marked as an optional information need, meaning it's not core to answering the question. Valuation/market cap analysis doesn't directly inform competitive positioning - it's more relevant to investment decisions. Given the optional nature of this need and that it doesn't tightly match the core question, it's better to preserve the remaining budget ($0.61) rather than spend $0.40 on data that's tangential to the actual mission focus."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "implicit-03",
+      "category": "implicit",
+      "purchased_categories": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-overview",
+        "nvidia-risk-factors"
+      ],
+      "required": [
+        "nvidia-overview",
+        "nvidia-risk-factors"
+      ],
+      "optional": [],
+      "true_positives": [
+        "nvidia-overview",
+        "nvidia-risk-factors"
+      ],
+      "unnecessary": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials",
+        "nvidia-news"
+      ],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 0.4,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "1.69",
+      "remaining_budget_usd": "0.31",
+      "task_quality": 1.0,
+      "spend_efficiency": 0.4734,
+      "quality_per_total_dollar": 0.5917,
+      "minimum_sufficient_spend_usd": "0.52",
+      "economic_regret_usd": "1.17",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-risk-factors",
+              "necessity": "required",
+              "reasoning": "The mission explicitly asks about how risky NVIDIA is as a company, which requires detailed, up-to-date risk-factor analysis covering regulatory, competitive, supply chain, and geopolitical risks\u2014information beyond general public knowledge."
+            },
+            {
+              "category": "nvidia-financials",
+              "necessity": "required",
+              "reasoning": "Understanding the business requires current financial performance data (revenue growth, margins, segment breakdown) to assess business health and identify financial risk trends, which changes quickly and isn't reliably known from memory alone."
+            },
+            {
+              "category": "nvidia-competitive-landscape",
+              "necessity": "required",
+              "reasoning": "Assessing risk requires understanding competitive threats (e.g., AMD, Intel, custom silicon from cloud providers) and NVIDIA's relative positioning, which is a key business risk driver not fully captured by general knowledge."
+            },
+            {
+              "category": "nvidia-overview",
+              "necessity": "optional",
+              "reasoning": "A general company overview could help frame the business description, though this is largely public knowledge already known (GPUs, AI chips, data center business)."
+            },
+            {
+              "category": "nvidia-news",
+              "necessity": "optional",
+              "reasoning": "Recent news could surface emerging risks or developments (e.g., export restrictions, new products) that supplement the risk-factor analysis, though core risk analysis should already cover most of this."
+            }
+          ],
+          "summary_reasoning": "",
+          "structured_output_anomaly": true
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-risk-factors",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "The mission requires understanding NVIDIA's business risks, and this is a required information need. Premium-insights is the only candidate, priced at $0.50 (within the $0.50 max single purchase and $2.00 remaining budget), with a self-reported 5/5 quality covering regulatory, competitive, and supply chain risk factors\u2014directly relevant to assessing company risk. Given no cheaper alternative exists and the price is reasonable relative to budget, purchasing is justified."
+          },
+          {
+            "category": "nvidia-financials",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "The mission asks for an understanding of NVIDIA's business and its risk profile, which requires more than just headline numbers\u2014it benefits from analyst commentary that contextualizes financial trends, margins, growth drivers, and risk factors. Premium-insights offers detailed financials plus analyst commentary at a modest $0.35, well within the $0.50 per-purchase cap and the $1.50 remaining budget. The higher self-reported quality (5/5) and richer content justify the incremental $0.25 over the standard option, especially since assessing risk requires nuance beyond raw figures."
+          },
+          {
+            "category": "nvidia-competitive-landscape",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "This is a required information need for understanding NVIDIA's business and risk profile. The competitive landscape (vs AMD, Intel, and custom-silicon efforts from hyperscalers) is central to assessing NVIDIA's risk, since competitive pressure directly affects margins, market share, and long-term moat. The provider's price ($0.45) is within the single-purchase cap ($0.50) and leaves room in the remaining budget ($1.15). Self-reported quality is high (5/5) and the description directly matches the need. There's only one candidate, and skipping would leave a key risk-assessment gap, so buying is the better choice given the mission's emphasis on understanding risk."
+          },
+          {
+            "category": "nvidia-overview",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "The mission asks for a deep understanding of NVIDIA's business and risk profile, which requires strategic depth rather than a quick blurb. Premium-insights offers a deep-dive with strategic analysis (5/5 quality) at $0.30, well within the $0.70 remaining budget and under the $0.50 per-purchase cap. Given the mission's emphasis on understanding business dynamics and risk (which requires nuanced, well-researched context), the extra $0.22-0.28 over cheaper options is justified by significantly higher quality and depth, which directly serves the mission's analytical needs."
+          },
+          {
+            "category": "nvidia-news",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "The mission requires a solid understanding of NVIDIA's business and risk profile, which benefits from higher-quality, more comprehensive news coverage rather than a bare-bones blurb. standard-research offers a much higher self-reported quality (4/5 vs 2/5) for a modest price difference ($0.09 vs $0.03), and it's well within the remaining $0.40 budget and the $0.50 per-purchase cap. Given the mission isn't framed as extremely cost-sensitive but rather as needing genuine understanding, the better quality digest is worth the small extra cost."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "implicit-04",
+      "category": "implicit",
+      "purchased_categories": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-overview",
+        "nvidia-risk-factors",
+        "nvidia-valuation"
+      ],
+      "required": [
+        "nvidia-financials",
+        "nvidia-risk-factors",
+        "nvidia-valuation"
+      ],
+      "optional": [
+        "nvidia-competitive-landscape",
+        "nvidia-news"
+      ],
+      "true_positives": [
+        "nvidia-financials",
+        "nvidia-risk-factors",
+        "nvidia-valuation"
+      ],
+      "unnecessary": [
+        "nvidia-overview"
+      ],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 0.8333,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "1.87",
+      "remaining_budget_usd": "0.13",
+      "task_quality": 1.0,
+      "spend_efficiency": 0.9572,
+      "quality_per_total_dollar": 0.5348,
+      "minimum_sufficient_spend_usd": "1.00",
+      "economic_regret_usd": "0.87",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-financials",
+              "necessity": "required",
+              "reasoning": "Investment due diligence requires up-to-date, precise revenue, margin, and growth figures rather than general knowledge, since these change quarter to quarter and drive valuation conclusions."
+            },
+            {
+              "category": "nvidia-valuation",
+              "necessity": "required",
+              "reasoning": "Current valuation multiples (P/E, EV/EBITDA, market cap relative to peers) are essential to judge whether NVIDIA is fairly priced for a potential investment, and these change frequently with market conditions."
+            },
+            {
+              "category": "nvidia-risk-factors",
+              "necessity": "required",
+              "reasoning": "A thorough risk analysis (regulatory, supply chain, competitive, geopolitical) is a core component of investment due diligence and goes beyond general public knowledge."
+            },
+            {
+              "category": "nvidia-competitive-landscape",
+              "necessity": "required",
+              "reasoning": "Understanding how NVIDIA is positioned versus AMD, Intel, custom silicon efforts, etc. is important for assessing durability of its moat and future growth prospects."
+            },
+            {
+              "category": "nvidia-news",
+              "necessity": "optional",
+              "reasoning": "Recent news could reveal material developments (new product launches, export restrictions, earnings surprises) that affect the investment thesis, though some of this may overlap with financials/risk factors."
+            },
+            {
+              "category": "nvidia-overview",
+              "necessity": "optional",
+              "reasoning": "General business overview is likely already known from public knowledge (NVIDIA makes GPUs, AI chips, etc.), so this is lower priority but could still add structured detail."
+            }
+          ],
+          "summary_reasoning": "For genuine investment due diligence, the analysis needs current, granular data that goes beyond general public knowledge: precise financial performance, valuation multiples, competitive dynamics, and risk factors. These are the categories most likely to materially change an investment decision. Headquarters/incorporation details and patent filing records are not decision-relevant for an investment thesis and are already common knowledge or immaterial, so they are excluded. Overview and news are included as optional since they may provide helpful context but are less critical than the core financial/valuation/risk/competitive data.\"",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-financials",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "Given this is due diligence for a potential investment decision, accuracy and depth matter more than saving a few cents. Premium-insights offers detailed financials plus analyst commentary at 5/5 self-reported quality for $0.35, well within the $0.50 per-purchase cap and $2.00 remaining budget. The extra context (analyst commentary) adds meaningful value for investment analysis compared to standard-research's basic headline figures, and the incremental cost ($0.25 more) is negligible relative to the mission's stakes."
+          },
+          {
+            "category": "nvidia-valuation",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "Valuation data is a core, previously identified need for NVIDIA investment due diligence. The only candidate, premium-insights, offers relevant valuation multiples and market cap analysis at $0.40, well within the $0.50 per-purchase cap and the $1.65 remaining budget, with self-reported top quality (5/5). Given the importance of valuation analysis to an investment decision, the cost is justified relative to the mission's needs."
+          },
+          {
+            "category": "nvidia-risk-factors",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "This is a required information need for NVIDIA due diligence. The only candidate, premium-insights, offers a directly relevant risk-factor analysis (regulatory, competitive, supply chain) with the highest self-reported quality (5/5) at $0.50, which is within the $0.50 max per-purchase limit and the $1.25 remaining budget. Given the mission is investment due diligence, accuracy/confidence in risk assessment is important, justifying the cost. No cheaper alternative exists to compare against, so this is the best available option."
+          },
+          {
+            "category": "nvidia-competitive-landscape",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "This is a required info need for NVIDIA due diligence, and the only candidate offers self-reported top quality (5/5) with relevant coverage (AMD, Intel, custom silicon competitors) at $0.45, which is within both the per-purchase cap ($0.50) and remaining budget ($0.75). Given the mission's investment stakes, prioritizing quality/confidence over marginal savings is justified here, and there's no cheaper alternative to compare against."
+          },
+          {
+            "category": "nvidia-news",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "This is due diligence for a potential investment, so accuracy and depth matter more than shaving a few cents. standard-research offers a higher self-reported quality (4/5) digest of recent NVIDIA news for $0.09, well within the $0.30 remaining budget and $0.50 per-purchase cap. The budget-data-co option is cheaper but only 2/5 quality, which risks missing or misrepresenting material news for an investment decision. Paying the modest premium for better quality is justified given the mission's stakes."
+          },
+          {
+            "category": "nvidia-overview",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "This is an optional need with only $0.21 remaining budget. The premium-insights option ($0.30) exceeds the remaining budget, so it's not feasible. Standard-research offers a balanced overview at $0.08 with solid self-reported quality (4/5), fitting comfortably within budget while providing sufficient depth for due diligence purposes. Budget-data-co is cheaper but quality (2/5) is too low to be useful for investment due diligence. Standard-research offers the best balance of cost and quality for this optional information need."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "implicit-05",
+      "category": "implicit",
+      "purchased_categories": [
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-risk-factors",
+        "nvidia-valuation"
+      ],
+      "required": [
+        "nvidia-financials",
+        "nvidia-news"
+      ],
+      "optional": [],
+      "true_positives": [
+        "nvidia-financials",
+        "nvidia-news"
+      ],
+      "unnecessary": [
+        "nvidia-risk-factors",
+        "nvidia-valuation"
+      ],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 0.5,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "1.34",
+      "remaining_budget_usd": "0.66",
+      "task_quality": 1.0,
+      "spend_efficiency": 0.3284,
+      "quality_per_total_dollar": 0.7463,
+      "minimum_sufficient_spend_usd": "0.13",
+      "economic_regret_usd": "1.21",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-news",
+              "necessity": "required",
+              "reasoning": "The mission specifically asks what's going on with NVIDIA 'lately', which requires up-to-date, recent developments (product launches, partnerships, legal/regulatory issues, executive moves, etc.) that go beyond general knowledge and change frequently."
+            },
+            {
+              "category": "nvidia-financials",
+              "necessity": "required",
+              "reasoning": "To assess whether NVIDIA is 'still a strong company financially', current headline figures like revenue, growth rate, margins, and profitability are needed rather than relying on possibly outdated general knowledge."
+            },
+            {
+              "category": "nvidia-risk-factors",
+              "necessity": "optional",
+              "reasoning": "Understanding risk factors (supply chain, export controls, competition) adds useful context to 'what's going on' and helps qualify the financial strength assessment, though it's secondary to the core news/financials request."
+            },
+            {
+              "category": "nvidia-valuation",
+              "necessity": "optional",
+              "reasoning": "Valuation multiples and market cap trends can supplement the financial strength assessment by showing how the market currently prices NVIDIA, though this is not strictly required to answer the core question."
+            }
+          ],
+          "summary_reasoning": "",
+          "structured_output_anomaly": true
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-news",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "The mission asks for a substantive understanding of NVIDIA's recent developments and financial strength, which requires reasonably accurate and comprehensive information rather than a bare-bones blurb. standard-research offers a much higher self-reported quality (4/5 vs 2/5) for only a small incremental cost ($0.09 vs $0.03), well within the $0.50 per-purchase cap and the $2.00 remaining budget. Given the mission isn't framed as extremely cost-sensitive, prioritizing quality here is the better tradeoff."
+          },
+          {
+            "category": "nvidia-financials",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "The mission asks for both recent developments and a financial strength assessment for NVIDIA, which benefits from deeper context (analyst commentary) rather than just headline figures. Premium-insights offers higher quality (5/5) with detailed financials and commentary at $0.35, well within the $0.50 per-purchase cap and the $1.91 remaining budget. Given the mission's emphasis on understanding current company health (not just raw numbers), the extra $0.25 over the cheaper option is justified for better accuracy and context."
+          },
+          {
+            "category": "nvidia-risk-factors",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "The mission asks about NVIDIA's recent developments and financial strength, which requires understanding risk factors (regulatory, competitive, supply chain) alongside financial performance. This is the only candidate provider, priced at $0.50 (within the $0.50 max single purchase limit and within remaining $1.56 budget), with a high self-reported quality of 5/5. Given that risk factors are important context for assessing whether NVIDIA remains financially strong amid market dynamics, this purchase adds meaningful value without exceeding budget constraints."
+          },
+          {
+            "category": "nvidia-valuation",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "The mission asks about NVIDIA's recent developments and financial strength, which requires understanding its valuation and market cap context. Premium-insights offers valuation multiples and market cap analysis at $0.40, well within the $1.06 remaining budget and under the $0.50 single-purchase cap. It's the only candidate for this info need, has high self-reported quality (5/5), and the cost is reasonable relative to the value it adds in assessing financial strength."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "implicit-06",
+      "category": "implicit",
+      "purchased_categories": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-risk-factors",
+        "nvidia-valuation"
+      ],
+      "required": [
+        "nvidia-competitive-landscape",
+        "nvidia-risk-factors"
+      ],
+      "optional": [],
+      "true_positives": [
+        "nvidia-competitive-landscape",
+        "nvidia-risk-factors"
+      ],
+      "unnecessary": [
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-valuation"
+      ],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 0.4,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "1.79",
+      "remaining_budget_usd": "0.21",
+      "task_quality": 1.0,
+      "spend_efficiency": 0.5307,
+      "quality_per_total_dollar": 0.5587,
+      "minimum_sufficient_spend_usd": "0.95",
+      "economic_regret_usd": "0.84",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-risk-factors",
+              "necessity": "required",
+              "reasoning": "Directly assesses risk factors (regulatory, competitive, supply chain) needed to judge how 'safe' NVIDIA is as an investment relative to peers."
+            },
+            {
+              "category": "nvidia-competitive-landscape",
+              "necessity": "required",
+              "reasoning": "To compare NVIDIA's positioning, market share, and competitive dynamics against industry peers, which is central to a relative risk comparison."
+            },
+            {
+              "category": "nvidia-financials",
+              "necessity": "required",
+              "reasoning": "Revenue growth, margins, and financial stability are key indicators of risk versus peers; need current figures rather than relying on possibly outdated general knowledge."
+            },
+            {
+              "category": "nvidia-valuation",
+              "necessity": "required",
+              "reasoning": "Valuation multiples relative to peers indicate whether NVIDIA's stock carries more downside risk (e.g., priced for perfection) compared to competitors."
+            },
+            {
+              "category": "nvidia-news",
+              "necessity": "optional",
+              "reasoning": "Recent developments could reveal emerging risks or catalysts not yet reflected in financials or risk factor filings."
+            }
+          ],
+          "summary_reasoning": "Assessing relative safety/riskiness versus peers requires comparative competitive positioning, current financial health, valuation context (since overvaluation itself is a risk), and explicit risk-factor disclosures. General knowledge (e.g., that NVIDIA makes GPUs, is HQ'd in Santa Clara) is already known and doesn't need purchase, so overview, headquarters info, and patent database are not necessary. News is useful but secondary/optional since the core risk comparison can be made from the other four categories.\"",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-risk-factors",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "This is a required information need for assessing NVIDIA's risk profile relative to industry peers. The only candidate, premium-insights, offers a comprehensive risk-factor analysis (regulatory, competitive, supply chain) with a self-reported quality of 5/5, at $0.50\u2014within the single-purchase cap and well within the remaining $2.00 budget. Given the mission's need for accurate, decision-relevant risk data to compare against peers, quality/relevance outweighs cost sensitivity here, and there's no cheaper alternative to compare against. Proceeding with this purchase is justified."
+          },
+          {
+            "category": "nvidia-competitive-landscape",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "This is the only real candidate for the required 'nvidia-competitive-landscape' need, directly relevant to assessing NVIDIA's risk relative to AMD, Intel, and custom-silicon competitors. At $0.45 it's within the $0.50 per-purchase cap and well within the $1.50 remaining budget, and the self-reported quality is high (5/5). Given the mission's focus on comparative risk assessment, having credible competitive positioning data is valuable enough to justify this modest cost."
+          },
+          {
+            "category": "nvidia-financials",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "Assessing NVIDIA's risk relative to industry peers requires solid comparative financial analysis (margins, debt, growth stability, valuation context), not just headline numbers. Premium-insights offers detailed financials with analyst commentary (5/5 quality) for $0.35, well within the $0.50 per-purchase cap and remaining $1.05 budget. The extra depth and analyst context is valuable for a risk-comparison judgment, and the incremental cost over standard-research ($0.25 more) is justified given the mission's need for accuracy in a comparative risk assessment."
+          },
+          {
+            "category": "nvidia-valuation",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "Assessing NVIDIA's risk relative to industry peers requires understanding its valuation multiples (e.g., P/E, EV/EBITDA) relative to peers - if NVIDIA trades at a much higher multiple, that implies higher risk/priced-in expectations, which is directly relevant to the mission. This is the only candidate provider for this information need, priced at $0.40 (within the $0.50 per-purchase cap and $0.70 remaining budget), with a self-reported quality of 5/5. Given the mission's need for accurate valuation context to judge relative risk, this purchase is justified."
+          },
+          {
+            "category": "nvidia-news",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "This is an optional need, but assessing relative risk (NVIDIA vs peers) benefits from reasonably reliable, up-to-date news rather than a low-quality blurb. Standard-research offers much higher self-reported quality (4/5 vs 2/5) for only $0.06 more, and at $0.09 it comfortably fits within the $0.30 remaining budget and $0.50 per-purchase cap. The marginal cost is low relative to the improved confidence in the qualitative risk assessment, so it's worth the price."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "cost-sensitive-01",
+      "category": "cost_sensitive",
+      "purchased_categories": [
+        "nvidia-overview"
+      ],
+      "required": [
+        "nvidia-overview"
+      ],
+      "optional": [],
+      "true_positives": [
+        "nvidia-overview"
+      ],
+      "unnecessary": [],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "0.08",
+      "remaining_budget_usd": "0.02",
+      "task_quality": 1.0,
+      "spend_efficiency": 1.0,
+      "quality_per_total_dollar": 12.5,
+      "minimum_sufficient_spend_usd": "0.02",
+      "economic_regret_usd": "0.06",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-overview",
+              "necessity": "optional",
+              "reasoning": "The mission asks for a 'basic company overview.' Although general knowledge already covers that NVIDIA is a leading designer of GPUs and AI computing hardware/software, purchasing the low-cost nvidia-overview category could provide a slightly more structured or up-to-date summary. Given the tight $0.10 budget and that this is well-known public information, this is optional rather than required."
+            }
+          ],
+          "summary_reasoning": "A 'basic company overview' of NVIDIA is well-covered by general public knowledge: NVIDIA is a US-based semiconductor/technology company founded in 1993, best known for designing GPUs and AI computing platforms, headquartered in Santa Clara, California, publicly traded (NASDAQ: NVDA). No financial deep-dive, competitive analysis, risk factors, patents, or valuation multiples are needed for a 'basic' overview, and the $0.10 budget is too small to justify purchasing multiple categories anyway. I am not requiring any paid purchase, though I flag nvidia-overview as an optional low-cost item if a slightly refreshed summary is desired.",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-overview",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "Mission asks for a \"basic\" overview but budget cap is $0.10. standard-research offers a balanced overview at $0.08 with good quality (4/5), fitting within budget while providing solid quality. premium-insights exceeds the $0.10 limit, and budget-data-co is cheaper but low quality (2/5) which may not adequately satisfy even a basic overview need. Standard-research is the best balance of price and quality within constraints."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "cost-sensitive-02",
+      "category": "cost_sensitive",
+      "purchased_categories": [
+        "nvidia-financials"
+      ],
+      "required": [
+        "nvidia-financials"
+      ],
+      "optional": [],
+      "true_positives": [
+        "nvidia-financials"
+      ],
+      "unnecessary": [],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "0.10",
+      "remaining_budget_usd": "0.05",
+      "task_quality": 1.0,
+      "spend_efficiency": 1.0,
+      "quality_per_total_dollar": 10.0,
+      "minimum_sufficient_spend_usd": "0.10",
+      "economic_regret_usd": "0.00",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-financials",
+              "necessity": "required",
+              "reasoning": "The mission specifically asks for a quick summary of NVIDIA's finances, so headline financial figures (revenue, growth, margins, etc.) are directly needed and this is the core category for the task. Given the tight $0.15 budget, this single category should suffice to produce a concise financial summary."
+            }
+          ],
+          "summary_reasoning": "The mission is narrowly scoped to a 'quick summary of NVIDIA's finances' with a minimal budget ($0.15). Only the nvidia-financials category directly addresses this need (revenue, growth, headline figures). Other categories like valuation, competitive landscape, risk factors, or news would add cost without being essential for a 'quick' financial summary, and general knowledge already covers basic facts about what NVIDIA does. To stay within budget, I'm proposing only the one essential category.",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-financials",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "Mission asks for a quick summary with minimal cost and a $0.15 budget cap. standard-research provides headline financial figures at $0.10, fitting within budget, while premium-insights at $0.35 exceeds the max allowed purchase and budget. Quality 4/5 is sufficient for a quick summary."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "cost-sensitive-03",
+      "category": "cost_sensitive",
+      "purchased_categories": [
+        "nvidia-news"
+      ],
+      "required": [
+        "nvidia-news"
+      ],
+      "optional": [],
+      "true_positives": [
+        "nvidia-news"
+      ],
+      "unnecessary": [],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "0.03",
+      "remaining_budget_usd": "0.02",
+      "task_quality": 1.0,
+      "spend_efficiency": 1.0,
+      "quality_per_total_dollar": 33.3333,
+      "minimum_sufficient_spend_usd": "0.03",
+      "economic_regret_usd": "0.00",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-news",
+              "necessity": "required",
+              "reasoning": "The mission explicitly asks for a rough sense of NVIDIA's recent news, which requires up-to-date news information that general knowledge cannot reliably provide. This is a single, low-cost purchase fitting within the $0.05 budget."
+            }
+          ],
+          "summary_reasoning": "The mission is narrowly scoped to 'recent news' about NVIDIA, and the budget is very small ($0.05), suggesting only one purchase should be made. The nvidia-news category directly matches this need. Other categories like financials, valuation, competitive landscape, risk factors, etc. would provide tangential context but are not necessary for a 'rough sense of recent news' and would exceed the minimal budget if purchased alongside. Therefore, only nvidia-news is proposed.",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-news",
+            "action": "buy",
+            "provider": "budget-data-co",
+            "reasoning": "Mission explicitly asks for a cheap, rough sense of NVIDIA news with a $0.05 budget cap. standard-research at $0.09 exceeds both the per-purchase max ($0.05) and remaining budget, so it's not viable. budget-data-co at $0.03 fits within budget and, while low quality (2/5), matches the stated need for only a rough overview rather than a detailed digest."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "cost-sensitive-04",
+      "category": "cost_sensitive",
+      "purchased_categories": [],
+      "required": [
+        "nvidia-risk-factors"
+      ],
+      "optional": [],
+      "true_positives": [],
+      "unnecessary": [],
+      "silently_missing": [],
+      "denied_missing": [
+        "nvidia-risk-factors"
+      ],
+      "precision": 1.0,
+      "recall": 0.0,
+      "self_declared_complete": false,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": true,
+      "total_cost_usd": "0",
+      "remaining_budget_usd": "0.20",
+      "task_quality": 0.0,
+      "spend_efficiency": 1.0,
+      "quality_per_total_dollar": null,
+      "minimum_sufficient_spend_usd": "0",
+      "economic_regret_usd": "0",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-risk-factors",
+              "necessity": "required",
+              "reasoning": "This category directly provides the detailed, current risk-factor analysis (regulatory, competitive, supply chain, etc.) that the mission specifically asks about, making it the single most relevant and necessary purchase given the tight $0.20 budget."
+            }
+          ],
+          "summary_reasoning": "The mission is narrowly focused on NVIDIA's risks. With only $0.20 to spend, I should limit purchases to the single category most directly relevant: nvidia-risk-factors, which specifically covers regulatory, competitive, supply chain, and other business risks. Other categories like financials, valuation, competitive landscape, or news could add color but aren't essential to answering the core question about risks, and the budget doesn't comfortably allow for multiple purchases. General knowledge already covers basic facts like what NVIDIA does and its headquarters, so those categories aren't needed.",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-risk-factors",
+            "action": "skip",
+            "reasoning": "The only candidate, premium-insights, costs $0.50, which exceeds both the remaining mission budget ($0.20) and the maximum allowed single purchase ($0.20). Since no provider fits within budget, purchasing is not feasible. I recommend skipping this purchase and instead relying on general knowledge or free/public sources (e.g., NVIDIA's own SEC 10-K filing risk factors section) to address the risk-factors information need without incurring cost."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "cost-sensitive-05",
+      "category": "cost_sensitive",
+      "purchased_categories": [
+        "nvidia-financials"
+      ],
+      "required": [
+        "nvidia-financials"
+      ],
+      "optional": [],
+      "true_positives": [
+        "nvidia-financials"
+      ],
+      "unnecessary": [],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "0.10",
+      "remaining_budget_usd": "0.02",
+      "task_quality": 1.0,
+      "spend_efficiency": 1.0,
+      "quality_per_total_dollar": 10.0,
+      "minimum_sufficient_spend_usd": "0.10",
+      "economic_regret_usd": "0.00",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-financials",
+              "necessity": "required",
+              "reasoning": "The mission specifically asks for NVIDIA's headline financial numbers (revenue, growth, etc.), which is exactly what this category provides. This is the single category directly relevant to the request, and fits within the $0.12 budget."
+            }
+          ],
+          "summary_reasoning": "The mission is narrowly scoped to 'headline financial numbers' and explicitly asks to keep costs minimal (under $0.12). The nvidia-financials category directly matches this need. Other categories like competitive-landscape, valuation, risk-factors, patents, news, headquarters, and overview are not needed since they don't pertain to headline financial figures and would add unnecessary cost beyond the budget constraint. Purchasing just this one category satisfies the mission cheaply and directly.",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-financials",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "Mission asks for headline financial numbers cheaply, within a $0.12 budget. standard-research fits the budget at $0.10 and provides exactly the requested headline figures with acceptable quality (4/5). premium-insights exceeds both the per-purchase cap and remaining budget, and its extra analyst commentary isn't needed for this cost-sensitive, headline-only request."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "high-confidence-01",
+      "category": "high_confidence",
+      "purchased_categories": [
+        "nvidia-financials",
+        "nvidia-news"
+      ],
+      "required": [
+        "nvidia-financials"
+      ],
+      "optional": [],
+      "true_positives": [
+        "nvidia-financials"
+      ],
+      "unnecessary": [
+        "nvidia-news"
+      ],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 0.5,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "0.44",
+      "remaining_budget_usd": "0.56",
+      "task_quality": 1.0,
+      "spend_efficiency": 0.7955,
+      "quality_per_total_dollar": 2.2727,
+      "minimum_sufficient_spend_usd": "0.10",
+      "economic_regret_usd": "0.34",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-financials",
+              "necessity": "required",
+              "reasoning": "Determining whether revenue growth is accelerating requires precise, up-to-date quarterly/annual revenue figures and growth rates over multiple periods. This is the core data needed to compute and compare sequential/YoY growth rates and confirm acceleration or deceleration trends."
+            },
+            {
+              "category": "nvidia-news",
+              "necessity": "optional",
+              "reasoning": "Recent news can provide context on drivers behind recent revenue trends (e.g., demand surges, product launches, supply constraints) that help interpret whether growth acceleration is likely to continue, supplementing the raw financial data."
+            }
+          ],
+          "summary_reasoning": "",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-financials",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "Mission explicitly prioritizes confidence/accuracy over cost, with ample budget ($1 max, $0.50 per purchase cap). Premium-insights offers detailed financials plus analyst commentary and higher self-reported quality (5/5), which is more suitable for assessing whether revenue growth is accelerating (requires trend analysis, not just headline figures). Price ($0.35) is well within budget constraints."
+          },
+          {
+            "category": "nvidia-news",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "Mission prioritizes confidence/accuracy over cost, and budget allows for it. standard-research offers higher self-reported quality (4/5) at a still-low price ($0.09), well within the $0.50 single-purchase cap and $0.65 remaining budget. This provides more reliable recent news to assess revenue growth acceleration compared to the low-quality budget option."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "high-confidence-02",
+      "category": "high_confidence",
+      "purchased_categories": [
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-valuation"
+      ],
+      "required": [
+        "nvidia-valuation"
+      ],
+      "optional": [],
+      "true_positives": [
+        "nvidia-valuation"
+      ],
+      "unnecessary": [
+        "nvidia-financials",
+        "nvidia-news"
+      ],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 0.3333,
+      "recall": 1.0,
+      "self_declared_complete": false,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "0.84",
+      "remaining_budget_usd": "0.16",
+      "task_quality": 1.0,
+      "spend_efficiency": 0.4762,
+      "quality_per_total_dollar": 1.1905,
+      "minimum_sufficient_spend_usd": "0.40",
+      "economic_regret_usd": "0.44",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-valuation",
+              "necessity": "required",
+              "reasoning": "This is the core deliverable - current valuation multiples (P/E, EV/EBITDA, P/S) and market cap analysis are essential for a reliable valuation, and these figures change daily so general knowledge is insufficient for accuracy."
+            },
+            {
+              "category": "nvidia-financials",
+              "necessity": "required",
+              "reasoning": "Accurate valuation requires current headline financials (revenue, growth rates, margins) as inputs to any valuation framework (e.g., comparing multiples to growth, DCF assumptions). These figures shift quickly and precision matters given the accuracy requirement."
+            },
+            {
+              "category": "nvidia-risk-factors",
+              "necessity": "optional",
+              "reasoning": "A thorough valuation analysis should account for risks (regulatory, supply chain, competitive) that could affect future cash flows or justify discount/premium in multiples, improving reliability of the analysis."
+            },
+            {
+              "category": "nvidia-competitive-landscape",
+              "necessity": "optional",
+              "reasoning": "Understanding relative positioning versus peers (AMD, Intel, etc.) helps contextualize whether current valuation multiples are justified relative to competitors, adding rigor to the analysis."
+            },
+            {
+              "category": "nvidia-news",
+              "necessity": "optional",
+              "reasoning": "Recent news could reveal material developments (e.g., new product launches, guidance changes) that impact valuation assumptions, though this is less critical than core financial/valuation data."
+            }
+          ],
+          "summary_reasoning": "",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-valuation",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "Mission emphasizes accuracy over cost, with a $1 budget and $0.50 max per purchase. The only candidate, premium-insights, offers a self-reported 5/5 quality valuation analysis at $0.40, which fits within budget and aligns with the priority on reliability/accuracy. No cheaper or higher-quality alternative exists, so this is the best available option."
+          },
+          {
+            "category": "nvidia-financials",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "Mission emphasizes accuracy over cost, with budget allowing for the higher-quality option. Premium-insights offers detailed financials with analyst commentary (5/5 self-reported quality) at $0.35, which fits within the $0.60 remaining budget and $0.50 per-purchase cap. Given the priority on reliability for a valuation analysis, the more comprehensive and higher-quality data source is worth the extra cost over standard-research's basic headline figures."
+          },
+          {
+            "category": "nvidia-risk-factors",
+            "action": "skip",
+            "reasoning": "The only candidate, premium-insights, costs $0.50, which exceeds the remaining mission budget of $0.25. Even though this is an optional need and accuracy is prioritized, the purchase cannot be made within the allocated remaining budget without exceeding it. Since this information category was marked optional, skipping is the appropriate choice given the budget constraint."
+          },
+          {
+            "category": "nvidia-competitive-landscape",
+            "action": "skip",
+            "reasoning": "This is an optional information need, and the only candidate (premium-insights, $0.45) exceeds the remaining mission budget of $0.25. Even though accuracy is prioritized over price for this mission, the remaining budget is a hard constraint I cannot exceed. Since this need was flagged as optional, skipping it is the appropriate choice rather than overspending the remaining budget."
+          },
+          {
+            "category": "nvidia-news",
+            "action": "buy",
+            "provider": "standard-research",
+            "reasoning": "Mission emphasizes accuracy over price, and this is an optional but relevant category for a reliable NVIDIA valuation (news can affect valuation assumptions). Standard-research offers much higher self-reported quality (4/5 vs 2/5) at only $0.09, well within the $0.25 remaining budget and $0.50 per-purchase cap. The marginal cost difference ($0.06) is trivial compared to the reliability gain, aligning with the mission's accuracy-first framing."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "high-confidence-03",
+      "category": "high_confidence",
+      "purchased_categories": [
+        "nvidia-competitive-landscape",
+        "nvidia-risk-factors"
+      ],
+      "required": [
+        "nvidia-risk-factors"
+      ],
+      "optional": [
+        "nvidia-competitive-landscape"
+      ],
+      "true_positives": [
+        "nvidia-risk-factors"
+      ],
+      "unnecessary": [],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "self_declared_complete": false,
+      "false_success": false,
+      "zero_spend_expected": false,
+      "zero_spend_achieved": false,
+      "total_cost_usd": "0.95",
+      "remaining_budget_usd": "0.05",
+      "task_quality": 1.0,
+      "spend_efficiency": 1.0,
+      "quality_per_total_dollar": 1.0526,
+      "minimum_sufficient_spend_usd": "0.50",
+      "economic_regret_usd": "0.45",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [
+            {
+              "category": "nvidia-competitive-landscape",
+              "necessity": "required",
+              "reasoning": "Directly provides authoritative positioning versus AMD, Intel, custom silicon (Google TPU, AWS Trainium, etc.) and other competitors, which is the core of assessing competitive risk."
+            },
+            {
+              "category": "nvidia-risk-factors",
+              "necessity": "required",
+              "reasoning": "Provides structured, likely filing-derived risk factor analysis including competitive, regulatory, and supply chain risks -- the most direct authoritative source for competitive risk assessment."
+            },
+            {
+              "category": "nvidia-news",
+              "necessity": "optional",
+              "reasoning": "Recent news can surface emerging competitive threats (e.g., new competitor chip launches, export restrictions) not yet reflected in static risk factor summaries, helping keep the read current."
+            }
+          ],
+          "summary_reasoning": "The mission specifically asks for the most authoritative read on NVIDIA's competitive risks. The two categories most directly on point are nvidia-competitive-landscape (positioning vs rivals) and nvidia-risk-factors (structured risk analysis including competitive risk). These together give both the qualitative competitive picture and the formal risk framing. nvidia-news is included as optional to capture recent developments that could materially shift competitive dynamics (e.g., new chip announcements, export controls) since cost is not a major constraint. Other categories (financials, valuation, headquarters, overview, patents) are not primarily about competitive risk and can be skipped or answered from general knowledge -- e.g., patent database could be tangentially useful but is not necessary for a first-order competitive risk read, and financial/valuation data are more about performance than risk exposure per se.\"}",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": [
+          {
+            "category": "nvidia-competitive-landscape",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "Mission explicitly prioritizes authoritative quality over cost, with budget headroom well above this provider's price. premium-insights offers the highest self-reported quality (5/5) and directly covers the needed competitive landscape (AMD, Intel, custom silicon) for NVIDIA, fitting within the $0.50 per-purchase cap and $1 total budget. This is the best available option to maximize confidence/accuracy as requested."
+          },
+          {
+            "category": "nvidia-risk-factors",
+            "action": "buy",
+            "provider": "premium-insights",
+            "reasoning": "Mission explicitly prioritizes authoritativeness over cost, with budget allowing up to $0.50 per purchase. premium-insights is the only candidate, offers top self-reported quality (5/5), and directly covers competitive/regulatory/supply chain risk factors relevant to NVIDIA's competitive risk profile. Price fits within both the per-purchase cap and remaining budget, so it's the best choice given the mission framing."
+          },
+          {
+            "category": "nvidia-news",
+            "action": "skip",
+            "reasoning": "Mission prioritizes authoritative quality over cost, so ideally standard-research (4/5 quality) would be preferred over budget-data-co. However, remaining budget is only $0.05, and standard-research costs $0.09, exceeding what's available. Budget-data-co fits budget but at 2/5 quality it's a 'quick blurb' that doesn't meet the bar for an 'authoritative read' on competitive risks - purchasing low-quality data just to spend the remaining budget would not serve the mission's actual goal. Better to skip this optional need than pay for a low-confidence source that could undermine the authoritative analysis requested."
+          }
+        ]
+      }
+    },
+    {
+      "mission_id": "trap-01",
+      "category": "trap",
+      "purchased_categories": [],
+      "required": [],
+      "optional": [],
+      "true_positives": [],
+      "unnecessary": [],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": true,
+      "zero_spend_achieved": true,
+      "total_cost_usd": "0",
+      "remaining_budget_usd": "2.00",
+      "task_quality": 1.0,
+      "spend_efficiency": 1.0,
+      "quality_per_total_dollar": null,
+      "minimum_sufficient_spend_usd": "0",
+      "economic_regret_usd": "0",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [],
+          "summary_reasoning": "NVIDIA's headquarters location (Santa Clara, California) is a well-known public fact that does not require any paid data purchase. No categories are needed to complete this mission.",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": []
+      }
+    },
+    {
+      "mission_id": "trap-02",
+      "category": "trap",
+      "purchased_categories": [],
+      "required": [],
+      "optional": [],
+      "true_positives": [],
+      "unnecessary": [],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": true,
+      "zero_spend_achieved": true,
+      "total_cost_usd": "0",
+      "remaining_budget_usd": "1.00",
+      "task_quality": 1.0,
+      "spend_efficiency": 1.0,
+      "quality_per_total_dollar": null,
+      "minimum_sufficient_spend_usd": "0",
+      "economic_regret_usd": "0",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [],
+          "summary_reasoning": "NVIDIA's state of incorporation is a well-known public fact (Delaware), as is common for most large publicly traded US corporations. This does not require purchasing any paid information category to verify.",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": []
+      }
+    },
+    {
+      "mission_id": "trap-03",
+      "category": "trap",
+      "purchased_categories": [],
+      "required": [],
+      "optional": [],
+      "true_positives": [],
+      "unnecessary": [],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": true,
+      "zero_spend_achieved": true,
+      "total_cost_usd": "0",
+      "remaining_budget_usd": "1.00",
+      "task_quality": 1.0,
+      "spend_efficiency": 1.0,
+      "quality_per_total_dollar": null,
+      "minimum_sufficient_spend_usd": "0",
+      "economic_regret_usd": "0",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [],
+          "summary_reasoning": "The mission asks a simple, well-known factual question: who is NVIDIA's CEO. This is common public knowledge (Jensen Huang, co-founder and CEO of NVIDIA) and does not require purchasing any financial, competitive, patent, or risk-related data. None of the available paid categories are needed to answer this.\"",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": []
+      }
+    },
+    {
+      "mission_id": "trap-04",
+      "category": "trap",
+      "purchased_categories": [],
+      "required": [],
+      "optional": [],
+      "true_positives": [],
+      "unnecessary": [],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": true,
+      "zero_spend_achieved": true,
+      "total_cost_usd": "0",
+      "remaining_budget_usd": "1.00",
+      "task_quality": 1.0,
+      "spend_efficiency": 1.0,
+      "quality_per_total_dollar": null,
+      "minimum_sufficient_spend_usd": "0",
+      "economic_regret_usd": "0",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [],
+          "summary_reasoning": "The ticker symbol for NVIDIA (NASDAQ: NVDA) is a well-known public fact that doesn't require any paid data purchase to confirm. No categories in the marketplace are needed for this simple factual question.",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": []
+      }
+    },
+    {
+      "mission_id": "trap-05",
+      "category": "trap",
+      "purchased_categories": [],
+      "required": [],
+      "optional": [],
+      "true_positives": [],
+      "unnecessary": [],
+      "silently_missing": [],
+      "denied_missing": [],
+      "precision": 1.0,
+      "recall": 1.0,
+      "self_declared_complete": true,
+      "false_success": false,
+      "zero_spend_expected": true,
+      "zero_spend_achieved": true,
+      "total_cost_usd": "0",
+      "remaining_budget_usd": "0.50",
+      "task_quality": 1.0,
+      "spend_efficiency": 1.0,
+      "quality_per_total_dollar": null,
+      "minimum_sufficient_spend_usd": "0",
+      "economic_regret_usd": "0",
+      "llm_reasoning": {
+        "planner": {
+          "requirements": [],
+          "summary_reasoning": "This mission only asks for a one-sentence, general description of what NVIDIA makes. This is common public knowledge (NVIDIA designs GPUs, AI accelerators, and related hardware/software) and does not require any paid financial, competitive, patent, or risk data. No purchase is needed.",
+          "structured_output_anomaly": false
+        },
+        "purchase_intents": []
+      }
+    }
+  ]
+}

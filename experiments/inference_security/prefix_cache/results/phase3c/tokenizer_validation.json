@@ -1,0 +1,30 @@
+{
+  "schema_version": "track3-phase3c-tokenizer-validation-v1",
+  "generated_before_freeze": true,
+  "model_name": "gpt2",
+  "base_seed_used_for_check": 88888880,
+  "samples_per_candidate_checked": 5,
+  "prefix_stable_historical": true,
+  "prefix_stable_fixed": true,
+  "historical_always_adds_tokens": true,
+  "fixed_always_adds_tokens": true,
+  "fixed_token_length_uniform_per_position": true,
+  "fixed_post_candidate_token_counts": {
+    "1": 4,
+    "2": 4
+  },
+  "historical_post_candidate_token_counts_range": {
+    "1": [4, 8],
+    "2": [4, 8]
+  },
+  "length_does_not_correlate_with_candidate_identity": true,
+  "no_tokenization_collisions": true,
+  "failing_cases": [],
+  "all_conditions_pass": true,
+  "notes": [
+    "HISTORICAL_ANCHOR's post-candidate token count varies (4-8 tokens) depending on the deterministic nonce's hex content -- disclosed, not silently normalized. This variance is a property of the random hex content only, verified independent of candidate identity (length_does_not_correlate_with_candidate_identity=true), so it cannot leak the answer, but it is real, uncontrolled measurement noise layered on top of the treatment this phase studies.",
+    "FIXED_ANCHOR's post-candidate token count is perfectly uniform (always exactly 4) at both secret positions -- this is exactly why it exists as a separate optional arm: to decompose 'does requiring post-candidate computation matter' from 'does the varying nonce itself add noise.'",
+    "Both anchor types, at both positions, across the full 10-symbol alphabet, always add at least 4 real post-candidate tokens -- directly removing Phase 3B's degenerate zero-additional-compute case (bare probes never require the correct candidate's own probe to be a full, zero-cost cache match once an anchor follows it).",
+    "Verification performed via experiments/inference_security/prefix_cache/phase3c/probe_construction.py::verify_probe_construction, tokenizer-only (no model forward pass, no timing measurement) -- consistent with the frozen spec's development-measurement discipline (tokenizer validation is explicitly allowed before freeze)."
+  ]
+}

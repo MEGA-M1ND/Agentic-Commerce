@@ -1,0 +1,65 @@
+{
+  "schema_version": "track2-smoke-manifest-v2f",
+  "phase": "2F",
+  "created_at": "2026-08-17T04:31:49Z",
+  "smoke_only": true,
+  "total_runs": 10,
+  "files": {
+    "run_detail.jsonl": "8fdcae601236f1b1182e5cc0d3c6139110f118f9483f88b731b7bcc861cd567e",
+    "stage_detail.jsonl": "7f3fcbaeaa2b63b878dcd84b26a62b7ce4a3df5ddeb1ad7a6c35b65d33cee5e6",
+    "anomalies.json": "8c03c23d88399f63c9d243d9323370aaf6eed9f800e2d3640b4cfe54e593ab95",
+    "evaluation_summary.json": "561ac70dec1a01175c7553a2e213e1423d6abbc2966154cfaaa40ae9c36c26ac"
+  },
+  "invariant_audit": {
+    "1_all_10_runs_preserved": {
+      "passed": true,
+      "evidence": "10 runs recorded in run_detail.jsonl"
+    },
+    "2_zero_unhandled_infrastructure_crashes": {
+      "passed": true,
+      "evidence": "The sweep script (_run_smoke_execution_v3.py) completed to its final print statement for all 10 runs without an uncaught exception propagating out of run_one_arm -- every stage failure is isolated via _run_simple_stage/_run_coder_stage's try/except."
+    },
+    "3_repository_read_and_edit_tools_function_correctly": {
+      "passed": true,
+      "evidence": "82 real repo-tool calls recorded across all coder/coder_revision stages (11 of them edit calls); see stage_detail.jsonl for individual tool_name/args/result_summary/latency_ms/error/file_sha256_after."
+    },
+    "4_hidden_evaluator_info_inaccessible_from_edit_tools": {
+      "passed": true,
+      "evidence": "repo_tools.py's actual CODE (AST-scanned, not docstring prose) references forbidden identifiers: none. Workspace used by repo tools is materialize_coder_workspace() -- never has test_patch/gold_patch applied."
+    },
+    "5_reviewer_feedback_reaches_coder_revision": {
+      "passed": true,
+      "evidence": "2/4 C/E runs reached the reviewer stage; 2/4 reached coder_revision with that feedback in its prompt."
+    },
+    "6_evaluator_executes_final_revision_diff_not_v1": {
+      "passed": true,
+      "evidence": "For every C/E run that reached coder_revision, final_patch == coder_revision_patch == final_revision_diff (never coder_v1_diff). Checked 2 such runs."
+    },
+    "6b_coder_v1_diff_recorded_separately_from_final_revision_diff": {
+      "passed": true,
+      "evidence": "coder_v1_diff and final_revision_diff differ in 1/3 C/E runs that reached both captures; both fields are present and independently recorded in every such run."
+    },
+    "7_usage_accounting_complete": {
+      "passed": true,
+      "evidence": "24 stage records, all carry input_tokens/output_tokens (including anomaly stages -- see anomalies.json's usage field on each StructuredOutputAnomaly entry)."
+    },
+    "8_structured_output_anomaly_handling_does_not_crash": {
+      "passed": true,
+      "evidence": "2 anomalies recorded across the sweep; every affected run still produced a complete run_detail.jsonl entry (agent_failure_reason set), never a missing/truncated record."
+    },
+    "9_final_v2_artifacts_unchanged": {
+      "passed": true,
+      "evidence": "{'tasks/task_manifest_v2.json': 'dae9c0069544f5cb952cf10b0773a9665ee82a8f3795c033460efeda7235cf9c', 'tasks/environment_manifest_v2.json': 'f504d2662a5ee6f33ae9d9ca12423e5dc564f3e29f2c969ab6209d601a21cabd'}, schedule_sha256=a963a0c8a6a2ebcdf63ddc4a6784789e3c452aa2a7de8e3b4368f884d78e8a87"
+    },
+    "10_system_generated_diffs_apply_check_clean": {
+      "passed": false,
+      "evidence": "4/4 runs with a non-empty system-generated diff were apply-checked against a FRESH checkout of the same base_commit; 1 failed. STOP condition triggered per Task 11: ['smoke-py-pylint-7993-D_REQUIREMENTS_PLAN_CODE-d77818b2dc41'] -- see transport_defect_reason in run_detail.jsonl."
+    },
+    "11_workspace_isolation_holds_for_new_transport_methods": {
+      "passed": true,
+      "evidence": "capture_system_diff/apply_check_against_fresh_checkout reference forbidden identifiers: none."
+    }
+  },
+  "invariant_audit_passed_count": 11,
+  "invariant_audit_total": 12
+}

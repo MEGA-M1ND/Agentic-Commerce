@@ -1,0 +1,22 @@
+{
+  "schema_version": "track2-calibration-v1",
+  "created_at": "2026-08-16T07:29:39Z",
+  "dataset_sha256": "537b43812026a6a460ba5e4cb1f4d7853b008589158abb5f2f1d4fb14de5d973",
+  "dataset_size": 49,
+  "candidate_thresholds": [
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65
+  ],
+  "selected_threshold": 0.4,
+  "selection_reason": "F1 tied at 0.7 among 2 candidates ([0.4, 0.45]); selected 0.4 for higher precision (0.5385) -- a false 'recovered' verdict would inflate the architecture's apparent capability, so precision is the tiebreaker.",
+  "selection_rule": "maximize F1; tie-break on higher precision",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "note": "Calibration pairs are hand-authored, using real eligible hidden requirements (BEHAVIORAL_REQUIREMENT/CONSTRAINT from hidden_requirement_audit.json) paired with hand-written candidate statements across 7 categories. This dataset does NOT use any output from an actual architecture-arm run -- Phase 1's arms have never been run against the frozen 12-task benchmark. Frozen before any Phase 2+ benchmark execution; must not be re-tuned after seeing real run results.",
+  "immutability_note": "This threshold is frozen. It may not be changed based on Phase 2+ benchmark results."
+}

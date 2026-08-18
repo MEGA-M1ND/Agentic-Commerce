@@ -1,0 +1,22 @@
+=== smoke-smoke-java-mockito-3167-A_SINGLE-9f704d3b51e1 ===
+    stages=1/1 status=OK patch_applied=False resolved=None tokens=901+890
+=== smoke-smoke-java-mockito-3167-B_PLAN_CODE-da54a49fe15c ===
+    stages=2/2 status=OK patch_applied=False resolved=None tokens=3373+2697
+=== smoke-smoke-java-mockito-3167-C_PLAN_CODE_REVIEW-4c97de366177 ===
+    stages=3/3 status=OK patch_applied=False resolved=None tokens=8110+6055
+=== smoke-smoke-java-mockito-3167-D_REQUIREMENTS_PLAN_CODE-b064913844a3 ===
+    stages=1/3 status=AGENT_FAILURE(structured-output) patch_applied=None resolved=None tokens=0+0
+=== smoke-smoke-java-mockito-3167-E_REQUIREMENTS_PLAN_CODE_REVIEW-a452e52b0786 ===
+    stages=1/4 status=AGENT_FAILURE(structured-output) patch_applied=None resolved=None tokens=0+0
+=== smoke-smoke-py-pylint-7993-A_SINGLE-eac2070b7288 ===
+    stages=1/1 status=OK patch_applied=False resolved=None tokens=1093+822
+=== smoke-smoke-py-pylint-7993-B_PLAN_CODE-2a62cfcf6c4e ===
+    stages=2/2 status=OK patch_applied=None resolved=None tokens=3458+2342
+=== smoke-smoke-py-pylint-7993-C_PLAN_CODE_REVIEW-4b254af36c0c ===
+    stages=3/3 status=OK patch_applied=False resolved=None tokens=7407+4395
+=== smoke-smoke-py-pylint-7993-D_REQUIREMENTS_PLAN_CODE-f8b39de9933f ===
+    stages=1/3 status=AGENT_FAILURE(structured-output) patch_applied=None resolved=None tokens=0+0
+=== smoke-smoke-py-pylint-7993-E_REQUIREMENTS_PLAN_CODE_REVIEW-60cae17d5197 ===
+    stages=1/4 status=AGENT_FAILURE(structured-output) patch_applied=None resolved=None tokens=0+0
+
+=== SMOKE EXECUTION DONE: 10 runs, 4 anomalies ===

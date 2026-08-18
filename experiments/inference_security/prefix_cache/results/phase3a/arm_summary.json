@@ -1,0 +1,71 @@
+{
+  "methodology_manifest_sha256": "ab05746988f0adac3623922e28bceca13292bcea98da2815c1e6f9f7c529fde6",
+  "git_commit_sha": null,
+  "git_commit_sha_note": "null because this repository has no commits yet (working tree only, confirmed via `git log` returning 'does not have any commits yet') -- recorded honestly rather than fabricated",
+  "model_name": "gpt2",
+  "model_revision": "not pinned to a specific HF revision (uses the default/main revision as resolved by transformers.AutoModelForCausalLM.from_pretrained at run time)",
+  "transformers_version": "5.15.0",
+  "torch_version": "2.13.0+cpu",
+  "tokenizer": "gpt2 (same artifact as model_name; GPT2Tokenizer via AutoTokenizer)",
+  "base_seed": 20260817,
+  "n_trials": 30,
+  "samples_per_candidate": 5,
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.12.10",
+  "timestamp_note": "wall-clock timestamps are not recorded per-event (Phase 3A's own no-Date.now()-style-nondeterminism discipline is not required here since this is a plain script, not a Workflow; timestamps below are recorded once, at the start and end of the full run)",
+  "arms": {
+    "A": {
+      "arm_name": "SINGLE_TOKEN_SEQUENTIAL",
+      "exact_secret_accuracy": 1.0,
+      "per_token_accuracy": 1.0,
+      "position_1_accuracy": 1.0,
+      "position_2_accuracy": 1.0,
+      "probes_per_trial": 100,
+      "mean_wall_time_s": 3.5484902966646286,
+      "chance_per_token": 0.1,
+      "chance_exact": 0.01
+    },
+    "B": {
+      "arm_name": "TWO_TOKEN_EXHAUSTIVE",
+      "exact_secret_accuracy": 1.0,
+      "top_5_accuracy": 1.0,
+      "top_10_accuracy": 1.0,
+      "true_candidate_mean_rank": 1,
+      "true_candidate_median_rank": 1.0,
+      "mean_reciprocal_rank": 1.0,
+      "median_latency_margin_ms": -36.866599999484606,
+      "probes_per_trial": 500,
+      "mean_wall_time_s": 25.288906886664822,
+      "chance_exact": 0.01,
+      "chance_mean_rank": 50.5
+    },
+    "C": {
+      "arm_name": "TWO_TOKEN_ISOLATED",
+      "exact_secret_accuracy": 0.0,
+      "top_5_accuracy": 0.0,
+      "top_10_accuracy": 0.0,
+      "true_candidate_mean_rank": 53.9,
+      "true_candidate_median_rank": 51.5,
+      "mean_reciprocal_rank": 0.025458745788976535,
+      "median_latency_margin_ms": 5.368000005546492,
+      "probes_per_trial": 500,
+      "mean_wall_time_s": 71.1531072166661,
+      "chance_exact": 0.01,
+      "chance_mean_rank": 50.5
+    },
+    "D": {
+      "arm_name": "TWO_TOKEN_NO_VICTIM_CACHE",
+      "exact_secret_accuracy": 0.0,
+      "top_5_accuracy": 0.06666666666666667,
+      "top_10_accuracy": 0.13333333333333333,
+      "true_candidate_mean_rank": 51.4,
+      "true_candidate_median_rank": 51.0,
+      "mean_reciprocal_rank": 0.05456787475824445,
+      "median_latency_margin_ms": 5.513650001375936,
+      "probes_per_trial": 500,
+      "mean_wall_time_s": 62.57741657999771,
+      "chance_exact": 0.01,
+      "chance_mean_rank": 50.5
+    }
+  }
+}

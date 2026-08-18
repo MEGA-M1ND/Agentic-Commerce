@@ -1,0 +1,58 @@
+{
+  "schema_version": "track2-methodology-manifest-v2",
+  "benchmark_version": "V2",
+  "frozen": true,
+  "created_at": "2026-08-16T17:10:00Z",
+  "why_v2_was_created": "V2 was created PRE-TREATMENT (zero coding-agent/model calls made against the benchmark, on either V1 or V2) because V1 failed its own pre-registered environment-qualification gate: 2 of 12 tasks (java-jackson-databind-3666: ENVIRONMENT_FAILURE, unresolvable historical parent dependency; java-jib-4144: INVALID_GOLD_ROUNDTRIP, frozen test scope containing pre-existing unrelated failures) could not reach a valid baseline->gold evaluation. This is not a failed agent experiment -- no architecture arm was ever run against V1. See tasks/v1_status.json for V1's full disposition and docs/environment-qualification.md for the root-cause evidence behind each removed task.",
+  "task_dataset_sha256": "dae9c0069544f5cb952cf10b0773a9665ee82a8f3795c033460efeda7235cf9c",
+  "task_dataset_manifest": "tasks/task_manifest_v2.json",
+  "environment_manifest_sha256": "f504d2662a5ee6f33ae9d9ca12423e5dc564f3e29f2c969ab6209d601a21cabd",
+  "environment_manifest": "tasks/environment_manifest_v2.json",
+  "requirement_recovery_calibration_sha256": "adb422dd2966f6eebed2de54a401732bd3bcef98189b370265d05413f9b9f74c",
+  "requirement_recovery_calibration_manifest": "evaluators/calibration/calibration_manifest_v2.json",
+  "selected_recovery_threshold": 0.45,
+  "selected_recovery_threshold_note": "Corrected from V1's 0.40 (Phase 2C, Task 0). V1's calibration_manifest.json claimed 0.40 won on 'higher precision' over 0.45, but the two thresholds produce a BYTE-IDENTICAL confusion matrix on the frozen 49-pair calibration set (precision, recall, tp/fp/tn/fn all equal) -- there is no precision difference to break the tie on. A new explicit deterministic tie-break rule (max F1 -> precision -> recall -> higher/more-conservative threshold) correctly selects 0.45. No calibration pair was added, removed, or relabeled; no model output of any kind was inspected in making this correction -- see evaluators/calibration/calibration_v2.md.",
+  "execution_schedule_sha256": "a963a0c8a6a2ebcdf63ddc4a6784789e3c452aa2a7de8e3b4368f884d78e8a87",
+  "execution_schedule": "results/execution_schedule_v2.json",
+  "execution_schedule_seed": 20260816,
+  "model": {
+    "provider": "anthropic",
+    "model_id": "claude-sonnet-5",
+    "max_tokens": 4096,
+    "temperature": "api_default",
+    "tool_choice": "forced_single_named_tool",
+    "retry_backoff_seconds": [2, 4, 8, 16, 32],
+    "note": "Identical model/parameters for every role and arm, same as V1 -- see config.yaml. Unchanged by the V1->V2 transition; V2 only replaces 2 task records and the derived schedule/calibration/environment artifacts."
+  },
+  "repetitions": 3,
+  "architecture_definitions": [
+    {"id": "A_SINGLE", "stages": ["coder"]},
+    {"id": "B_PLAN_CODE", "stages": ["planner", "coder"]},
+    {"id": "C_PLAN_CODE_REVIEW", "stages": ["planner", "coder", "reviewer"]},
+    {"id": "D_REQUIREMENTS_PLAN_CODE", "stages": ["requirement_analyst", "planner", "coder"]},
+    {"id": "E_REQUIREMENTS_PLAN_CODE_REVIEW", "stages": ["requirement_analyst", "planner", "coder", "reviewer"]}
+  ],
+  "run_design": {
+    "task_count": 12,
+    "arm_count": 5,
+    "repetitions_per_task_arm": 3,
+    "total_task_runs": 180,
+    "estimated_total_model_calls": 468
+  },
+  "v1_artifacts_preserved_unmodified": [
+    "tasks/tasks_full.json",
+    "tasks/tasks_visible.json",
+    "tasks/task_manifest.json",
+    "tasks/hidden_requirement_audit.json",
+    "tasks/hidden_requirement_audit.md",
+    "tasks/environment_manifest.json",
+    "tasks/environment_manifest.md",
+    "results/execution_schedule.json",
+    "results/gold_roundtrip.json",
+    "results/baseline_validation.json",
+    "evaluators/calibration/calibration_manifest.json"
+  ],
+  "zero_coding_agent_calls_confirmation": "V2 construction (task replacement, environment qualification, schedule/calibration rebuild) made zero calls to any coding-agent architecture, LLM role, or model-provider SDK -- see tests/test_track2_phase2c.py::TestZeroLLMCallsDuringV2Construction.",
+  "immutability_note": "This manifest is frozen. Environment, calibration, task-set, or schedule changes after this point require a new benchmark version (V3).",
+  "methodology_manifest_v2_sha256": "0d38e1ceb95507cbe91d8ba88260c71f2f7460e6051ba230d688693197cc9762"
+}

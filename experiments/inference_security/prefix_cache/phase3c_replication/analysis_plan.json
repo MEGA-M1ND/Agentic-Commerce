@@ -1,0 +1,57 @@
+{
+  "schema_version": "track3-phase3c-replication-analysis-plan-v1",
+  "phase": "3C-R",
+  "frozen_date": "2026-08-17",
+  "research_question": "Does the Phase 3C performance gap between HISTORICAL_ANCHORED_PER_SAMPLE (B) and FIXED_ANCHOR_PER_SAMPLE (C) reproduce on a fresh, independent 30-trial sample?",
+  "experimental_unit": "TRIAL for the primary paired-bootstrap comparison; individual (trial, position) TOKEN outcomes (60 total) for the primary exact McNemar test -- identical dual-unit approach to Phase 3C, frozen here before results, not chosen after seeing them.",
+  "n_trials": 30,
+  "primary_endpoint": "per-token extraction accuracy, Historical Anchored (B) minus Fixed Anchor (C)",
+  "primary_comparison": {
+    "id": "PRIMARY",
+    "statement": "HISTORICAL_ANCHORED_PER_SAMPLE (B) vs FIXED_ANCHOR_PER_SAMPLE (C), paired per-token outcomes, fresh independent trial set",
+    "methods": [
+      "paired bootstrap 95% CI on trial-level per-token accuracy difference (phase3a.statistics.paired_bootstrap_diff via phase3c_replication.statistics, seed 13371337, 10000 resamples)",
+      "exact McNemar on the 60 paired (trial, position) token-correctness outcomes (phase3b.statistics.mcnemar_exact -- the CORRECTED implementation, re-exported via phase3c.statistics and phase3c_replication.statistics; Phase 3A's buggy mcnemar_exact is never imported anywhere in this phase, verified by a dedicated test mirroring Phase 3C's own)"
+    ]
+  },
+  "secondary_endpoints": [
+    "exact_secret_accuracy (per arm)",
+    "position_1_accuracy / position_2_accuracy (per arm)",
+    "true_candidate_rank at each position (per arm, per trial)",
+    "true_vs_best_wrong_candidate latency margin (true_candidate_latency - best_wrong_candidate_latency, per arm, per trial, per position)",
+    "correct-candidate compute-time distribution and incorrect-candidate compute-time distribution (per arm)",
+    "distribution overlap rate and Cohen's d, correct vs incorrect (per arm) -- the direct test of whether Phase 3C's sign-inverted timing gap reproduces",
+    "post-candidate anchor token counts (per arm, computed post-hoc from probe_text, diagnostic only)",
+    "cache_size_before/after per probe (diagnostic only, never used for candidate selection)",
+    "runtime per arm, total runtime",
+    "infrastructure_failures"
+  ],
+  "secondary_comparisons": {
+    "exact_secret_accuracy_bootstrap": "paired bootstrap CI on exact-secret accuracy difference, B vs C",
+    "timing_margin_bootstrap": "paired bootstrap CI on median true-vs-best-wrong latency margin difference, B vs C, position 1",
+    "true_candidate_rank_bootstrap": "paired bootstrap CI on mean true-candidate-rank difference, B vs C, position 1"
+  },
+  "multiple_comparison_correction": "Holm-Bonferroni (phase3a.statistics.holm_correction), applied ONLY IF more than one of the three secondary comparisons above is treated as inferential (not merely descriptive) in the findings writeup -- per the frozen spec's instruction to use Holm correction 'only if multiple secondary inferential tests are preregistered.' All three are preregistered here, so Holm correction is applied jointly across their three p-values (bootstrap-CI-crossing-zero is not itself a p-value; where a formal significance test is also computed for a secondary endpoint, e.g. an exact McNemar on exact-secret accuracy, that p-value enters the Holm-corrected set).",
+  "no_new_inferential_hypotheses_after_seeing_results": "The endpoints, comparisons, and methods listed above are the complete, final set. No endpoint may be added, dropped, or redefined after the 30-trial run completes. This explicitly includes: do not construct a new hypothesis to explain WHY the sign inversion does or does not reproduce -- mechanism explanation is out of scope for this phase by the frozen spec's own charge ('Do not explain the mechanism yet').",
+  "interpretation_framework": {
+    "REPLICATION_A_ordering_reproduces_strongly": {
+      "pattern": "Historical anchored remains materially above chance; fixed anchor remains near/below chance; B > C with paired CI excluding zero; timing/rank diagnostics resemble Phase 3C (Arm C's correct-vs-incorrect gap stays small/inverted, Arm B's stays real and correctly signed).",
+      "conclusion": "The historical-varying-vs-fixed-anchor difference is reproducible and represents a real experimental sub-finding worth preserving. Do NOT immediately open another attack phase. Document the result and move to defense evaluation. Mechanistic explanation is future work."
+    },
+    "REPLICATION_B_direction_reproduces_weakly": {
+      "pattern": "Historical still > fixed, but the effect is materially smaller than Phase 3C's, or the CI is broad / includes zero.",
+      "conclusion": "Phase 3C identified a possible effect, but its magnitude is unstable. Preserve it as exploratory evidence only. Move to defense evaluation."
+    },
+    "REPLICATION_C_difference_disappears": {
+      "pattern": "B approximately equals C -- both near chance, or both moderately successful, with CI including zero and no clear separation.",
+      "conclusion": "Phase 3C's Arm-C inversion was not independently reproducible. Treat it as a one-run anomaly/noise-sensitive result. Do not pursue it further. Move to defense evaluation."
+    },
+    "REPLICATION_D_ordering_reverses": {
+      "pattern": "Fixed anchor (C) scores higher than historical anchor (B).",
+      "conclusion": "Probe-suffix effects on this CPU timing testbed are unstable across runs. Do not construct a causal story. Explicitly classify the Phase 3C optional-arm finding as unstable. Move to defense evaluation."
+    },
+    "discipline": "Do not mechanically force the observed result into one of these four boxes if it doesn't cleanly fit -- the same discipline Phase 3A, 3B, and 3C all applied to their own results. The scientific goal is determining whether the Phase 3C B-vs-C gap reproduces, not producing a particular narrative."
+  },
+  "recommended_next_action_default": "Per the frozen spec: the recommended next action should normally be to stop further attacker-construction experiments and proceed to defense evaluation against HISTORICAL_ANCHORED_PER_SAMPLE, regardless of whether the optional fixed-anchor anomaly reproduces. Only recommend another attack-side experiment if this replication uncovers a severe validity flaw affecting the main historical-anchored attacker (Arm B) itself -- not merely because Arm C's result is ambiguous.",
+  "no_p_hacking_discipline": "Endpoints, comparisons, and methods listed above are frozen before the 30-trial measurement run begins. No endpoint may be added, dropped, or redefined after seeing results. No tuning either arm's construction based on observed extraction performance. No repeated reruns seeking a preferred outcome -- run once; if an infrastructure failure invalidates the run, document it and version the methodology rather than silently re-running. Existing Track 1/2/3A/3B/3C frozen artifacts must remain untouched (hash-locked by this phase's own test suite)."
+}

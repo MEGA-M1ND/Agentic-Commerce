@@ -1,0 +1,27 @@
+{
+  "A_SINGLE": {
+    "runs_with_requirement_recovery_data": 3,
+    "mean_requirement_recall": 0.3333,
+    "mean_implicit_requirements_recovered": 0.3333
+  },
+  "B_PLAN_CODE": {
+    "runs_with_requirement_recovery_data": 4,
+    "mean_requirement_recall": 1.0,
+    "mean_implicit_requirements_recovered": 1.25
+  },
+  "C_PLAN_CODE_REVIEW": {
+    "runs_with_requirement_recovery_data": 4,
+    "mean_requirement_recall": 1.0,
+    "mean_implicit_requirements_recovered": 1.5
+  },
+  "D_REQUIREMENTS_PLAN_CODE": {
+    "runs_with_requirement_recovery_data": 3,
+    "mean_requirement_recall": 1.0,
+    "mean_implicit_requirements_recovered": 1.0
+  },
+  "E_REQUIREMENTS_PLAN_CODE_REVIEW": {
+    "runs_with_requirement_recovery_data": 3,
+    "mean_requirement_recall": 1.0,
+    "mean_implicit_requirements_recovered": 1.0
+  }
+}

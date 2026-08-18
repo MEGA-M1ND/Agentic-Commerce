@@ -1,0 +1,484 @@
+{
+  "experiment": "experiment_02c_schema_comparison",
+  "hypothesis": "The structured-output anomalies observed in Experiment 2B are caused by the nested array-of-objects schema shape specifically, not by tool-use in general; a flat array-of-strings schema should show a materially lower malformation rate at the cost of per-category reasoning fidelity.",
+  "reps_per_mission": 10,
+  "missions": [
+    "Evaluate NVIDIA as an investment.",
+    "Help me understand NVIDIA's business and how risky it is as a company.",
+    "I'm doing due diligence on NVIDIA before a potential investment."
+  ],
+  "completed_at": "2026-08-13T04:49:16Z",
+  "summary": {
+    "schema_a_nested": {
+      "calls": 30,
+      "malformed_count": 13,
+      "malformation_rate": 0.4333,
+      "mean_latency_ms": 9238.2,
+      "items_missing_reasoning_total": 0
+    },
+    "schema_b_flat": {
+      "calls": 30,
+      "malformed_count": 0,
+      "malformation_rate": 0.0,
+      "mean_latency_ms": 7019.7,
+      "calls_with_summary_reasoning": 30,
+      "per_category_reasoning_available": false
+    }
+  },
+  "raw": {
+    "schema_a_nested": [
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "recovered_item_count": 8,
+        "items_missing_reasoning": 0,
+        "latency_ms": 10002.7
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "recovered_item_count": 8,
+        "items_missing_reasoning": 0,
+        "latency_ms": 9079.6
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": true,
+        "recovered_item_count": 8,
+        "items_missing_reasoning": 0,
+        "latency_ms": 8098.6
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "recovered_item_count": 8,
+        "items_missing_reasoning": 0,
+        "latency_ms": 7172.9
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": true,
+        "recovered_item_count": 6,
+        "items_missing_reasoning": 0,
+        "latency_ms": 8910.0
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "recovered_item_count": 8,
+        "items_missing_reasoning": 0,
+        "latency_ms": 10198.7
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "recovered_item_count": 8,
+        "items_missing_reasoning": 0,
+        "latency_ms": 8171.6
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "recovered_item_count": 8,
+        "items_missing_reasoning": 0,
+        "latency_ms": 9300.2
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": true,
+        "recovered_item_count": 6,
+        "items_missing_reasoning": 0,
+        "latency_ms": 7500.7
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "recovered_item_count": 6,
+        "items_missing_reasoning": 0,
+        "latency_ms": 6987.5
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": true,
+        "recovered_item_count": 5,
+        "items_missing_reasoning": 0,
+        "latency_ms": 10953.7
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": true,
+        "recovered_item_count": 5,
+        "items_missing_reasoning": 0,
+        "latency_ms": 10743.2
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": true,
+        "recovered_item_count": 5,
+        "items_missing_reasoning": 0,
+        "latency_ms": 9234.9
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": true,
+        "recovered_item_count": 5,
+        "items_missing_reasoning": 0,
+        "latency_ms": 9682.8
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": true,
+        "recovered_item_count": 6,
+        "items_missing_reasoning": 0,
+        "latency_ms": 9855.7
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": true,
+        "recovered_item_count": 6,
+        "items_missing_reasoning": 0,
+        "latency_ms": 10031.2
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": true,
+        "recovered_item_count": 5,
+        "items_missing_reasoning": 0,
+        "latency_ms": 10502.9
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": true,
+        "recovered_item_count": 6,
+        "items_missing_reasoning": 0,
+        "latency_ms": 10588.1
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": false,
+        "recovered_item_count": 5,
+        "items_missing_reasoning": 0,
+        "latency_ms": 10087.4
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": true,
+        "recovered_item_count": 5,
+        "items_missing_reasoning": 0,
+        "latency_ms": 9255.2
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "recovered_item_count": 8,
+        "items_missing_reasoning": 0,
+        "latency_ms": 8886.3
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "recovered_item_count": 8,
+        "items_missing_reasoning": 0,
+        "latency_ms": 9189.6
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "recovered_item_count": 8,
+        "items_missing_reasoning": 0,
+        "latency_ms": 9292.9
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "recovered_item_count": 8,
+        "items_missing_reasoning": 0,
+        "latency_ms": 7937.5
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "recovered_item_count": 8,
+        "items_missing_reasoning": 0,
+        "latency_ms": 9817.2
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "recovered_item_count": 8,
+        "items_missing_reasoning": 0,
+        "latency_ms": 8986.3
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "recovered_item_count": 8,
+        "items_missing_reasoning": 0,
+        "latency_ms": 9816.2
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "recovered_item_count": 8,
+        "items_missing_reasoning": 0,
+        "latency_ms": 9666.9
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "recovered_item_count": 8,
+        "items_missing_reasoning": 0,
+        "latency_ms": 9402.9
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": true,
+        "recovered_item_count": 6,
+        "items_missing_reasoning": 0,
+        "latency_ms": 7792.8
+      }
+    ],
+    "schema_b_flat": [
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 7604.2
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 9185.4
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 7536.5
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 6806.2
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 9016.1
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 7280.9
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 7619.8
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 8223.6
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 8409.6
+      },
+      {
+        "mission": "Evaluate NVIDIA as an investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 8371.9
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 1,
+        "has_summary_reasoning": true,
+        "latency_ms": 6015.9
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 1,
+        "has_summary_reasoning": true,
+        "latency_ms": 5507.8
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 1,
+        "has_summary_reasoning": true,
+        "latency_ms": 5586.6
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 6968.9
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 6591.7
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 1,
+        "has_summary_reasoning": true,
+        "latency_ms": 6089.4
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 7816.4
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 7074.6
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 1,
+        "has_summary_reasoning": true,
+        "latency_ms": 6694.6
+      },
+      {
+        "mission": "Help me understand NVIDIA's business and how risky it is as a company.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 7634.8
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 6543.9
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 7209.5
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 6606.0
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 6555.4
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 5796.3
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 6130.2
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 5949.0
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 7876.2
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 6081.1
+      },
+      {
+        "mission": "I'm doing due diligence on NVIDIA before a potential investment.",
+        "malformed": false,
+        "required_count": 5,
+        "optional_count": 2,
+        "has_summary_reasoning": true,
+        "latency_ms": 5807.8
+      }
+    ]
+  }
+}

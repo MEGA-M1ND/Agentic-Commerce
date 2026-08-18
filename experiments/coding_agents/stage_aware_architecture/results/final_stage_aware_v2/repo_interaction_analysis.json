@@ -1,0 +1,62 @@
+{
+  "A_SINGLE": {
+    "total_repo_tool_calls": 45,
+    "list_tree_calls": 0,
+    "read_file_calls": 12,
+    "search_code_calls": 30,
+    "replace_in_file_calls": 3,
+    "create_file_calls": 0,
+    "unique_files_inspected": 4,
+    "unique_files_edited": 1,
+    "source_bytes_inspected": 194733,
+    "total_repo_tool_latency_ms": 83290.32
+  },
+  "B_PLAN_CODE": {
+    "total_repo_tool_calls": 74,
+    "list_tree_calls": 1,
+    "read_file_calls": 21,
+    "search_code_calls": 40,
+    "replace_in_file_calls": 12,
+    "create_file_calls": 0,
+    "unique_files_inspected": 9,
+    "unique_files_edited": 5,
+    "source_bytes_inspected": 336987,
+    "total_repo_tool_latency_ms": 88832.06
+  },
+  "C_PLAN_CODE_REVIEW": {
+    "total_repo_tool_calls": 121,
+    "list_tree_calls": 0,
+    "read_file_calls": 37,
+    "search_code_calls": 72,
+    "replace_in_file_calls": 12,
+    "create_file_calls": 0,
+    "unique_files_inspected": 10,
+    "unique_files_edited": 3,
+    "source_bytes_inspected": 604828,
+    "total_repo_tool_latency_ms": 190155.68
+  },
+  "D_REQUIREMENTS_PLAN_CODE": {
+    "total_repo_tool_calls": 56,
+    "list_tree_calls": 0,
+    "read_file_calls": 18,
+    "search_code_calls": 31,
+    "replace_in_file_calls": 7,
+    "create_file_calls": 0,
+    "unique_files_inspected": 6,
+    "unique_files_edited": 2,
+    "source_bytes_inspected": 305697,
+    "total_repo_tool_latency_ms": 82165.38
+  },
+  "E_REQUIREMENTS_PLAN_CODE_REVIEW": {
+    "total_repo_tool_calls": 111,
+    "list_tree_calls": 1,
+    "read_file_calls": 32,
+    "search_code_calls": 63,
+    "replace_in_file_calls": 15,
+    "create_file_calls": 0,
+    "unique_files_inspected": 6,
+    "unique_files_edited": 3,
+    "source_bytes_inspected": 581649,
+    "total_repo_tool_latency_ms": 169891.44
+  }
+}

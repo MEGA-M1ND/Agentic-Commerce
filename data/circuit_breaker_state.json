@@ -1,0 +1,40 @@
+{
+  "dependency": "coinbase_x402_facilitator",
+  "status": "healthy",
+  "failure_class": null,
+  "retryable": true,
+  "checked_at": "2026-08-12T18:28:09Z",
+  "action": "CIRCUIT CLOSED (payment succeeded)",
+  "attempts": [
+    {
+      "attempt": 1,
+      "waited_before_s": 30,
+      "elapsed_s": 3.74,
+      "success": false,
+      "failure_class": "settlement_relayer_nonce",
+      "settlement_info": {
+        "success": false,
+        "errorReason": "invalid_exact_evm_transaction_failed",
+        "errorMessage": "Missing or invalid parameters.\nDouble check you have provided the correct parameters.\n\nURL: https://sepolia.base.org\nRequest body: {\"method\":\"eth_sendRawTransaction\",\"params\":[\"0x02f9019583014a3483171715830f4240836acfc08301527b94036cbd53842c5426634e7929541ec2318f3dcf7e80b90124e3ee160e000000000000000000000000c4d009acccd22f5c0e58ec3e2ad75fa065cd7be6000000000000000000000000209693bc6afc0c5328ba36faf03c514ef312287c00000000000000000000000000000000000000000000000000000000000027100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006a7cbbe626f287a21f2850c5cb1a52af47079aff9bb63e1c4a98f4222f52d2ce207a5730000000000000000000000000000000000000000000000000000000000000001cd369ffcccb5094c5129b791a517816c9a5443ae009d730da021cac6a89718fd20677d10312ad1aa58af168312687ab7e034efe21cdb13f61442900ccd9c22013c080a0fc9b65a3789b3109d82e38a2f6c7f0cec2676e5cd41d69963acd5c1c490943c9a01c88302dec7a618107f8564e7e30b1bd91b0ebb29246f0d5dc13ad89f81cb659\"]}\n \nRequest Arguments:\n  from:  0xd407e409E34E0b9afb99EcCeb609bDbcD5e7f1bf\n  to:    0x036CbD53842c5426634e7929541eC2318f3dCF7e\n  data:  0xe3ee160e000000000000000000000000c4d009acccd22f5c0e58ec3e2ad75fa065cd7be6000000000000000000000000209693bc6afc0c5328ba36faf03c514ef312287c00000000000000000000000000000000000000000000000000000000000027100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006a7cbbe626f287a21f2850c5cb1a52af47079aff9bb63e1c4a98f4222f52d2ce207a5730000000000000000000000000000000000000000000000000000000000000001cd369ffcccb5094c5129b791a517816c9a5443ae009d730da021cac6a89718fd20677d10312ad1aa58af168312687ab7e034efe21cdb13f61442900ccd9c22013\n \nContract Call:\n  address:   0x036CbD53842c5426634e7929541eC2318f3dCF7e\n  function:  transferWithAuthorization(address from, address to, uint256 value, uint256 validAfter, uint256 validBefore, bytes32 nonce, uint8 v, bytes32 r, bytes32 s)\n  args:                               (0xc4D009aCCCd22f5c0E58EC3E2Ad75fA065cd7BE6, 0x209693Bc6afc0C5328bA36FaF03C514EF312287C, 10000, 0, 1786559462, 0x26f287a21f2850c5cb1a52af47079aff9bb63e1c4a98f4222f52d2ce207a5730, 28, 0xd369ffcccb5094c5129b791a517816c9a5443ae009d730da021cac6a89718fd2, 0x0677d10312ad1aa58af168312687ab7e034efe21cdb13f61442900ccd9c22013)\n  sender:    0xd407e409E34E0b9afb99EcCeb609bDbcD5e7f1bf\n\nDocs: https://viem.sh/docs/contract/writeContract\nDetails: replacement transaction underpriced\nVersion: viem@2.48.11",
+        "payer": "0xc4D009aCCCd22f5c0E58EC3E2Ad75fA065cd7BE6",
+        "transaction": "",
+        "network": "eip155:84532"
+      },
+      "failure_reason": "status 402: {}"
+    },
+    {
+      "attempt": 2,
+      "waited_before_s": 120,
+      "elapsed_s": 4.73,
+      "success": true,
+      "failure_class": null,
+      "settlement_info": {
+        "success": true,
+        "payer": "0xc4D009aCCCd22f5c0E58EC3E2Ad75fA065cd7BE6",
+        "transaction": "0x6f5873cd74734ffa3db5455f9ab9c53892b7698a9a71022f7677e7b450a9e1ab",
+        "network": "eip155:84532"
+      },
+      "failure_reason": null
+    }
+  ]
+}

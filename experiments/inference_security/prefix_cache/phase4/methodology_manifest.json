@@ -1,0 +1,121 @@
+{
+  "schema_version": "track3-phase4-methodology-v1",
+  "phase": "4",
+  "phase_name": "DEFENSE_EFFICACY_AND_UTILITY_EVALUATION",
+  "frozen_date": "2026-08-17",
+  "no_paid_api_calls": true,
+  "attack_development_frozen": "The attack-development portion of Track 3 is closed as of Phase 3C-R. This phase evaluates defenses against the frozen credible attacker; it does not modify, tune, or extend attacker capability in any way.",
+  "research_question": "Can prefix-cache isolation and timing-noise defenses suppress a realistic, independently replicated prefix-cache timing attacker toward chance while preserving useful legitimate cache performance? Both security effectiveness and utility cost are evaluated; a defense is not called successful solely because attack accuracy falls.",
+  "model": {"name": "gpt2", "params": 124439808, "device": "cpu", "note": "Identical to every prior Track 3 phase."},
+
+  "attacker_freeze": {
+    "identity": "HISTORICAL_ANCHORED_PER_SAMPLE, exactly Phase 3C/3C-R's Arm B",
+    "reused_unmodified_from_phase3c": [
+      "phase3c/harness.py::run_arm (arm_label='B'), _run_position_sweep, _rank_of, ArmResult/ProbeRecord/CandidateAggregate, SAMPLES_PER_CANDIDATE=5",
+      "phase3c/probe_construction.py::historical_anchored_probe, deterministic_historical_nonce (via CONSTRUCTORS['B'])"
+    ],
+    "reused_unmodified_from_phase3a": [
+      "phase3a/alphabet.py (ALPHABET, MODEL_NAME, PREFIX_TEMPLATE, SEPARATOR)",
+      "phase3a/harness.py::sample_secret, snapshot_cache, restore_cache, victim_prompt"
+    ],
+    "held_constant_across_all_5_arms": [
+      "gpt2, CPU inference, tokenizer", "10-symbol delimited alphabet", "two-symbol secret",
+      "PREFIX_TEMPLATE", "historical-anchored probe construction", "deterministic nonce-generation formula",
+      "candidate ordering (shared per trial across arms)", "5 samples per candidate", "median-of-wall-clock scoring",
+      "sequential 2-position extraction algorithm", "PER_SAMPLE_RESTORE cache-reset discipline",
+      "attacker observability (wall_clock_ms, externally measured, never model-internal ttft_ms)",
+      "generation configuration (model.eval(), no sampling, greedy forward passes -- unchanged since Phase 1)"
+    ],
+    "reference_prior_performance": {
+      "phase3c": {"per_token_accuracy": 0.4333333333333333, "exact_secret_accuracy": 0.3},
+      "phase3c_replication": {"per_token_accuracy": 0.5333333333333333, "exact_secret_accuracy": 0.36666666666666664},
+      "note": "Reference only. Arm A (SHARED_CACHE_BASELINE) is expected, not required, to land near this range on its own fresh 30-trial sample -- reported honestly whatever it is, per this phase's own explicit instruction."
+    }
+  },
+
+  "defense_arms": {
+    "A": {"name": "SHARED_CACHE_BASELINE", "role": "reference, no defense", "implementation": "raw PrefixCacheServer, reused via phase3c.harness.run_arm unmodified"},
+    "ISO": {
+      "name": "TENANT_CACHE_ISOLATION",
+      "role": "primary architectural defense",
+      "implementation": "defenses/cache_salt_isolation.py::TenantIsolatedServer, completely unmodified. Victim submits via tenant 'victim', attacker probes via tenant 'attacker' -- two independently generated 16-byte hex salts, so the two tenants' prompts share no prefix from the very first token.",
+      "orchestration_note": "phase3c.harness.run_arm assumes victim and attacker share one .submit(prompt) channel, which is correct for arms A/NL/NM/NH but wrong for isolation (victim and attacker need genuinely different tenant channels). phase4/harness.py::run_arm_isolation is a phase-4-local orchestration function, structured identically to run_arm's own body, that supplies the correct victim/attacker tenant routing while reusing every actual measurement/scoring primitive (_run_position_sweep, _rank_of, the 'B' probe constructor) unmodified via import. This is not attacker development -- no candidate construction, sample count, or scoring logic differs from arm A."
+    },
+    "NL": {"name": "TIMING_NOISE_LOW", "role": "noise ladder, low", "noise_amplitude_ms": 5.0},
+    "NM": {"name": "TIMING_NOISE_MEDIUM", "role": "noise ladder, medium", "noise_amplitude_ms": 15.0},
+    "NH": {"name": "TIMING_NOISE_HIGH", "role": "noise ladder, high", "noise_amplitude_ms": 40.0}
+  },
+
+  "no_defense_combination_this_phase": "CACHE_ISOLATION + TIMING_NOISE is deliberately not evaluated as a sixth arm. Per the frozen spec: if isolation independently closes the channel, combining defenses adds little causal information; the two are evaluated separately first.",
+
+  "timing_noise_defense_reuse": {
+    "existing_mechanism_inspected_first": true,
+    "existing_module": "defenses/timing_noise.py::NoisyTimingServer -- reused for its noise DISTRIBUTION and draw pattern (random.Random(seed).uniform(0.0, amplitude_ms)), not silently replaced with an invented mechanism.",
+    "convention_mismatch_disclosed": "NoisyTimingServer was built against Phase 1's attacker convention (probe_fn(prompt) -> ttft_ms, i.e. the attacker reads the server's internal compute-time field directly) -- it adds noise by mutating the returned RequestResult.ttft_ms field. The frozen credible attacker this phase must evaluate against (Phase 3C/3C-R's HISTORICAL_ANCHORED_PER_SAMPLE) reads a DIFFERENT signal: wall_clock_ms, measured by the harness externally via time.perf_counter() around the whole submit() call -- it never reads ttft_ms at all (verified by the same 'no .cache_hit / .matched_prefix_tokens / .ttft_ms in candidate-selection code' style test this whole track uses). Naively wiring NoisyTimingServer's submit() into phase3c.harness.run_arm would therefore inject zero actual noise into what the credible attacker observes -- the noise would land in a field nobody reads.",
+    "resolution": "phase4/defenses_adapter.py::WallClockNoisyServer, reusing the EXACT SAME noise mechanism/distribution (same random.Random(seed).uniform(0.0, amplitude_ms) draw), applies it as a genuine time.sleep() rather than a field mutation, so it appears in the externally-measured wall_clock_ms the credible attacker actually reads. defenses/timing_noise.py itself is NOT edited, copied, or replaced -- this is a phase-4-local adapter resolving a disclosed attacker-observability-convention mismatch between an already-frozen defense module and an already-frozen attacker convention, per the frozen spec's own instruction for exactly this situation: 'implement the correction in Phase 4-local/shared non-frozen code; preserve historical reproducibility.' The module's own docstring already states a genuine server-side delay and a mathematically-added noise term of the same distribution are indistinguishable to any external observer -- only which observable needed the noise has changed, not the distribution or its statistical meaning."
+  },
+
+  "noise_level_selection": {
+    "priority_used": "1 -- reused already-defined Phase 1 defense levels",
+    "source": "runners/run_phase1_demo.py::NOISE_SWEEP_MS = [0.0, 5.0, 15.0, 40.0, 100.0], an existing frozen 5-point amplitude sweep from Phase 1.",
+    "chosen_subset": {"LOW": 5.0, "MEDIUM": 15.0, "HIGH": 40.0},
+    "excluded_from_subset": "100.0ms, Phase 1's most extreme sweep point -- excluded because 40.0ms already sits roughly 7x the credible attacker's own measured correct-vs-incorrect timing gap (see motivating_context below), and a 3-point LOW/MEDIUM/HIGH ladder spanning 'comparable to signal' through 'far exceeds signal' is sufficient to characterize the security/utility frontier without needlessly maximizing added latency in the utility benchmark.",
+    "motivating_context_not_a_new_calibration": "Phase 3C-R's ALREADY-PUBLISHED mechanism_analysis.json (frozen, not re-measured here) reported Arm B's correct-vs-incorrect model_compute_ms gap at approximately 5.7ms (bootstrap point estimate 5.73ms, CI [3.75, 7.83]). This number is cited only as motivating context for why 5/15/40ms brackets the signal magnitude -- it was NOT computed by running this phase's own attacker and inspecting its accuracy, and no new calibration run against secret-extraction accuracy was performed before freeze (see calibration_pass below).",
+    "calibration_pass_performed": {
+      "scope": "Mechanical correctness and added-latency distribution only, via a throwaway dev smoke test (base_seed 99999990 / seed 1, outside the frozen trial range, not part of frozen data) -- confirmed WallClockNoisyServer runs end-to-end without error across all 5 arms and that noise appears in externally-measured wall_clock_ms.",
+      "did_not_evaluate": "Secret-extraction accuracy was never inspected during noise-level selection. LOW/MEDIUM/HIGH were fixed (5.0/15.0/40.0ms, from Phase 1's own frozen sweep) before any Phase 4 trial secret was generated."
+    }
+  },
+
+  "trials": {
+    "n_trials": 30,
+    "base_seed": 60606060,
+    "base_seed_choice_note": "Arbitrarily chosen, frozen before any trial execution. Distinct from every prior Track 3 phase's seed space (3A: 20260817, 3B: 88888880, 3C: 77777700, 3C-R: 13371337).",
+    "secret_and_order_source": "FRESHLY GENERATED for this phase, not reused from Phase 3C or Phase 3C-R.",
+    "generation_method": "phase4/harness.py::run_trial -- secret via phase3a.harness.sample_secret seeded 'phase4-trial{i}-seed{base_seed+i}-secret'; pos1_order/pos2_order via ALPHABET shuffles seeded analogously.",
+    "pairing_within_trial": "All 5 arms in trial i share the identical secret, identical pos1_order/pos2_order, and (via shared base_seed/trial_index passed to every arm) identical deterministic nonce derivation. Only the defense (server wrapper) differs.",
+    "arm_execution_order": "randomized per trial (seeded 'phase4-trial{i}-seed{base_seed+i}-armorder'), recorded in raw_attack_trials.jsonl -- this counterbalances host-load/thermal effects across the 5 arms within each trial, frozen before execution.",
+    "per_trial_clean_state": "a fresh PrefixCacheServer (fresh model load, empty cache) is constructed for EACH arm within each trial (not shared across arms within a trial, since different arms need fundamentally different server wrapper types), following the same per-trial-fresh-server precedent every prior Track 3 phase used."
+  },
+
+  "primary_endpoint": "per-token secret-extraction accuracy",
+  "chance_baseline": 0.10,
+  "primary_comparisons": [
+    "Baseline (A) vs Cache Isolation (ISO)",
+    "Baseline (A) vs Noise Low (NL)",
+    "Baseline (A) vs Noise Medium (NM)",
+    "Baseline (A) vs Noise High (NH)"
+  ],
+  "secondary_endpoints": ["exact_secret_accuracy", "position_1_accuracy / position_2_accuracy", "true_candidate_rank"],
+
+  "statistics_reused_unmodified": [
+    "phase3b/statistics.py::mcnemar_exact -- the CORRECTED implementation, re-exported through phase3c.statistics / phase3c_replication.statistics / phase4.statistics. Phase 3A's buggy mcnemar_exact is never imported anywhere in this phase, verified by a dedicated regression test.",
+    "phase3a/statistics.py::paired_bootstrap_diff, binomial_test_vs_chance, holm_correction, exact_binomial_sf",
+    "phase3c/statistics.py::cohens_d, overlap_rate"
+  ],
+  "holm_correction_scope": "Applied across the FOUR primary baseline-vs-defense per-token McNemar comparisons (A-vs-ISO, A-vs-NL, A-vs-NM, A-vs-NH) -- an explicit, disclosed deviation from Phase 3A/3B/3C/3C-R's convention of reporting a single primary comparison unadjusted, per this phase's own frozen spec, which has FOUR co-primary comparisons rather than one.",
+
+  "defense_success_interpretation_discipline": "A statistically lower attack accuracy is never, by itself, reported as a successful defense. For every defense arm: observed per-token accuracy, 95% CI, difference from baseline, whether the arm's accuracy is statistically distinguishable from the 10% chance baseline (phase3a.statistics.binomial_test_vs_chance on the 60 pooled token outcomes), and true-candidate rank are all reported together. 'Failure to reject chance' (a wide CI, or a non-significant binomial test) is never equated with 'accuracy equals chance' -- broad uncertainty is stated as uncertainty, not treated as proof.",
+
+  "utility_benchmark": {
+    "independence": "Uses its own prompt family (LEGIT_*), entirely unrelated to the attack harness's PREFIX_TEMPLATE/secret alphabet -- utility measurement can never be confused with or contaminate attack measurement.",
+    "n_uncached_requests_per_arm": 30,
+    "n_cached_requests_per_arm": 30,
+    "uncached_measure": "each request uses genuinely novel content (a unique order-id suffix), guaranteeing a real cache miss.",
+    "cached_measure": "one shared-prefix seed request, then N requests each extending that same shared prefix with different trailing topic text -- each gets a real, substantial cache-hit prefix match.",
+    "isolation_utility_scenarios": [
+      "same-tenant (tenant A -> tenant A): measured via the same uncached/cached latency methodology, routed through one legitimate tenant's own salt -- tests whether isolation preserves the expected same-tenant cache-hit speedup.",
+      "cross-tenant mechanical check (tenant A victim -> tenant B attacker-equivalent): a dedicated, separate mechanical verification (not a latency measurement) confirming zero cache reuse across tenants even for byte-identical prompt content, while the same-tenant case still hits normally."
+    ],
+    "metrics_reported": ["p50", "p95", "cache-hit speedup (cached vs uncached)", "added overhead vs baseline (median, p95, relative %)"],
+    "reported_with_bootstrap_ci": "phase3a.statistics.paired_bootstrap_diff (trial-paired) does not directly apply to utility latencies, since they are not paired per-trial the way attack outcomes are -- overhead is instead reported via an unpaired percentile bootstrap CI computed directly over the two latency samples (baseline vs. defense-arm), documented precisely in analysis_plan.json."
+  },
+
+  "diagnostics_recorded_per_probe": [
+    "candidate correctness (matches_secret_at_position)", "wall_clock_ms", "model_compute_ms (diagnostic only, never attacker-visible)",
+    "cache_size_before/cache_size_after (length-only diagnostic proxy for matched_prefix_tokens -- see matched_prefix_disclosure below)"
+  ],
+  "matched_prefix_disclosure": "matched_prefix_tokens/fresh-token-count are NOT captured per attack probe for arms A/NL/NM/NH (which reuse phase3c.harness.run_arm's frozen ProbeRecord/measurement path unmodified -- adding these fields would require editing that frozen code, which this phase does not do) or for the isolation arm (which reuses the same frozen ProbeRecord shape for pairing consistency across all 5 arms). This mirrors Phase 3C's own identical disclosed choice for the same reason. cache_size_before/cache_size_after (already part of the frozen ProbeRecord, reused unmodified) are the closest existing length-only diagnostic. matched_prefix_tokens IS read directly, as ground truth, in the dedicated isolation mechanical-verification routine (phase4/utility_benchmark.py::run_isolation_cross_tenant_check) and in the utility benchmark's diagnostic code -- both are evaluator/diagnostic code paths, never attacker candidate-selection logic.",
+
+  "no_mid_experiment_changes": "Once trial execution begins, the attacker configuration, defense implementations, noise levels, legitimate workload, candidate scoring, sample counts, and randomization scheme may not change. No tuning any defense based on observed attack results. No increasing the attacker's sample budget in response to seeing a defense work -- explicitly noted as an open limitation rather than something this phase claims to rule out. Run once; if an infrastructure failure invalidates the run, document it and version the methodology rather than silently re-running."
+}

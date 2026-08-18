@@ -1,0 +1,96 @@
+{
+  "java-dubbo-11781": {
+    "A_SINGLE": {
+      "repetitions_run": 3,
+      "repetitions_usable": 3,
+      "resolved_outcome_consistency": 0.0,
+      "mean_resolved_rate": 0.0,
+      "changed_file_jaccard_mean": null,
+      "token_usage_variance": 53086293.56
+    },
+    "C_PLAN_CODE_REVIEW": {
+      "repetitions_run": 3,
+      "repetitions_usable": 3,
+      "resolved_outcome_consistency": 0.0,
+      "mean_resolved_rate": 0.0,
+      "changed_file_jaccard_mean": null,
+      "token_usage_variance": 918199787.56
+    },
+    "B_PLAN_CODE": {
+      "repetitions_run": 3,
+      "repetitions_usable": 3,
+      "resolved_outcome_consistency": 0.0,
+      "mean_resolved_rate": 0.0,
+      "changed_file_jaccard_mean": null,
+      "token_usage_variance": 1345817420.67
+    },
+    "D_REQUIREMENTS_PLAN_CODE": {
+      "repetitions_run": 3,
+      "repetitions_usable": 3,
+      "resolved_outcome_consistency": 0.0,
+      "mean_resolved_rate": 0.0,
+      "changed_file_jaccard_mean": null,
+      "token_usage_variance": 3871832922.89
+    },
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW": {
+      "repetitions_run": 3,
+      "repetitions_usable": 3,
+      "resolved_outcome_consistency": 0.0,
+      "mean_resolved_rate": 0.0,
+      "changed_file_jaccard_mean": null,
+      "token_usage_variance": 12656230180.67
+    }
+  },
+  "java-gson-1093": {
+    "A_SINGLE": {
+      "repetitions_run": 3,
+      "repetitions_usable": 3,
+      "resolved_outcome_consistency": 0.0,
+      "mean_resolved_rate": 1.0,
+      "changed_file_jaccard_mean": 1.0,
+      "token_usage_variance": 69494.22
+    },
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW": {
+      "repetitions_run": 3,
+      "repetitions_usable": 3,
+      "resolved_outcome_consistency": 0.0,
+      "mean_resolved_rate": 0.0,
+      "changed_file_jaccard_mean": 1.0,
+      "token_usage_variance": 7676170368.22
+    },
+    "B_PLAN_CODE": {
+      "repetitions_run": 3,
+      "repetitions_usable": 3,
+      "resolved_outcome_consistency": 0.0,
+      "mean_resolved_rate": 0.0,
+      "changed_file_jaccard_mean": 1.0,
+      "token_usage_variance": 1044231260.67
+    },
+    "C_PLAN_CODE_REVIEW": {
+      "repetitions_run": 3,
+      "repetitions_usable": 3,
+      "resolved_outcome_consistency": 0.0,
+      "mean_resolved_rate": 0.0,
+      "changed_file_jaccard_mean": 1.0,
+      "token_usage_variance": 3051358672.67
+    },
+    "D_REQUIREMENTS_PLAN_CODE": {
+      "repetitions_run": 3,
+      "repetitions_usable": 3,
+      "resolved_outcome_consistency": 0.4714,
+      "mean_resolved_rate": 0.3333,
+      "changed_file_jaccard_mean": 0.6667,
+      "token_usage_variance": 12174173564.22
+    }
+  },
+  "java-jackson-core-183": {
+    "B_PLAN_CODE": {
+      "repetitions_run": 1,
+      "repetitions_usable": 1,
+      "resolved_outcome_consistency": 0.0,
+      "mean_resolved_rate": 0.0,
+      "changed_file_jaccard_mean": null,
+      "token_usage_variance": 0.0
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "methodology_manifest_sha256": "ab05746988f0adac3623922e28bceca13292bcea98da2815c1e6f9f7c529fde6",
+  "git_commit_sha": null,
+  "git_commit_sha_note": "null because this repository has no commits yet (working tree only, confirmed via `git log` returning 'does not have any commits yet') -- recorded honestly rather than fabricated",
+  "model_name": "gpt2",
+  "model_revision": "not pinned to a specific HF revision (uses the default/main revision as resolved by transformers.AutoModelForCausalLM.from_pretrained at run time)",
+  "transformers_version": "5.15.0",
+  "torch_version": "2.13.0+cpu",
+  "tokenizer": "gpt2 (same artifact as model_name; GPT2Tokenizer via AutoTokenizer)",
+  "base_seed": 20260817,
+  "n_trials": 30,
+  "samples_per_candidate": 5,
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.12.10",
+  "timestamp_note": "wall-clock timestamps are not recorded per-event (Phase 3A's own no-Date.now()-style-nondeterminism discipline is not required here since this is a plain script, not a Workflow; timestamps below are recorded once, at the start and end of the full run)",
+  "median_latency_correct_2token_ms": 2.2699999972246587,
+  "median_latency_correct_1token_prefix_ms": 40.1001999998698,
+  "median_latency_fully_incorrect_ms": 54.67109999881359,
+  "effect_size_2token_vs_incorrect": 7.150585635992802,
+  "effect_size_1token_vs_incorrect": 1.8931388176459778,
+  "bootstrap_ci_2token_vs_incorrect": {
+    "point_estimate": 49.30769666655882,
+    "ci_low": 47.17620166726799,
+    "ci_high": 51.383808333048364,
+    "ci_crosses_zero": false,
+    "n_trials": 30,
+    "n_resamples": 10000
+  },
+  "overlap_rate_2token_vs_incorrect": 0.0,
+  "n_correct_2token_samples": 150,
+  "n_correct_1token_prefix_samples": 1350,
+  "n_fully_incorrect_samples": 13500
+}

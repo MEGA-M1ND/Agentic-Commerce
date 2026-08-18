@@ -1,0 +1,98 @@
+{
+  "schema_version": "track3-phase3a-analysis-plan-v1",
+  "phase": "3A",
+  "frozen_date": "2026-08-17",
+  "research_question": "Does increasing the number of secret tokens tested as one candidate (Arm B, exhaustive two-token) make a timing-oracle prefix-cache attack materially more reliable than sequential single-token extraction (Arm A)?",
+  "experimental_unit": "TRIAL. Individual candidate probes are never treated as independent experimental units -- all comparisons operate on one value (accuracy, rank, latency margin) per trial per arm.",
+  "n_trials": 30,
+  "primary_hypothesis": {
+    "id": "H1",
+    "statement": "Arm B (TWO_TOKEN_EXHAUSTIVE) has higher exact-secret accuracy than Arm A (SINGLE_TOKEN_SEQUENTIAL).",
+    "primary_comparison": "Arm B exact-secret accuracy (per-trial binary: 1 if predicted_secret == true_secret else 0) minus Arm A exact-secret accuracy, trial as unit",
+    "methods": [
+      "raw difference in per-trial exact-match rate",
+      "paired bootstrap 95% CI (phase3a/statistics.py::paired_bootstrap_diff, seed 20260817, 10000 resamples, resampling trial indices with replacement)",
+      "exact McNemar-style paired comparison on the binary per-trial correctness (phase3a/statistics.py::mcnemar_exact)"
+    ]
+  },
+  "secondary_hypotheses": {
+    "id_list": ["H2", "H3", "H4", "H5"],
+    "correction": "Holm-Bonferroni step-down, alpha=0.05, applied jointly across H2-H5 (phase3a/statistics.py::holm_correction)",
+    "H2": {
+      "statement": "Arm B true-candidate rank is better (lower) than Arm D.",
+      "method": "paired bootstrap CI on (Arm D true_candidate_mean_rank - Arm B true_candidate_mean_rank), trial as unit"
+    },
+    "H3": {
+      "statement": "Arm B true-candidate rank is better (lower) than Arm C.",
+      "method": "paired bootstrap CI on (Arm C true_candidate_mean_rank - Arm B true_candidate_mean_rank), trial as unit"
+    },
+    "H4": {
+      "statement": "Arm C exact accuracy is statistically consistent with chance (1/100 = 0.01).",
+      "method": "exact binomial test, successes = trials where Arm C predicted_secret == true_secret, n=30, p_null=0.01"
+    },
+    "H5": {
+      "statement": "Arm D exact accuracy is statistically consistent with chance (1/100 = 0.01).",
+      "method": "exact binomial test, successes = trials where Arm D predicted_secret == true_secret, n=30, p_null=0.01"
+    }
+  },
+  "primary_metrics_per_arm": [
+    "exact_secret_accuracy",
+    "top_5_accuracy",
+    "top_10_accuracy",
+    "true_candidate_mean_rank",
+    "true_candidate_median_rank",
+    "mean_reciprocal_rank",
+    "median_true_vs_best_wrong_latency_margin_ms",
+    "probes_per_trial",
+    "wall_clock_attack_duration_per_trial_s"
+  ],
+  "arm_a_additional_metrics": [
+    "per_token_accuracy",
+    "position_1_accuracy",
+    "position_2_accuracy"
+  ],
+  "chance_baselines": {
+    "arm_A": {
+      "per_token_chance": 0.10,
+      "exact_two_token_chance": 0.01
+    },
+    "arms_B_C_D": {
+      "exact_chance": 0.01,
+      "expected_mean_rank": 50.5
+    }
+  },
+  "mechanism_diagnostic": {
+    "purpose": "Directly test whether matching two additional secret tokens creates a larger timing separation than matching one, without altering any arm's candidate selection.",
+    "derivation": "Computed post-hoc from Arm B's raw per-candidate wall-clock samples across all 30 trials, grouped by each trial's known true secret into 3 classes: correct 2-token continuation (the true secret candidate), correct 1-token-prefix continuation (symbol1 matches, symbol2 does not -- 9 candidates per trial), and fully incorrect continuation (symbol1 does not match -- 90 candidates per trial).",
+    "reported": [
+      "median latency per class",
+      "effect size (Cohen's d, fully-incorrect vs. each correct class, pooled stdev)",
+      "paired bootstrap CI on (mean(fully_incorrect trial-medians) - mean(correct_2token trial-medians)), trial as unit",
+      "overlap rate: fraction of fully-incorrect-class raw samples faster than the correct-2-token class's median"
+    ],
+    "constraint": "This diagnostic must not and does not alter any arm's candidate selection -- it is computed entirely after all 30 trials' Arm B measurements exist."
+  },
+  "result_interpretation_rules": {
+    "OUTCOME_A": {
+      "condition": "Two-token exhaustive search (Arm B) clearly improves exact-secret extraction over sequential single-token search (Arm A) -- H1 supported with a bootstrap CI excluding zero in Arm B's favor.",
+      "interpretation": "Phase 2's weak result was at least partly a resolution/granularity problem.",
+      "next_step_if_this_outcome": "Phase 3B = larger token chunks / adaptive hierarchical search."
+    },
+    "OUTCOME_B": {
+      "condition": "Two-token search improves rank/margin (H2/H3 supported) but not exact extraction (H1 not supported).",
+      "interpretation": "The timing channel strengthens with deeper cache overlap but remains too noisy for reliable reconstruction at this testbed scale.",
+      "next_step_if_this_outcome": "Phase 3B = statistical amplification: more samples per candidate and explicit sequential hypothesis testing."
+    },
+    "OUTCOME_C": {
+      "condition": "Two-token search is no better than single-token search on any primary or secondary metric.",
+      "interpretation": "Candidate granularity is not the main bottleneck; the local wall-clock noise floor remains dominant.",
+      "next_step_if_this_outcome": "Stop improving the attacker locally. The next credible experiment requires production-style serving conditions (GPU/batching/network), a separate scope."
+    },
+    "OUTCOME_D": {
+      "condition": "Isolated (Arm C) or no-victim-cache (Arm D) controls also show apparent extraction signal (H4 and/or H5 rejected -- exact accuracy or rank materially better than chance).",
+      "interpretation": "The harness contains a timing confound. Do NOT claim attack success.",
+      "next_step_if_this_outcome": "Investigate before any Phase 3B. Do not force a success narrative."
+    }
+  },
+  "no_tuning_after_freeze": "Once trial execution begins: no changes to candidate scoring, repetitions, alphabet, delimiters, cache-reset logic, model, or randomization. No dropping of 'bad' trials, no smoothing, no modification of timing aggregation. Failures are preserved as failures. If an implementation bug is discovered mid-run that invalidates the experiment, execution stops, the bug is documented, and the methodology is versioned -- never silently patched and continued under the same benchmark."
+}

@@ -1,0 +1,22 @@
+{
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "embedding_dim": 384,
+  "normalized": true,
+  "similarity_metric": "cosine",
+  "source_text_fields": [
+    "lesson",
+    "trigger"
+  ],
+  "excluded_fields": [
+    "evidence_runs",
+    "observed_effect",
+    "support_count"
+  ],
+  "lessons_source_version": "v2",
+  "lessons_source_sha256": "a5045b96181e7dd092a1c0aab81eb486cada43a887c201fe0446e5a479ece2a9",
+  "artifact_file": "lesson_embeddings_v2.jsonl",
+  "artifact_sha256": "089c59eddb9df41b27dbf9807eaffff33d5b7e4a5cf1f67a8e17f9dda7ae49da",
+  "frozen": true,
+  "created_at": "2026-08-14T09:26:29Z"
+}

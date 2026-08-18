@@ -1,0 +1,78 @@
+{
+  "schema_version": "track3-phase3c-analysis-plan-v1",
+  "phase": "3C",
+  "frozen_date": "2026-08-17",
+  "research_question": "Does removing the degenerate bare-probe full-cache-match (by restoring the historical trailing anchor) collapse the near-perfect extraction Phase 3B achieved under PER_SAMPLE_RESTORE?",
+  "experimental_unit": "TRIAL for the primary paired-bootstrap comparison; individual (trial, position) TOKEN outcomes (60 total) for the primary exact McNemar test -- both are explicitly frozen here, per the spec's own suggested dual approach, not chosen after seeing results.",
+  "n_trials": 30,
+  "primary_endpoint": "per-token extraction accuracy",
+  "primary_comparison": {
+    "id": "PRIMARY",
+    "statement": "BARE_PER_SAMPLE (A) vs HISTORICAL_ANCHORED_PER_SAMPLE (B), paired per-token outcomes",
+    "methods": [
+      "paired bootstrap 95% CI on trial-level per-token accuracy difference (phase3a.statistics.paired_bootstrap_diff, seed 77777700, 10000 resamples)",
+      "exact McNemar on the 60 paired (trial, position) token-correctness outcomes (phase3b.statistics.mcnemar_exact -- the CORRECTED implementation; Phase 3A's buggy mcnemar_exact is never imported anywhere in this phase, verified by a dedicated test)"
+    ]
+  },
+  "secondary_endpoints": [
+    "exact_secret_accuracy (per arm)",
+    "position_1_accuracy / position_2_accuracy (per arm)",
+    "true_candidate_rank at each position (per arm, per trial)",
+    "true_vs_best_wrong_latency_margin_ms (per arm, per trial, per position)",
+    "full timing distributions (median, mean, stdev) per probe class",
+    "cache_size_before/after per probe (diagnostic)",
+    "probes_per_trial, wall_clock runtime per arm",
+    "infrastructure_failures"
+  ],
+  "secondary_comparisons": {
+    "exact_secret_accuracy_bootstrap": "paired bootstrap CI on exact-secret accuracy difference, A vs B",
+    "timing_margin_bootstrap": "paired bootstrap CI on median true-vs-best-wrong latency margin difference, A vs B",
+    "optional_arm_c_comparisons": [
+      "A vs C (does a variance-free anchor alone collapse extraction?)",
+      "B vs C (does the varying historical nonce add measurable degradation beyond a fixed anchor's post-candidate-compute requirement alone?)"
+    ]
+  },
+  "multiple_comparison_correction": "Holm-Bonferroni (phase3a.statistics.holm_correction) applied jointly across the McNemar p-values for the two secondary arm-C comparisons (A-vs-C, B-vs-C) -- the PRIMARY A-vs-B comparison is reported unadjusted, standard practice for protecting the primary endpoint from a correction intended for secondary/exploratory contrasts.",
+  "mechanism_diagnostic": {
+    "purpose": "Directly test whether the anchor removes Phase 3B's degenerate zero-additional-compute signature (correct candidate ~2ms vs wrong ~34-38ms under bare probes).",
+    "candidate_classes": [
+      "fully correct (matches secret at this position)",
+      "correct-prefix-wrong-next (position 2 only: symbol1 matches secret, symbol2 does not)",
+      "fully incorrect (symbol1 does not match secret, where applicable; at position 1, any non-matching symbol)"
+    ],
+    "reported_per_arm_per_class": [
+      "median model_compute_ms",
+      "mean model_compute_ms",
+      "standard deviation",
+      "bootstrap CI on median gap (correct vs incorrect), trial-level medians as the resampling unit",
+      "Cohen's d (phase3c.statistics.cohens_d, correct vs incorrect, pooled stdev)",
+      "distribution overlap rate (phase3c.statistics.overlap_rate)"
+    ],
+    "key_question": "Does the correct anchored candidate (Arm B) still exhibit the near-zero-compute ~2ms signature Phase 3B's bare probes showed? If no (compute time rises to be comparable across correct/incorrect), the degenerate full-match confound has been successfully removed by the anchor.",
+    "constraint": "Purely diagnostic -- computed after all measurements exist, never alters any arm's candidate selection."
+  },
+  "matched_prefix_diagnostic": {
+    "purpose": "Record cache_size_before/after per probe as diagnostic metadata only -- never exposed to attacker-facing candidate-selection logic (verified by the same 'no .cache_hit / .matched_prefix_tokens in harness.py candidate-selection code' style check Phase 3A/3B tests already establish)."
+  },
+  "interpretation_framework": {
+    "OUTCOME_A_anchor_has_little_effect": {
+      "pattern": "Bare near 100%; anchored remains very high; timing separation remains strong (Cohen's d for correct-vs-incorrect stays large under Arm B); correct anchored candidates clearly beat wrong ones.",
+      "conclusion": "The degenerate full-cache-match artifact was visually dramatic but did not account for much of the extraction capability. Per-sample cache restoration remains the primary explanation of the Phase 2 -> Phase 3A difference. Substantially strengthens Phase 3B."
+    },
+    "OUTCOME_B_anchor_substantially_weakens": {
+      "pattern": "Bare remains near ceiling; anchored drops strongly but not to chance; per-token difference is large and CI-excludes-zero; timing separation shrinks substantially but doesn't vanish.",
+      "conclusion": "Both cache-reset discipline and probe construction materially caused the Phase 2 -> Phase 3A difference. Quantify each cautiously -- do not attribute 100% to reset discipline alone."
+    },
+    "OUTCOME_C_anchor_collapses_to_near_chance": {
+      "pattern": "Bare near ceiling; historical anchored ~10-20% per-token (near the 10% chance baseline); timing separation largely disappears (Cohen's d near 0, high overlap rate).",
+      "conclusion": "Phase 3A/3B's absolute 100% attack capability was primarily an artifact of the degenerate bare-probe construction. The Phase 3B reset-policy ablation still proves state contamination materially changes timing measurements -- that causal result stands -- but the attack-capability story is significantly revised without invalidating it."
+    },
+    "OUTCOME_D_nonce_variance_matters_fixed_does_not": {
+      "applicable_only_if": "optional Arm C (FIXED_ANCHOR) is included -- it is",
+      "pattern": "Bare high; fixed anchor (C) high; historical varying nonce (B) weak.",
+      "conclusion": "Timing instability from the VARYING trailing nonce itself, rather than post-candidate computation alone, is an important contributor to the historical attack's weakness. Motivates a follow-up nonce-variance-specific experiment."
+    },
+    "discipline": "Do not mechanically force the observed result into one of these four boxes if it doesn't cleanly fit -- both Phase 3A and Phase 3B produced results that didn't cleanly match their own pre-registered outcome definitions, and both were reported honestly as such rather than shoehorned. The same discipline applies here. The scientific goal is determining whether probe construction materially explains Phase 3A/3B's ceiling, not producing a successful attack."
+  },
+  "no_p_hacking_discipline": "Endpoints, comparisons, and methods listed above are frozen before the 30-trial measurement run begins. No endpoint may be added, dropped, or redefined after seeing results. No tuning the anchor construction based on observed extraction performance. No repeated reruns seeking a preferred outcome -- run once; if an infrastructure failure invalidates the run, document it and version the methodology rather than silently re-running."
+}

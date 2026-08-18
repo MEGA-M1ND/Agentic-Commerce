@@ -1,0 +1,24 @@
+{
+  "schema_version": "track2-v1-status-v1",
+  "created_at": "2026-08-16T16:00:00Z",
+  "benchmark_version": "V1",
+  "task_dataset_sha256": "afa319f551f8577d02193964bfab905c7cf65c3c8c38c12c7d03d72019884c25",
+  "execution_schedule_sha256": "829fc44ade8e95e8e8c67cbffebfd29c11fb41076e5c5cd09dc256d551f6b6a4",
+  "status": "PRE_TREATMENT_ENVIRONMENT_INVALID",
+  "reason": "2 of 12 tasks (java-jackson-databind-3666, java-jib-4144) failed the pre-registered all-tasks-ready environment gate defined in Phase 2B Task 7 (docs/environment-qualification.md). Gold round-trip qualification -- zero model/coding-agent calls -- found java-jackson-databind-3666's build-time parent dependency permanently unresolvable, and java-jib-4144's frozen test scope containing pre-existing failures unrelated to its gold patch. Full evidence: results/gold_roundtrip.json, docs/environment-qualification.md.",
+  "clarification": "This is NOT a failed agent experiment and does NOT reflect on any coding-agent architecture's capability. No coding-agent, architecture arm, or model provider SDK call was ever made against Benchmark V1 -- see tests/test_track2_phase2b.py::TestZeroLLMCallsDuringQualification and tests/test_track2_phase2c.py for the structural/behavioral checks that this remains true. The gate exists precisely to catch environment problems BEFORE any treatment (architecture-arm run) occurs, and it worked as designed: it stopped Phase 3 from launching against 2 tasks whose evaluation would have been invalid regardless of which architecture ran.",
+  "disposition": "SUPERSEDED_BY_V2_NOT_DELETED",
+  "preserved_artifacts": [
+    "tasks/tasks_full.json",
+    "tasks/tasks_visible.json",
+    "tasks/task_manifest.json",
+    "tasks/hidden_requirement_audit.json",
+    "tasks/hidden_requirement_audit.md",
+    "results/execution_schedule.json",
+    "results/baseline_validation.json",
+    "results/gold_roundtrip.json",
+    "docs/environment-qualification.md",
+    "evaluators/calibration/calibration_manifest.json (historical, selected_threshold=0.4, see calibration_v2.md for the correction)"
+  ],
+  "immutability_note": "None of the files listed in preserved_artifacts were modified, deleted, or overwritten in producing Benchmark V2. See tests/test_track2_phase2c.py::TestV1Preserved for the byte-identity checks."
+}

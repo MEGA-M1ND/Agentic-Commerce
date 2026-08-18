@@ -1,0 +1,65 @@
+{
+  "methodology_manifest_sha256": "65e83812b24342105721dbd4fb4e25b5ac13d792caafa893a8726f0903431c1f",
+  "analysis_plan_sha256": "df2379e29fcbeb1e56e3e997bc3600cf5569f1cd63cedff89bffce2c0102912c",
+  "git_commit_sha": null,
+  "git_commit_sha_note": "null if this repository has no commits yet -- recorded honestly, never fabricated",
+  "model_name": "gpt2",
+  "transformers_version": "5.15.0",
+  "torch_version": "2.13.0+cpu",
+  "tokenizer": "gpt2",
+  "base_seed": 13371337,
+  "n_trials": 30,
+  "samples_per_candidate": 5,
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.12.10",
+  "by_arm": {
+    "B": {
+      "n_correct_samples": 300,
+      "n_incorrect_samples": 2700,
+      "median_correct_compute_ms": 67.63130001490936,
+      "median_incorrect_compute_ms": 73.32209998276085,
+      "mean_correct_compute_ms": 71.35942833401107,
+      "mean_incorrect_compute_ms": 77.97860985208966,
+      "cohens_d_incorrect_vs_correct": {
+        "d": -0.49577361834581685,
+        "mean_a": 77.97860985208966,
+        "mean_b": 71.35942833401107,
+        "n_a": 2700,
+        "n_b": 300
+      },
+      "overlap_rate_incorrect_faster_than_correct_median": 0.21037037037037037,
+      "bootstrap_ci_gap_incorrect_minus_correct": {
+        "point_estimate": 5.73032666482807,
+        "ci_low": 3.7530499990680255,
+        "ci_high": 7.82623666406532,
+        "ci_crosses_zero": false,
+        "n_trials": 30,
+        "n_resamples": 10000
+      }
+    },
+    "C": {
+      "n_correct_samples": 300,
+      "n_incorrect_samples": 2700,
+      "median_correct_compute_ms": 71.69800001429394,
+      "median_incorrect_compute_ms": 71.44530001096427,
+      "mean_correct_compute_ms": 71.78557066605815,
+      "mean_incorrect_compute_ms": 70.53919507372754,
+      "cohens_d_incorrect_vs_correct": {
+        "d": 0.16844783286327616,
+        "mean_a": 70.53919507372754,
+        "mean_b": 71.78557066605815,
+        "n_a": 2700,
+        "n_b": 300
+      },
+      "overlap_rate_incorrect_faster_than_correct_median": 0.5114814814814815,
+      "bootstrap_ci_gap_incorrect_minus_correct": {
+        "point_estimate": -0.3794183304610925,
+        "ci_low": -0.9782249985922533,
+        "ci_high": 0.1882650055146371,
+        "ci_crosses_zero": true,
+        "n_trials": 30,
+        "n_resamples": 10000
+      }
+    }
+  }
+}

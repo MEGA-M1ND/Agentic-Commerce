@@ -1,0 +1,31 @@
+{
+  "experiment": "2D",
+  "phase": "1",
+  "frozen_at": "2026-08-14T10:12:39Z",
+  "lessons_v2_sha256": "a5045b96181e7dd092a1c0aab81eb486cada43a887c201fe0446e5a479ece2a9",
+  "embedding": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "dim": 384,
+    "normalized": true,
+    "similarity_metric": "cosine",
+    "artifact_file": "experiments/economic_agent/2d_selective_memory/memory/lesson_embeddings_v2.jsonl",
+    "artifact_sha256": "089c59eddb9df41b27dbf9807eaffff33d5b7e4a5cf1f67a8e17f9dda7ae49da"
+  },
+  "arm_d_rerank_equation": "rerank_score = semantic_relevance * normalized_support, where normalized_support = lesson.support_count / max(support_count across active lessons)",
+  "arm_e_threshold": {
+    "selected": 0.6,
+    "status": "feasible",
+    "selection_reason": "minimum mean economic regret (0.2236) among 3/5 feasible candidates",
+    "candidates_evaluated": [
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+    ],
+    "development_run_summary_file": "results/development_threshold_tuning/summary-20260814T093202Z.json"
+  },
+  "config_sha256": "8c1aceed2e762c3c3cdfedc08a9e75cb64694c13e92f28b733b35b9715243051",
+  "immutability_note": "Frozen after development-data-only tuning (leave-one-mission-out over the 25 historical Experiment 2C missions). None of the values above may be changed based on held-out performance once the held-out set is generated."
+}

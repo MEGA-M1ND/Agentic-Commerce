@@ -1,0 +1,187 @@
+{
+  "schema_version": "track2-methodology-manifest-v4",
+  "benchmark_version": "V2",
+  "architecture_version": "v4",
+  "frozen": true,
+  "created_at": "2026-08-16T23:30:00Z",
+  "supersedes": "methodology_manifest_v3.json (v3, Phase 2E) -- preserved unmodified as historical evidence",
+  "why_v4_was_created": "Phase 2E's real 10-run resmoke found a transport-layer defect, not an architecture-quality defect: 7/10 runs produced a non-empty model-authored patch, but only 1/10 of those actually applied to a fresh sandbox. The coder had real grounded repository access (Phase 2E's fix) and could correctly identify what to change, but still had to manually serialize an exact unified diff (correct hunk headers, correct context-line counts, correct byte-for-byte existing lines) from memory, and that serialization step is what failed almost every time. This confounds the experiment: it would measure the model's ability to hand-write diff syntax, not the architecture arms' effect on task-solving ability, which is the actual research question. v4 removes this confound structurally: the coder edits the writable coder workspace directly via deterministic edit tools (replace_in_file/create_file), and the SYSTEM computes the authoritative patch via a real `git diff` after the coder's edit loop completes -- the model's own words are never treated as the patch. Separately, Phase 2E's resmoke showed 3 structured-output anomalies, all in the planner stage (the one Phase 2E-era schema not yet flattened) -- v4 also flattens PlannerOutput to the same single-tagged-list shape already used successfully by requirement_analyst/reviewer. Zero coding-agent calls were made against Benchmark V2's 12 frozen tasks in producing this manifest.",
+  "corrections": {
+    "writable_coder_workspace": {
+      "mechanism": "RealSandboxRunner.materialize_coder_workspace(task_visible) -- renamed from Phase 2E's materialize_readonly(); byte-for-byte the same checkout mechanism (plain git checkout of base_commit, NO dependency establishment, NO test_patch, NO gold/agent patch, NO hidden requirements ever written into it). Renamed because Phase 2F's edit tools now deliberately mutate it, so 'readonly' stopped being an accurate name.",
+      "distinct_from_evaluator_sandbox": "The evaluator's own fresh sandbox (RealSandboxRunner.run_full_lifecycle, temp-dir prefix 't2sandbox_') is a SEPARATE workspace, materialized separately, that DOES receive test_patch and, at evaluation time, the final system-generated patch. The coder workspace (temp-dir prefix 't2coder_') never receives either. See tests/test_track2_phase2f.py::TestEvaluatorSandboxRemainsSeparate.",
+      "caller_owns_lifecycle": "Caller (runners/arms.py) still owns the returned path and calls destroy_coder_workspace() when done, exactly as Phase 2E's materialize_readonly/destroy_readonly did."
+    },
+    "shared_edit_tools": {
+      "interface": "runners/repo_tools.py",
+      "tools": [
+        "list_tree",
+        "read_file",
+        "search_code",
+        "replace_in_file",
+        "create_file"
+      ],
+      "delete_file_decision": "Considered, not added. Neither Phase 2F smoke task (a pylint config fix, a Mockito enum stub) plausibly requires deleting a file; adding an unused capability would be scope creep. See repo_tools.py's module docstring and tests/test_track2_phase2f.py::TestEditToolsCorrectness::test_no_delete_file_tool.",
+      "replace_in_file_semantics": "Replaces the FIRST (and only permitted) EXACT, UNIQUE occurrence of old_text with new_text. Rejects both zero matches (error no_match) and multiple matches (error ambiguous_match) -- never silently guesses.",
+      "create_file_semantics": "Creates a new file; refuses to overwrite an existing one (error already_exists) -- use replace_in_file for that.",
+      "parity_guarantee": "Every arm's coder/coder_revision call routes through the SAME repo_tools.execute_tool dispatch point and the SAME five tool schemas (repo_tools.TOOL_SCHEMAS) -- no arm gets a richer toolset. Unchanged from Phase 2E's parity guarantee, now covering 5 tools instead of 3.",
+      "every_edit_call_recorded": "schema.py's RepoToolCall now also carries file_sha256_after (populated on a successful edit) alongside tool_name/args/result_summary/latency_ms/error. `args` for the two edit tools stores content HASHES and lengths, never full old_text/new_text/content bodies (mirrors result_summary's existing discipline)."
+    },
+    "system_generated_diff": {
+      "mechanism": "After a coding stage's (coder or coder_revision) edit-tool loop completes (the model calls finish_editing, a submit tool with NO patch field), runners/arms.py calls RealSandboxRunner.capture_system_diff(workspace, task.base_commit) -- a deterministic `git diff` against the workspace's unmodified HEAD (still the original base_commit; edit tools never commit). This diff, not anything the model wrote, becomes CoderOutput.patch.",
+      "recorded_fields": "schema.SystemGeneratedDiff{base_commit, changed_files, diff, diff_sha256}, attached to StageRunRecord.system_diff for every coder/coder_revision stage.",
+      "intent_to_add_fix": "capture_system_diff runs `git add -A -N .` (intent-to-add, never stages content) before `git diff` -- otherwise a brand-new file created via create_file would be invisible to a plain git diff, which by default only shows changes to already-tracked files.",
+      "model_prompt_change": "coder.py's submit tool renamed submit_patch -> finish_editing, with its `patch` field removed entirely; the tool's own description states the model's diff text (if any) is discarded, never evaluated. See agents/coder.py's _FINISH_TOOL."
+    },
+    "coder_v1_revision_workspace_semantics": {
+      "mechanism": "For arms C/E, coder_revision receives the EXACT SAME workspace Path coder_v1 already edited (runners/arms.py materializes the coder workspace exactly ONCE per C/E run, never twice) -- coder_revision's edits compose with coder_v1's real, already-applied file changes rather than starting from a fresh checkout.",
+      "coder_v1_diff": "Captured via capture_system_diff immediately after coder_v1's loop returns, BEFORE the reviewer runs -- this is what the reviewer's prompt shows as 'the real diff of your own previous edits', and what schema.ArmRunRecord.coder_v1_diff records.",
+      "final_revision_diff": "Captured via capture_system_diff again after coder_revision's loop returns -- necessarily CUMULATIVE against the ORIGINAL base_commit (git diff always compares the current working tree against the original HEAD, regardless of how many edit-tool calls happened in between). schema.ArmRunRecord.final_revision_diff records this; ArmRunRecord.final_patch == final_revision_diff for C/E, never coder_v1_diff.",
+      "evaluator_receives_only": "final_revision_diff, exactly as Phase 2E's coder_revision.patch was the only C/E patch ever evaluated -- unchanged principle, now backed by real git state instead of a second model-authored diff."
+    },
+    "patch_validity_invariant": {
+      "mechanism": "Before evaluator execution, every non-empty system-generated diff is apply-check'd (`git apply --check`, never actually applied here) against a BRAND NEW checkout of the same base_commit (RealSandboxRunner.apply_check_against_fresh_checkout) -- deliberately not the same workspace the diff was generated from, so this is a genuine independent confirmation, not a tautology.",
+      "classification_on_failure": "A non-empty system-generated diff that fails this apply-check is classified as a TRANSPORT/INFRASTRUCTURE defect (evaluation.transport_defect_reason in the resmoke runner), never automatically an agent-quality failure -- since the diff is real git output, a failure here indicates a bug in the diff-generation/transport pipeline itself, not the model's fault. Evidence (the failing diff and git's error output) is preserved, never hand-repaired.",
+      "resmoke_stop_condition": "If this check fails during Phase 2F's resmoke for any run with successful repository edits, the resmoke run is treated as a STOP condition per Task 11's explicit instruction, not silently logged and continued past."
+    },
+    "flattened_planner_schema": {
+      "old_shape": "3 parallel array fields (implementation_steps/files_likely_affected/tests_required) plus a dict-valued requirement_to_plan_mapping",
+      "new_shape": "{items: list[str]}, each tagged 'FILE | ...' / 'ACTION | ...' / 'TEST | ...' / 'CONSTRAINT | ...' -- same items_by_prefix() parser already used by requirement_analyst/reviewer",
+      "observed_anomaly_rate_old_shape": "3/10 stage calls (all 3 of Phase 2E's structured-output anomalies) across Phase 2E's resmoke, vs 0/10 for the already-flattened requirement_analyst/reviewer schemas -- a small, non-causal-but-suggestive sample (see methodology_manifest_v3.json's own caveat), directly motivating this correction.",
+      "requirement_to_plan_mapping_dropped": "plan_coverage.py now matches required files/tests directly against plan.files()/plan.tests() (identifier match, unchanged method) and required actions/constraints against plan.actions()+plan.constraints() (semantic-similarity match, unchanged method) -- the explicit per-requirement mapping is gone, folded into the same flat tagged-item scoring. requirement_recovery.py's extract_candidate_statements reads the ACTION/CONSTRAINT-tagged items as candidate statements (the same semantic content implementation_steps + requirement_to_plan_mapping.keys() previously supplied)."
+    },
+    "repository_interaction_telemetry": {
+      "status": "non-scoring, added Phase 2F Task 8",
+      "mechanism": "runners/repo_tools.py's summarize_tool_calls(tool_calls) -- computed from the same RepoToolCall records already attached to every StageRunRecord.tool_calls, never a new capture mechanism.",
+      "fields": [
+        "list_tree_calls",
+        "read_file_calls",
+        "search_code_calls",
+        "edit_calls (replace_in_file+create_file)",
+        "replace_in_file_calls",
+        "create_file_calls",
+        "files_inspected(_count)",
+        "files_edited(_count)",
+        "source_bytes_inspected",
+        "total_repo_tool_calls",
+        "total_repo_tool_latency_ms",
+        "latency_ms_by_tool"
+      ],
+      "never_scores": "Not referenced by evaluators/requirement_recovery.py or evaluators/plan_coverage.py -- see tests/test_track2_phase2f.py::TestRepositoryInteractionTelemetry::test_summarize_tool_calls_never_scores_anything. Intended for a later analysis pass: does adding an architecture stage reduce or increase repository-interaction cost."
+    }
+  },
+  "stage_call_counts": {
+    "note": "UNCHANGED from v3 -- Phase 2F is a transport/schema correction only, never a stage-count change. Raw underlying API-turn counts per coding stage are now variable (tool-loop-dependent, since the coder now iterates edit-tool calls rather than a single submit) and tracked separately as repository-interaction telemetry (repo-tool call counts + turns in call_with_tool_loop's usage dict), never as this stage-count accounting figure.",
+    "A_SINGLE": 1,
+    "B_PLAN_CODE": 2,
+    "C_PLAN_CODE_REVIEW": 4,
+    "D_REQUIREMENTS_PLAN_CODE": 3,
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW": 5,
+    "calls_per_task_repetition": 15,
+    "task_count": 12,
+    "repetitions": 3,
+    "total_task_runs": 180,
+    "expected_total_model_calls": 540
+  },
+  "task_dataset_sha256": "dae9c0069544f5cb952cf10b0773a9665ee82a8f3795c033460efeda7235cf9c",
+  "task_dataset_manifest": "tasks/task_manifest_v2.json",
+  "task_dataset_note": "UNCHANGED from v2/v3 -- Phase 2F is a transport/schema correction only, never a task-set change.",
+  "environment_manifest_sha256": "f504d2662a5ee6f33ae9d9ca12423e5dc564f3e29f2c969ab6209d601a21cabd",
+  "environment_manifest": "tasks/environment_manifest_v2.json",
+  "requirement_recovery_calibration_sha256": "adb422dd2966f6eebed2de54a401732bd3bcef98189b370265d05413f9b9f74c",
+  "selected_recovery_threshold": 0.45,
+  "selected_recovery_threshold_note": "UNCHANGED from v2/v3. Not re-tuned based on any smoke outcome, per Phase 2F's explicit 'DO NOT TUNE' constraint (Task 12).",
+  "execution_schedule_note": "results/execution_schedule_v2.json's task/arm/repetition block structure is UNCHANGED -- only the transport mechanics and planner schema changed. stage_call_counts above (identical to v3) remain authoritative for call-count accounting; the schedule's randomized arm_order blocks remain authoritative for run ORDER.",
+  "execution_schedule_sha256_unchanged": "a963a0c8a6a2ebcdf63ddc4a6784789e3c452aa2a7de8e3b4368f884d78e8a87",
+  "model": {
+    "provider": "anthropic",
+    "model_id": "claude-sonnet-5",
+    "max_tokens": 4096,
+    "temperature": "api_default",
+    "tool_choice": "forced_single_named_tool for requirement_analyst/planner/reviewer; 'auto' with a forced-submit final turn for coder/coder_revision's agentic loop (submit tool renamed submit_patch -> finish_editing, Task 3)",
+    "retry_backoff_seconds": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "note": "Identical model/parameters for every role and arm -- unchanged by the v3->v4 transition."
+  },
+  "repetitions": 3,
+  "architecture_definitions": [
+    {
+      "id": "A_SINGLE",
+      "stages": [
+        "coder"
+      ],
+      "calls": 1
+    },
+    {
+      "id": "B_PLAN_CODE",
+      "stages": [
+        "planner",
+        "coder"
+      ],
+      "calls": 2
+    },
+    {
+      "id": "C_PLAN_CODE_REVIEW",
+      "stages": [
+        "planner",
+        "coder",
+        "reviewer",
+        "coder_revision"
+      ],
+      "calls": 4,
+      "evaluated_patch": "final_revision_diff (== coder_revision.patch)"
+    },
+    {
+      "id": "D_REQUIREMENTS_PLAN_CODE",
+      "stages": [
+        "requirement_analyst",
+        "planner",
+        "coder"
+      ],
+      "calls": 3
+    },
+    {
+      "id": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "stages": [
+        "requirement_analyst",
+        "planner",
+        "coder",
+        "reviewer",
+        "coder_revision"
+      ],
+      "calls": 5,
+      "evaluated_patch": "final_revision_diff (== coder_revision.patch)"
+    }
+  ],
+  "v1_v2_v3_artifacts_preserved_unmodified": [
+    "methodology_manifest.json",
+    "methodology_manifest_v2.json",
+    "methodology_manifest_v3.json",
+    "tasks/tasks_full.json",
+    "tasks/tasks_visible.json",
+    "tasks/task_manifest.json",
+    "tasks/tasks_v2.json",
+    "tasks/tasks_visible_v2.json",
+    "tasks/task_manifest_v2.json",
+    "tasks/hidden_requirement_audit.json",
+    "tasks/hidden_requirement_audit_v2.json",
+    "tasks/environment_manifest.json",
+    "tasks/environment_manifest_v2.json",
+    "results/execution_schedule.json",
+    "results/execution_schedule_v2.json",
+    "results/gold_roundtrip.json",
+    "results/gold_roundtrip_v2.json",
+    "evaluators/calibration/calibration_manifest.json",
+    "evaluators/calibration/calibration_manifest_v2.json",
+    "results/smoke_v2/*",
+    "results/smoke_v2e/*"
+  ],
+  "zero_coding_agent_calls_confirmation": "Producing this manifest (edit-tool implementation, system-diff-generation wiring, coder_v1/revision workspace-sharing, planner flattening, config.yaml/test updates) made zero calls to any coding-agent architecture against Benchmark V2's 12 frozen tasks -- see tests/test_track2_phase2f.py plus the updated tests/test_track2_stage_aware.py, tests/test_track2_phase2e.py, tests/test_track2_phase2d.py, all passing BEFORE any real smoke LLM call was made in this phase (469 tests total across the full suite).",
+  "immutability_note": "This manifest is frozen. Further architecture, environment, calibration, task-set, or schedule changes after this point require a new version (v5).",
+  "methodology_manifest_v4_sha256": "f7385e2c95ef1f2de5aa96b8efb9b0524157c03e96ebdae0f4242429a096c1c9"
+}

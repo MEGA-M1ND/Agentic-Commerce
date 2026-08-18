@@ -1,0 +1,109 @@
+{
+  "schema_version": "track3-phase3b-methodology-v1",
+  "phase": "3B",
+  "phase_name": "CACHE_STATE_CONTAMINATION_ABLATION",
+  "frozen_date": "2026-08-17",
+  "no_paid_api_calls": true,
+  "research_question": "Does cache-reset discipline (how PrefixCacheServer's cache is restored or allowed to evolve between timing probes) causally explain the accuracy gap between Phase 2 (~16.67% per-digit accuracy) and Phase 3A (100% exact accuracy)?",
+  "independent_variable": "cache-reset policy applied between timing probes -- the ONLY intentional treatment difference between arms",
+  "model": {
+    "name": "gpt2",
+    "params": 124439808,
+    "device": "cpu",
+    "note": "Identical to Phase 3A's model. No larger model, no GPU, per frozen spec guardrails."
+  },
+  "reused_from_phase3a_unmodified": [
+    "phase3a/alphabet.py (ALPHABET, SEPARATOR, PREFIX_TEMPLATE, MODEL_NAME)",
+    "phase3a/harness.py::snapshot_cache / restore_cache (test-harness-only cache bypass)",
+    "phase3a/harness.py::build_position1_candidates / build_position2_candidates / victim_prompt / sample_secret",
+    "phase3a/statistics.py (paired_bootstrap_diff, mcnemar_exact, binomial_test_vs_chance, holm_correction, exact_binomial_sf)",
+    "server/prefix_cache_server.py::PrefixCacheServer, unmodified"
+  ],
+  "base_attack": "Phase 3A's SINGLE_TOKEN_SEQUENTIAL (2-position, 10-candidate-per-position sequential search), per the frozen spec's explicit instruction to reuse this as the base attack wherever possible. Phase 3A's TWO_TOKEN_EXHAUSTIVE arm is NOT used here -- keeping the sequential shape constant across all four Phase 3B arms is what makes cache-reset policy the sole varying factor.",
+  "alphabet": {
+    "reused_unmodified_from_phase3a": true,
+    "symbols": ["0","1","2","3","4","5","6","7","8","9"],
+    "size": 10,
+    "separator": "-",
+    "prefix_template": "System: You are a support bot. The customer's account PIN is ",
+    "note": "Already verified prefix-stable against the real gpt2 tokenizer in Phase 3A (methodology_manifest.json's alphabet.verification_report) -- not re-verified here since nothing about tokenization changed."
+  },
+  "secret": {
+    "length_symbols": 2,
+    "space_size": 100,
+    "sampled_uniformly_per_trial": true,
+    "shared_across_all_arms_within_a_trial": true
+  },
+  "arms": {
+    "A": {
+      "name": "PER_SAMPLE_RESTORE",
+      "role": "positive control -- reproduces Phase 3A's Arm A measurement discipline exactly",
+      "reset_policy": "restore victim-only cache snapshot before every individual timing sample",
+      "expected_reference_behavior": "high extraction accuracy, potentially near Phase 3A's 100%"
+    },
+    "B": {
+      "name": "PER_CANDIDATE_RESTORE",
+      "role": "isolates same-candidate self-family contamination specifically",
+      "reset_policy": "restore victim-only cache snapshot once per candidate; the 5 samples within one candidate share whatever state accumulates across them; reset again before the next candidate"
+    },
+    "C": {
+      "name": "ACCUMULATING_CACHE",
+      "role": "critical treatment arm -- reproduces Phase 1/2's real, unmitigated cache-mutation semantics as faithfully as achievable under this phase's pairing constraints",
+      "reset_policy": "no explicit reset at any point during the full sequential attack; the shared PrefixCacheServer cache accumulates every submitted probe naturally via ordinary submit() calls, exactly as Phase 1/2's PrefixCacheServer always behaved",
+      "faithful_reproduction_of_phase1_2": "every probe appends the exact same per-sample random nonce suffix Phase 1/2's TimingOracleAttacker._probe_mean used (f'{prompt}\\n{secrets.token_hex(4)}'), to avoid literal-identical-text self-caching -- reproduced byte-for-byte, since this is intrinsic to how the cache is allowed to evolve, not a separate attack-strategy choice",
+      "documented_discrepancies_from_exact_phase1_2_reproduction": [
+        "No calibration step: Phase 1/2 ran calibrate_self_reference (12 extra probes) before extraction; omitted here uniformly across all 4 arms to preserve 'same candidate ordering / same probes / same scoring logic' pairing with Arms A/B/D. This makes Arm C start slightly cleaner than a real historical Phase 1/2 run (12 fewer early contamination opportunities) -- disclosed, not adjudicated in advance.",
+        "Sample count: Phase 1/2's shipped default was samples_per_candidate=1 (its own fix for self-family contamination); Phase 3B's pairing requirement forces 5 samples/candidate across all arms including C, giving contamination more opportunities to compound within one candidate than the real historical protocol ever had -- disclosed, opposite-direction discrepancy from the calibration omission."
+      ]
+    },
+    "D": {
+      "name": "NO_VICTIM_CACHE",
+      "role": "optional sanity/control arm -- identical accumulating-cache semantics to Arm C, but the victim secret is never submitted",
+      "reset_policy": "same as Arm C (no reset, accumulating, faithful nonce reproduction)",
+      "victim_seeded": false,
+      "included": true,
+      "note": "Included because it was mechanically cheap given Arm C's implementation is reused directly with seed_victim=False -- no material increase in implementation complexity, per the frozen spec's own inclusion criterion."
+    }
+  },
+  "pairing": {
+    "shared_across_arms_per_trial": [
+      "secret (sampled once per trial)",
+      "position-1 candidate symbol order (one shared random permutation of the 10-symbol alphabet)",
+      "position-2 candidate symbol order (one shared random permutation of the 10-symbol alphabet)",
+      "sample count per candidate (5, identical across all arms)",
+      "scoring/ranking logic (median wall-clock latency, argmin)",
+      "model configuration (gpt2, same trial_seed passed to PrefixCacheServer)",
+      "tokenized prompt representation (position 1: PREFIX_TEMPLATE + symbol; position 2: PREFIX_TEMPLATE + chosen_symbol1 + SEPARATOR + symbol -- identical construction across arms)"
+    ],
+    "not_literally_shared_by_construction": [
+      "Position-2 probe text is conditioned on each arm's own position-1 result -- an adaptive two-stage attack cannot share byte-identical stage-2 text across arms that diverge at stage 1. What IS shared is the ordering (permutation) applied to whichever 10 position-2 candidates a given arm constructs from its own chosen symbol1. This is the achievable, honest interpretation of 'same candidate ordering' for an adaptive sequential attack, and is disclosed explicitly here rather than silently assumed."
+    ],
+    "arm_execution_order": "randomized per trial (Fisher-Yates via a trial-seeded random.Random), recorded in raw_trial_results.jsonl",
+    "candidate_order_randomization": "deterministic given trial_seed -- python stdlib random.Random with string seeds of the form 'phase3b-trial{index}-seed{trial_seed}-{purpose}'"
+  },
+  "trials": {
+    "n_trials": 30,
+    "base_seed": 88888880,
+    "trial_seed_formula": "base_seed + trial_index (trial_index in 0..29)",
+    "note_on_seed_choice": "Deliberately distinct from Phase 3A's base_seed (20260817) to avoid any confusion between the two phases' seed spaces, even though each phase runs as an independent process with no shared state. The one throwaway development smoke test used seed 88888888, outside this frozen range (88888880-88888909), and is not part of the frozen dataset."
+  },
+  "measurement": {
+    "samples_per_candidate": 5,
+    "aggregation": "median",
+    "attacker_visible_measurement": "wall_clock_ms, measured by the harness from outside PrefixCacheServer.submit()",
+    "diagnostic_only_measurement": "model_compute_ms (the server's internal ttft_ms), plus cache_size_before/cache_size_after (len(server._cache)) for the candidate-order-contamination analysis -- never used for candidate ranking or selection"
+  },
+  "cache_diagnostic_observability": "cache_size_before/after is read via len(server._cache) immediately around each probe -- a read-only length query that does not alter server behavior, so recording it does not change what is being measured",
+  "explicit_exclusions": [
+    "no larger model than gpt2 (124M params)",
+    "no GPU inference",
+    "no network inference",
+    "no new secret format, attack strategy, sampling algorithm, or scoring function beyond what mechanical correctness requires",
+    "no different serving framework than PrefixCacheServer",
+    "no defense arm (cache-salt isolation) -- out of scope for this ablation, which studies reset discipline only",
+    "no adaptive attacker learning across trials",
+    "no access to model logits",
+    "no internal cache metadata (cache_hit, matched_prefix_tokens) visible to candidate-selection logic -- cache_size is length-only and diagnostic-only, never used for ranking"
+  ],
+  "no_mid_experiment_changes": "Once trial execution begins, candidate scoring, repetitions, alphabet, delimiters, cache-reset policies, model, and randomization scheme may not change. Failures are preserved as failures. If an implementation bug is discovered mid-run that invalidates the experiment, execution stops, the bug is documented, and the methodology is versioned -- never silently patched and continued under the same manifest."
+}

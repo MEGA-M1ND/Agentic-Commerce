@@ -1,0 +1,64 @@
+{
+  "run_id": "devtune-20260814T093202Z",
+  "started_note": "development-only run; NOT final Experiment 2D held-out results",
+  "candidate_thresholds": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "candidates": [
+    {
+      "threshold": 0.3,
+      "missions_evaluated": 25,
+      "mean_economic_regret": 0.1964,
+      "recall_regressions": [
+        "cost-sensitive-02"
+      ],
+      "new_false_successes": [],
+      "trap_regressions": [],
+      "feasible": false
+    },
+    {
+      "threshold": 0.4,
+      "missions_evaluated": 25,
+      "mean_economic_regret": 0.2272,
+      "recall_regressions": [],
+      "new_false_successes": [],
+      "trap_regressions": [],
+      "feasible": true
+    },
+    {
+      "threshold": 0.5,
+      "missions_evaluated": 25,
+      "mean_economic_regret": 0.1936,
+      "recall_regressions": [
+        "implicit-03"
+      ],
+      "new_false_successes": [],
+      "trap_regressions": [],
+      "feasible": false
+    },
+    {
+      "threshold": 0.6,
+      "missions_evaluated": 25,
+      "mean_economic_regret": 0.2236,
+      "recall_regressions": [],
+      "new_false_successes": [],
+      "trap_regressions": [],
+      "feasible": true
+    },
+    {
+      "threshold": 0.7,
+      "missions_evaluated": 25,
+      "mean_economic_regret": 0.2416,
+      "recall_regressions": [],
+      "new_false_successes": [],
+      "trap_regressions": [],
+      "feasible": true
+    }
+  ],
+  "selected_threshold": 0.6,
+  "selection_reason": "minimum mean economic regret (0.2236) among 3/5 feasible candidates"
+}

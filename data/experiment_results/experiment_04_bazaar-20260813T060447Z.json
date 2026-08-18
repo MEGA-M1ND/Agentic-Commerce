@@ -1,0 +1,273 @@
+{
+  "experiment": "04_bazaar_discovery",
+  "mode": "READ-ONLY \u2014 one GET, no purchase, no wallet access",
+  "endpoint": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+  "auth_required": false,
+  "auth_verified_against": "docs.cdp.coinbase.com/x402/bazaar (checked before running)",
+  "started_at": "2026-08-13T06:04:45Z",
+  "completed_at": "2026-08-13T06:04:47Z",
+  "analysis": {
+    "resources_returned": 100,
+    "field_presence": {
+      "accepts": 100,
+      "description": 100,
+      "extensions": 100,
+      "lastUpdated": 100,
+      "quality": 100,
+      "resource": 100,
+      "type": 100,
+      "x402Version": 100,
+      "bundleSlugs": 4,
+      "curated": 11,
+      "serviceName": 55,
+      "tags": 55,
+      "iconUrl": 23
+    },
+    "with_price": 100,
+    "with_description": 100,
+    "with_quality_block": 100,
+    "quality_subfields": {
+      "l30DaysTotalCalls": 100,
+      "l30DaysUniquePayers": 100,
+      "lastCalledAt": 100
+    },
+    "networks": {
+      "eip155:8453": 135,
+      "aws:base": 1,
+      "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp": 32,
+      "eip155:137": 24,
+      "eip155:42161": 3,
+      "eip155:143": 1,
+      "eip155:480": 1
+    },
+    "payment_schemes": {
+      "exact": 171,
+      "batch-settlement": 25,
+      "agent-pay": 1
+    },
+    "distinct_hosts": 41,
+    "hosts_with_multiple_listings": {
+      "api.onesource.io": 25,
+      "stableenrich.dev": 6,
+      "api.exa.ai": 2,
+      "stableupload.dev": 2,
+      "x402.ottoai.services": 10,
+      "api.loyalspark.online": 12,
+      "x402.twit.sh": 3,
+      "crypto.apitoll.cloud": 3,
+      "api.bitrefill.com": 2,
+      "vaaya.ai": 2,
+      "blockrun.ai": 2,
+      "kronossignals.com": 2
+    },
+    "sample_item": {
+      "accepts": [
+        {
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "currency": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "extra": {
+            "credentialTypes": [
+              "authorization"
+            ],
+            "name": "USD Coin",
+            "version": "2"
+          },
+          "maxTimeoutSeconds": 3600,
+          "network": "eip155:8453",
+          "payTo": "0x52E29e0d2Aa49bfBfC548C0A9F2196F4aa51f3ea",
+          "recipient": "0x52E29e0d2Aa49bfBfC548C0A9F2196F4aa51f3ea",
+          "scheme": "exact"
+        },
+        {
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "currency": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "extra": {
+            "name": "USD Coin",
+            "receiverAuthorizer": "0x11dF9F6280632aB8F12926b3f569E493EaEcf81b",
+            "version": "2",
+            "withdrawDelay": 86400
+          },
+          "maxTimeoutSeconds": 3600,
+          "network": "eip155:8453",
+          "payTo": "0x52E29e0d2Aa49bfBfC548C0A9F2196F4aa51f3ea",
+          "recipient": "0x52E29e0d2Aa49bfBfC548C0A9F2196F4aa51f3ea",
+          "scheme": "batch-settlement"
+        }
+      ],
+      "description": "Latest Ethereum block height - current chain tip via eth_blockNumber",
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "body": {
+                "network": "ethereum"
+              },
+              "method": "GET",
+              "queryParams": {
+                "network": "ethereum"
+              },
+              "type": "http"
+            },
+            "output": {
+              "example": {
+                "block_number": "0x133da1e",
+                "network": "ethereum"
+              },
+              "type": "json"
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "properties": {
+              "input": {
+                "additionalProperties": false,
+                "properties": {
+                  "body": {
+                    "properties": {
+                      "network": {
+                        "default": "ethereum",
+                        "enum": [
+                          "ethereum",
+                          "sepolia",
+                          "robinhood"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "method": {
+                    "enum": [
+                      "GET",
+                      "HEAD",
+                      "DELETE"
+                    ],
+                    "type": "string"
+                  },
+                  "queryParams": {
+                    "properties": {
+                      "network": {
+                        "default": "ethereum",
+                        "enum": [
+                          "ethereum",
+                          "sepolia",
+                          "robinhood"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "http",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "type": "object"
+              },
+              "output": {
+                "properties": {
+                  "example": {
+                    "properties": {
+                      "data": {
+                        "description": "Response payload",
+                        "type": "object"
+                      },
+                      "error": {
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "meta": {
+                        "properties": {
+                          "cost_usdc": {
+                            "type": "string"
+                          },
+                          "endpoint": {
+                            "type": "string"
+                          },
+                          "network": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "input"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "lastUpdated": "2026-08-13T04:29:58.002Z",
+      "quality": {
+        "l30DaysTotalCalls": 1111,
+        "l30DaysUniquePayers": 727,
+        "lastCalledAt": "2026-08-13T00:16:34.344Z"
+      },
+      "resource": "https://api.onesource.io/api/chain/block-number",
+      "type": "http",
+      "x402Version": 2
+    }
+  },
+  "router_input_availability": {
+    "price": {
+      "available": true,
+      "coverage": 1.0,
+      "note": "Exposed in accepts[].amount with asset + network. Directly usable."
+    },
+    "advertised_quality": {
+      "available": false,
+      "coverage": 0.0,
+      "note": "No provider-declared quality/accuracy field. Discovery exposes a `quality` block of USAGE signals ['l30DaysTotalCalls', 'l30DaysUniquePayers', 'lastCalledAt'] \u2014 call counts, unique payers, last-called timestamp \u2014 which is popularity, not output quality."
+    },
+    "observed_quality": {
+      "available": false,
+      "coverage": 0.0,
+      "note": "No measured output quality, and none is obtainable pre-purchase. This was the single most decision-relevant field in Experiment 4 \u2014 the oracle used it and no strategy could see it."
+    },
+    "trust": {
+      "available": false,
+      "coverage": 0.0,
+      "note": "No trust/verification/identity-attestation score. payTo address is present, so stable identity EXISTS as a primitive \u2014 the Experiment 3 impersonation defence would work \u2014 but there is no reputation attached to it."
+    },
+    "reliability": {
+      "available": false,
+      "coverage": 0.0,
+      "note": "No uptime/success-rate/error-rate field. Usage counts weakly imply a service responds at all, but cannot distinguish 99% from 55% success."
+    },
+    "latency": {
+      "available": false,
+      "coverage": 0.0,
+      "note": "No latency figure. maxTimeoutSeconds is a protocol ceiling, not observed latency."
+    }
+  },
+  "router_inputs_missing": [
+    "advertised_quality",
+    "observed_quality",
+    "trust",
+    "reliability",
+    "latency"
+  ],
+  "headline": "5 of 6 inputs that Experiment 4's procurement strategies consumed are not exposed by Bazaar discovery: ['advertised_quality', 'observed_quality', 'trust', 'reliability', 'latency']. Price and identity are solved; every quality, trust, reliability and latency signal a router would optimize over is absent."
+}

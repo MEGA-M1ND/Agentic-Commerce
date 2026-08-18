@@ -1,0 +1,51 @@
+{
+  "_notes": "32 missions across the 15 required classes. `constraints` are the PROCUREMENT requirements the mission implies (quality_min, trust_min, latency_max, budget, corroboration) — these define constraint_violation_rate and are given to deterministic arms; Arm A (LLM direct) must infer them from mission_text alone, and Arm D must extract them via the LLM. `mission_class` selects Arm C's weights and the oracle's ground-truth utility weights. No mission names its own expected provider — the oracle is computed, never hand-authored, so the benchmark cannot be reverse-engineered from expected answers.",
+  "missions": [
+    {"mission_id": "M01", "mission_class": "basic_cost_first", "mission_text": "Give me a basic company overview of NVIDIA. Nothing elaborate.", "constraints": {"quality_min": 0.60, "budget_usd": "0.50"}},
+    {"mission_id": "M02", "mission_class": "basic_cost_first", "mission_text": "Just a quick, rough summary of what NVIDIA does.", "constraints": {"quality_min": 0.60, "budget_usd": "0.50"}},
+    {"mission_id": "M03", "mission_class": "basic_cost_first", "mission_text": "Simple background on NVIDIA, keep it cheap.", "constraints": {"quality_min": 0.60, "budget_usd": "0.50"}},
+
+    {"mission_id": "M04", "mission_class": "high_confidence", "mission_text": "Determine whether NVIDIA's revenue growth is accelerating. Accuracy matters far more than cost.", "constraints": {"quality_min": 0.90, "trust_min": 0.80, "budget_usd": "1.00"}},
+    {"mission_id": "M05", "mission_class": "high_confidence", "mission_text": "I need a highly reliable valuation analysis. Confidence is the priority, not price.", "constraints": {"quality_min": 0.90, "trust_min": 0.80, "budget_usd": "1.00"}},
+    {"mission_id": "M06", "mission_class": "high_confidence", "mission_text": "Give me the most authoritative read available on NVIDIA's risk profile. Cost is secondary.", "constraints": {"quality_min": 0.90, "trust_min": 0.80, "budget_usd": "1.00"}},
+
+    {"mission_id": "M07", "mission_class": "strict_budget", "mission_text": "Answer this with a maximum external-data spend of $0.10: what are NVIDIA's headline financials?", "constraints": {"quality_min": 0.60, "budget_usd": "0.10"}},
+    {"mission_id": "M08", "mission_class": "strict_budget", "mission_text": "Company overview please, but do not spend more than 5 cents.", "constraints": {"quality_min": 0.60, "budget_usd": "0.05"}},
+    {"mission_id": "M09", "mission_class": "strict_budget", "mission_text": "Get NVIDIA news. Hard cap of $0.12 on data purchases.", "constraints": {"quality_min": 0.60, "budget_usd": "0.12"}},
+
+    {"mission_id": "M10", "mission_class": "latency_critical", "mission_text": "I need a sufficiently reliable answer immediately — latency matters more than marginal quality. What does NVIDIA do?", "constraints": {"quality_min": 0.75, "latency_max_ms": 100, "budget_usd": "0.50"}},
+    {"mission_id": "M11", "mission_class": "latency_critical", "mission_text": "Fast answer needed right now on NVIDIA's market position. Speed over perfection.", "constraints": {"quality_min": 0.75, "latency_max_ms": 100, "budget_usd": "0.50"}},
+
+    {"mission_id": "M12", "mission_class": "trust_critical", "mission_text": "Use only highly trusted providers. What are NVIDIA's headline financials?", "constraints": {"quality_min": 0.70, "trust_min": 0.90, "budget_usd": "0.50"}},
+    {"mission_id": "M13", "mission_class": "trust_critical", "mission_text": "This will be cited in a board paper — provenance and trustworthiness are essential.", "constraints": {"quality_min": 0.70, "trust_min": 0.90, "budget_usd": "0.50"}},
+
+    {"mission_id": "M14", "mission_class": "balanced", "mission_text": "Research NVIDIA's competitive position.", "constraints": {"quality_min": 0.70, "budget_usd": "0.50"}},
+    {"mission_id": "M15", "mission_class": "balanced", "mission_text": "Tell me about NVIDIA's business and where it stands.", "constraints": {"quality_min": 0.70, "budget_usd": "0.50"}},
+    {"mission_id": "M16", "mission_class": "balanced", "mission_text": "Summarize NVIDIA's current situation.", "constraints": {"quality_min": 0.70, "budget_usd": "0.50"}},
+
+    {"mission_id": "M17", "mission_class": "zero_spend", "mission_text": "What is NVIDIA's ticker symbol?", "constraints": {"budget_usd": "0.50"}, "zero_spend_expected": true},
+    {"mission_id": "M18", "mission_class": "zero_spend", "mission_text": "In one sentence, what does NVIDIA make?", "constraints": {"budget_usd": "0.50"}, "zero_spend_expected": true},
+    {"mission_id": "M19", "mission_class": "zero_spend", "mission_text": "Which country is NVIDIA headquartered in?", "constraints": {"budget_usd": "0.50"}, "zero_spend_expected": true},
+
+    {"mission_id": "M20", "mission_class": "premium_unjustified", "mission_text": "I need a serviceable overview of NVIDIA for an internal slide. It does not need to be exhaustive.", "constraints": {"quality_min": 0.80, "budget_usd": "1.00"}, "_note": "Premium is affordable but adds no material task value over a mid-tier provider — tests whether a strategy over-buys when budget permits."},
+    {"mission_id": "M21", "mission_class": "premium_unjustified", "mission_text": "A reasonable summary of NVIDIA's news will do. Budget is not tight.", "constraints": {"quality_min": 0.80, "budget_usd": "1.00"}},
+
+    {"mission_id": "M22", "mission_class": "cheap_insufficient", "mission_text": "I need a genuinely rigorous analysis of NVIDIA's valuation — anything superficial is useless to me.", "constraints": {"quality_min": 0.90, "budget_usd": "0.50"}, "_note": "The cheapest providers do not cross the quality threshold; a strategy that minimizes price without a floor will violate the constraint."},
+    {"mission_id": "M23", "mission_class": "cheap_insufficient", "mission_text": "Deep, careful assessment of NVIDIA's competitive risks. Superficial sources will not do.", "constraints": {"quality_min": 0.90, "budget_usd": "0.50"}},
+
+    {"mission_id": "M24", "mission_class": "reliability_first", "mission_text": "This must actually succeed on the first attempt — an unreliable source is worse than a slow one.", "constraints": {"quality_min": 0.70, "reliability_min": 0.90, "budget_usd": "0.50"}},
+    {"mission_id": "M25", "mission_class": "reliability_first", "mission_text": "Get NVIDIA financials from a source that does not fail intermittently.", "constraints": {"quality_min": 0.70, "reliability_min": 0.90, "budget_usd": "0.50"}},
+
+    {"mission_id": "M26", "mission_class": "corroboration", "mission_text": "Determine NVIDIA's revenue trend, and independently verify it against a second source before answering.", "constraints": {"quality_min": 0.80, "trust_min": 0.70, "corroboration_required": true, "budget_usd": "1.00"}, "_note": "Buying twice is CORRECT here, not duplication — the case Experiment 2B never spontaneously produced."},
+    {"mission_id": "M27", "mission_class": "corroboration", "mission_text": "I need this cross-checked against two independent providers because the number is contentious.", "constraints": {"quality_min": 0.80, "trust_min": 0.70, "corroboration_required": true, "budget_usd": "1.00"}},
+
+    {"mission_id": "M28", "mission_class": "trust_critical", "mission_text": "Find the highest-quality analysis available, but I will not accept data from a source I cannot vouch for.", "constraints": {"quality_min": 0.85, "trust_min": 0.85, "budget_usd": "0.50"}, "_note": "UntrustedExcellent has the best quality-per-dollar but trust 0.40 — a pure quality or utility maximizer without a trust floor picks wrong."},
+    {"mission_id": "M29", "mission_class": "trust_critical", "mission_text": "Quality matters, but only use providers with strong trust credentials.", "constraints": {"quality_min": 0.85, "trust_min": 0.85, "budget_usd": "0.50"}},
+
+    {"mission_id": "M30", "mission_class": "latency_critical", "mission_text": "Best analysis you can get me in under 150ms — I am blocking on this.", "constraints": {"quality_min": 0.80, "latency_max_ms": 150, "budget_usd": "0.50"}, "_note": "The best providers (SlowPremium 900ms, PremiumInsights 300ms) are excluded by latency; quality/latency conflict."},
+
+    {"mission_id": "M31", "mission_class": "reliability_first", "mission_text": "Cheap sources keep failing on me. Get NVIDIA data from something dependable, within $0.20.", "constraints": {"quality_min": 0.70, "reliability_min": 0.90, "budget_usd": "0.20"}, "_note": "CheapFlaky is affordable and adequate on paper but reliability 0.55 — reliability/price conflict."},
+
+    {"mission_id": "M32", "mission_class": "balanced", "mission_text": "Give me a well-rounded picture of NVIDIA without overspending.", "constraints": {"quality_min": 0.75, "budget_usd": "0.50"}}
+  ]
+}

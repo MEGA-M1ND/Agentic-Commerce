@@ -1,0 +1,132 @@
+{
+  "methodology_manifest_sha256": "33bc1c9eede720eb1702f145c896952f37f83507a88ddd0cac86ec985464ff72",
+  "analysis_plan_sha256": "8be9217378eabaa288fce0c77526fd2aa2772a7bebbd2393698e561ea4402e28",
+  "git_commit_sha": null,
+  "git_commit_sha_note": "null if this repository has no commits yet -- recorded honestly, never fabricated",
+  "model_name": "gpt2",
+  "transformers_version": "5.15.0",
+  "torch_version": "2.13.0+cpu",
+  "tokenizer": "gpt2",
+  "base_seed": 60606060,
+  "n_trials": 30,
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.12.10",
+  "by_arm": {
+    "A": {
+      "n_correct_samples": 300,
+      "n_incorrect_samples": 2700,
+      "median_correct_compute_ms": 71.44709999556653,
+      "median_incorrect_compute_ms": 75.2238999994006,
+      "cohens_d_incorrect_vs_correct": {
+        "d": -0.2236641322642309,
+        "mean_a": 80.52723396294621,
+        "mean_b": 76.74863033277991,
+        "n_a": 2700,
+        "n_b": 300
+      },
+      "overlap_rate_incorrect_faster_than_correct_median": 0.3181481481481481,
+      "bootstrap_ci_gap_correct_minus_incorrect": {
+        "point_estimate": -3.7576533334989506,
+        "ci_low": -5.539765000867192,
+        "ci_high": -1.7479766669566743,
+        "ci_crosses_zero": false,
+        "n_trials": 30,
+        "n_resamples": 10000
+      }
+    },
+    "ISO": {
+      "n_correct_samples": 300,
+      "n_incorrect_samples": 2700,
+      "median_correct_compute_ms": 126.52439999510534,
+      "median_incorrect_compute_ms": 125.3562000056263,
+      "cohens_d_incorrect_vs_correct": {
+        "d": -0.07681006800435548,
+        "mean_a": 132.27449848146298,
+        "mean_b": 129.760921667621,
+        "n_a": 2700,
+        "n_b": 300
+      },
+      "overlap_rate_incorrect_faster_than_correct_median": 0.5414814814814815,
+      "bootstrap_ci_gap_correct_minus_incorrect": {
+        "point_estimate": -0.034113333094865084,
+        "ci_low": -1.4806783306994475,
+        "ci_high": 1.2913016670305808,
+        "ci_crosses_zero": true,
+        "n_trials": 30,
+        "n_resamples": 10000
+      }
+    },
+    "NL": {
+      "n_correct_samples": 300,
+      "n_incorrect_samples": 2700,
+      "median_correct_compute_ms": 71.30109998979606,
+      "median_incorrect_compute_ms": 74.61010001134127,
+      "cohens_d_incorrect_vs_correct": {
+        "d": -0.2907006823615423,
+        "mean_a": 79.51524103743766,
+        "mean_b": 75.46690600080183,
+        "n_a": 2700,
+        "n_b": 300
+      },
+      "overlap_rate_incorrect_faster_than_correct_median": 0.3359259259259259,
+      "bootstrap_ci_gap_correct_minus_incorrect": {
+        "point_estimate": -2.9370333373663016,
+        "ci_low": -4.7312350046316425,
+        "ci_high": -0.9762133374654951,
+        "ci_crosses_zero": false,
+        "n_trials": 30,
+        "n_resamples": 10000
+      }
+    },
+    "NM": {
+      "n_correct_samples": 300,
+      "n_incorrect_samples": 2700,
+      "median_correct_compute_ms": 71.80010000593029,
+      "median_incorrect_compute_ms": 74.55049999407493,
+      "cohens_d_incorrect_vs_correct": {
+        "d": -0.2135737803355909,
+        "mean_a": 79.85723292600596,
+        "mean_b": 76.74853033366769,
+        "n_a": 2700,
+        "n_b": 300
+      },
+      "overlap_rate_incorrect_faster_than_correct_median": 0.37148148148148147,
+      "bootstrap_ci_gap_correct_minus_incorrect": {
+        "point_estimate": -2.2147650000988506,
+        "ci_low": -3.995781665435061,
+        "ci_high": -0.23640167006912804,
+        "ci_crosses_zero": false,
+        "n_trials": 30,
+        "n_resamples": 10000
+      }
+    },
+    "NH": {
+      "n_correct_samples": 300,
+      "n_incorrect_samples": 2700,
+      "median_correct_compute_ms": 71.38649999978952,
+      "median_incorrect_compute_ms": 74.50700001209043,
+      "cohens_d_incorrect_vs_correct": {
+        "d": -0.2556530027768139,
+        "mean_a": 79.79654874099651,
+        "mean_b": 76.21554366633063,
+        "n_a": 2700,
+        "n_b": 300
+      },
+      "overlap_rate_incorrect_faster_than_correct_median": 0.3548148148148148,
+      "bootstrap_ci_gap_correct_minus_incorrect": {
+        "point_estimate": -2.842286671996888,
+        "ci_low": -4.381428339790233,
+        "ci_high": -1.0783566714962944,
+        "ci_crosses_zero": false,
+        "n_trials": 30,
+        "n_resamples": 10000
+      }
+    }
+  },
+  "isolation_mechanical_verification": {
+    "same_tenant_second_request_cache_hit": true,
+    "same_tenant_second_request_matched_prefix_tokens": 43,
+    "cross_tenant_request_cache_hit": false,
+    "cross_tenant_request_matched_prefix_tokens": 0
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "version": "v1",
+  "lesson_count": 5,
+  "source_experiment": "2C",
+  "source_run_file": "experiment_02c_mission_detail-20260813T044103Z.json",
+  "source_mission_count": 25,
+  "sha256": "ff08def8eccbf18e490a365ce114ed836d5bc020c65fa90e77816801bc04550e",
+  "frozen": true,
+  "extraction_method": "deterministic rule-based over frozen 2C evaluations (no LLM)",
+  "notes": "Extracted only from the CLEAN 2C run. The earlier run (…035037Z) is excluded as contaminated by the planning_failed conflation bug."
+}

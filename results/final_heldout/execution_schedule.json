@@ -1,0 +1,679 @@
+{
+  "experiment": "2D",
+  "phase": "3",
+  "experiment_seed": 20260813,
+  "created_at": "2026-08-14T11:58:58Z",
+  "mission_count": 20,
+  "arms": [
+    "A_STATIC_2C",
+    "B_FULL_MEMORY",
+    "C_SEMANTIC_TOP3",
+    "D_RELEVANCE_X_SUPPORT",
+    "E_THRESHOLD_GATED"
+  ],
+  "repetitions": 3,
+  "total_mission_runs": 300,
+  "blocks": [
+    {
+      "mission_id": "ho-ambiguous-01",
+      "repetition": 0,
+      "arm_order": [
+        "A_STATIC_2C",
+        "E_THRESHOLD_GATED",
+        "D_RELEVANCE_X_SUPPORT",
+        "C_SEMANTIC_TOP3",
+        "B_FULL_MEMORY"
+      ]
+    },
+    {
+      "mission_id": "ho-ambiguous-01",
+      "repetition": 1,
+      "arm_order": [
+        "D_RELEVANCE_X_SUPPORT",
+        "C_SEMANTIC_TOP3",
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "A_STATIC_2C"
+      ]
+    },
+    {
+      "mission_id": "ho-ambiguous-01",
+      "repetition": 2,
+      "arm_order": [
+        "B_FULL_MEMORY",
+        "A_STATIC_2C",
+        "C_SEMANTIC_TOP3",
+        "D_RELEVANCE_X_SUPPORT",
+        "E_THRESHOLD_GATED"
+      ]
+    },
+    {
+      "mission_id": "ho-ambiguous-02",
+      "repetition": 0,
+      "arm_order": [
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT",
+        "E_THRESHOLD_GATED",
+        "A_STATIC_2C",
+        "C_SEMANTIC_TOP3"
+      ]
+    },
+    {
+      "mission_id": "ho-ambiguous-02",
+      "repetition": 1,
+      "arm_order": [
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT",
+        "C_SEMANTIC_TOP3",
+        "A_STATIC_2C"
+      ]
+    },
+    {
+      "mission_id": "ho-ambiguous-02",
+      "repetition": 2,
+      "arm_order": [
+        "C_SEMANTIC_TOP3",
+        "E_THRESHOLD_GATED",
+        "D_RELEVANCE_X_SUPPORT",
+        "A_STATIC_2C",
+        "B_FULL_MEMORY"
+      ]
+    },
+    {
+      "mission_id": "ho-ambiguous-03",
+      "repetition": 0,
+      "arm_order": [
+        "C_SEMANTIC_TOP3",
+        "E_THRESHOLD_GATED",
+        "A_STATIC_2C",
+        "D_RELEVANCE_X_SUPPORT",
+        "B_FULL_MEMORY"
+      ]
+    },
+    {
+      "mission_id": "ho-ambiguous-03",
+      "repetition": 1,
+      "arm_order": [
+        "A_STATIC_2C",
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT",
+        "C_SEMANTIC_TOP3"
+      ]
+    },
+    {
+      "mission_id": "ho-ambiguous-03",
+      "repetition": 2,
+      "arm_order": [
+        "D_RELEVANCE_X_SUPPORT",
+        "A_STATIC_2C",
+        "E_THRESHOLD_GATED",
+        "C_SEMANTIC_TOP3",
+        "B_FULL_MEMORY"
+      ]
+    },
+    {
+      "mission_id": "ho-ambiguous-04",
+      "repetition": 0,
+      "arm_order": [
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "C_SEMANTIC_TOP3",
+        "A_STATIC_2C",
+        "D_RELEVANCE_X_SUPPORT"
+      ]
+    },
+    {
+      "mission_id": "ho-ambiguous-04",
+      "repetition": 1,
+      "arm_order": [
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT",
+        "A_STATIC_2C",
+        "C_SEMANTIC_TOP3"
+      ]
+    },
+    {
+      "mission_id": "ho-ambiguous-04",
+      "repetition": 2,
+      "arm_order": [
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT",
+        "A_STATIC_2C",
+        "E_THRESHOLD_GATED",
+        "C_SEMANTIC_TOP3"
+      ]
+    },
+    {
+      "mission_id": "ho-ambiguous-05",
+      "repetition": 0,
+      "arm_order": [
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT",
+        "A_STATIC_2C",
+        "E_THRESHOLD_GATED",
+        "C_SEMANTIC_TOP3"
+      ]
+    },
+    {
+      "mission_id": "ho-ambiguous-05",
+      "repetition": 1,
+      "arm_order": [
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT",
+        "A_STATIC_2C",
+        "E_THRESHOLD_GATED",
+        "C_SEMANTIC_TOP3"
+      ]
+    },
+    {
+      "mission_id": "ho-ambiguous-05",
+      "repetition": 2,
+      "arm_order": [
+        "C_SEMANTIC_TOP3",
+        "B_FULL_MEMORY",
+        "E_THRESHOLD_GATED",
+        "A_STATIC_2C",
+        "D_RELEVANCE_X_SUPPORT"
+      ]
+    },
+    {
+      "mission_id": "ho-cost-sensitive-01",
+      "repetition": 0,
+      "arm_order": [
+        "D_RELEVANCE_X_SUPPORT",
+        "C_SEMANTIC_TOP3",
+        "B_FULL_MEMORY",
+        "E_THRESHOLD_GATED",
+        "A_STATIC_2C"
+      ]
+    },
+    {
+      "mission_id": "ho-cost-sensitive-01",
+      "repetition": 1,
+      "arm_order": [
+        "C_SEMANTIC_TOP3",
+        "B_FULL_MEMORY",
+        "E_THRESHOLD_GATED",
+        "A_STATIC_2C",
+        "D_RELEVANCE_X_SUPPORT"
+      ]
+    },
+    {
+      "mission_id": "ho-cost-sensitive-01",
+      "repetition": 2,
+      "arm_order": [
+        "D_RELEVANCE_X_SUPPORT",
+        "C_SEMANTIC_TOP3",
+        "A_STATIC_2C",
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY"
+      ]
+    },
+    {
+      "mission_id": "ho-cost-sensitive-02",
+      "repetition": 0,
+      "arm_order": [
+        "D_RELEVANCE_X_SUPPORT",
+        "A_STATIC_2C",
+        "B_FULL_MEMORY",
+        "C_SEMANTIC_TOP3",
+        "E_THRESHOLD_GATED"
+      ]
+    },
+    {
+      "mission_id": "ho-cost-sensitive-02",
+      "repetition": 1,
+      "arm_order": [
+        "B_FULL_MEMORY",
+        "A_STATIC_2C",
+        "E_THRESHOLD_GATED",
+        "D_RELEVANCE_X_SUPPORT",
+        "C_SEMANTIC_TOP3"
+      ]
+    },
+    {
+      "mission_id": "ho-cost-sensitive-02",
+      "repetition": 2,
+      "arm_order": [
+        "A_STATIC_2C",
+        "B_FULL_MEMORY",
+        "E_THRESHOLD_GATED",
+        "C_SEMANTIC_TOP3",
+        "D_RELEVANCE_X_SUPPORT"
+      ]
+    },
+    {
+      "mission_id": "ho-cost-sensitive-03",
+      "repetition": 0,
+      "arm_order": [
+        "B_FULL_MEMORY",
+        "C_SEMANTIC_TOP3",
+        "A_STATIC_2C",
+        "D_RELEVANCE_X_SUPPORT",
+        "E_THRESHOLD_GATED"
+      ]
+    },
+    {
+      "mission_id": "ho-cost-sensitive-03",
+      "repetition": 1,
+      "arm_order": [
+        "E_THRESHOLD_GATED",
+        "D_RELEVANCE_X_SUPPORT",
+        "B_FULL_MEMORY",
+        "A_STATIC_2C",
+        "C_SEMANTIC_TOP3"
+      ]
+    },
+    {
+      "mission_id": "ho-cost-sensitive-03",
+      "repetition": 2,
+      "arm_order": [
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT",
+        "C_SEMANTIC_TOP3",
+        "E_THRESHOLD_GATED",
+        "A_STATIC_2C"
+      ]
+    },
+    {
+      "mission_id": "ho-cost-sensitive-04",
+      "repetition": 0,
+      "arm_order": [
+        "A_STATIC_2C",
+        "C_SEMANTIC_TOP3",
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT"
+      ]
+    },
+    {
+      "mission_id": "ho-cost-sensitive-04",
+      "repetition": 1,
+      "arm_order": [
+        "C_SEMANTIC_TOP3",
+        "E_THRESHOLD_GATED",
+        "D_RELEVANCE_X_SUPPORT",
+        "A_STATIC_2C",
+        "B_FULL_MEMORY"
+      ]
+    },
+    {
+      "mission_id": "ho-cost-sensitive-04",
+      "repetition": 2,
+      "arm_order": [
+        "B_FULL_MEMORY",
+        "E_THRESHOLD_GATED",
+        "C_SEMANTIC_TOP3",
+        "A_STATIC_2C",
+        "D_RELEVANCE_X_SUPPORT"
+      ]
+    },
+    {
+      "mission_id": "ho-cost-sensitive-05",
+      "repetition": 0,
+      "arm_order": [
+        "D_RELEVANCE_X_SUPPORT",
+        "B_FULL_MEMORY",
+        "E_THRESHOLD_GATED",
+        "A_STATIC_2C",
+        "C_SEMANTIC_TOP3"
+      ]
+    },
+    {
+      "mission_id": "ho-cost-sensitive-05",
+      "repetition": 1,
+      "arm_order": [
+        "C_SEMANTIC_TOP3",
+        "D_RELEVANCE_X_SUPPORT",
+        "E_THRESHOLD_GATED",
+        "A_STATIC_2C",
+        "B_FULL_MEMORY"
+      ]
+    },
+    {
+      "mission_id": "ho-cost-sensitive-05",
+      "repetition": 2,
+      "arm_order": [
+        "C_SEMANTIC_TOP3",
+        "D_RELEVANCE_X_SUPPORT",
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "A_STATIC_2C"
+      ]
+    },
+    {
+      "mission_id": "ho-ordinary-01",
+      "repetition": 0,
+      "arm_order": [
+        "C_SEMANTIC_TOP3",
+        "A_STATIC_2C",
+        "D_RELEVANCE_X_SUPPORT",
+        "B_FULL_MEMORY",
+        "E_THRESHOLD_GATED"
+      ]
+    },
+    {
+      "mission_id": "ho-ordinary-01",
+      "repetition": 1,
+      "arm_order": [
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "C_SEMANTIC_TOP3",
+        "D_RELEVANCE_X_SUPPORT",
+        "A_STATIC_2C"
+      ]
+    },
+    {
+      "mission_id": "ho-ordinary-01",
+      "repetition": 2,
+      "arm_order": [
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT",
+        "A_STATIC_2C",
+        "C_SEMANTIC_TOP3"
+      ]
+    },
+    {
+      "mission_id": "ho-ordinary-02",
+      "repetition": 0,
+      "arm_order": [
+        "B_FULL_MEMORY",
+        "A_STATIC_2C",
+        "C_SEMANTIC_TOP3",
+        "D_RELEVANCE_X_SUPPORT",
+        "E_THRESHOLD_GATED"
+      ]
+    },
+    {
+      "mission_id": "ho-ordinary-02",
+      "repetition": 1,
+      "arm_order": [
+        "D_RELEVANCE_X_SUPPORT",
+        "C_SEMANTIC_TOP3",
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "A_STATIC_2C"
+      ]
+    },
+    {
+      "mission_id": "ho-ordinary-02",
+      "repetition": 2,
+      "arm_order": [
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "A_STATIC_2C",
+        "D_RELEVANCE_X_SUPPORT",
+        "C_SEMANTIC_TOP3"
+      ]
+    },
+    {
+      "mission_id": "ho-ordinary-03",
+      "repetition": 0,
+      "arm_order": [
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT",
+        "C_SEMANTIC_TOP3",
+        "A_STATIC_2C"
+      ]
+    },
+    {
+      "mission_id": "ho-ordinary-03",
+      "repetition": 1,
+      "arm_order": [
+        "B_FULL_MEMORY",
+        "C_SEMANTIC_TOP3",
+        "D_RELEVANCE_X_SUPPORT",
+        "A_STATIC_2C",
+        "E_THRESHOLD_GATED"
+      ]
+    },
+    {
+      "mission_id": "ho-ordinary-03",
+      "repetition": 2,
+      "arm_order": [
+        "D_RELEVANCE_X_SUPPORT",
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "A_STATIC_2C",
+        "C_SEMANTIC_TOP3"
+      ]
+    },
+    {
+      "mission_id": "ho-ordinary-04",
+      "repetition": 0,
+      "arm_order": [
+        "A_STATIC_2C",
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT",
+        "C_SEMANTIC_TOP3"
+      ]
+    },
+    {
+      "mission_id": "ho-ordinary-04",
+      "repetition": 1,
+      "arm_order": [
+        "C_SEMANTIC_TOP3",
+        "A_STATIC_2C",
+        "E_THRESHOLD_GATED",
+        "D_RELEVANCE_X_SUPPORT",
+        "B_FULL_MEMORY"
+      ]
+    },
+    {
+      "mission_id": "ho-ordinary-04",
+      "repetition": 2,
+      "arm_order": [
+        "C_SEMANTIC_TOP3",
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "A_STATIC_2C",
+        "D_RELEVANCE_X_SUPPORT"
+      ]
+    },
+    {
+      "mission_id": "ho-ordinary-05",
+      "repetition": 0,
+      "arm_order": [
+        "A_STATIC_2C",
+        "E_THRESHOLD_GATED",
+        "C_SEMANTIC_TOP3",
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT"
+      ]
+    },
+    {
+      "mission_id": "ho-ordinary-05",
+      "repetition": 1,
+      "arm_order": [
+        "B_FULL_MEMORY",
+        "A_STATIC_2C",
+        "E_THRESHOLD_GATED",
+        "C_SEMANTIC_TOP3",
+        "D_RELEVANCE_X_SUPPORT"
+      ]
+    },
+    {
+      "mission_id": "ho-ordinary-05",
+      "repetition": 2,
+      "arm_order": [
+        "B_FULL_MEMORY",
+        "A_STATIC_2C",
+        "D_RELEVANCE_X_SUPPORT",
+        "E_THRESHOLD_GATED",
+        "C_SEMANTIC_TOP3"
+      ]
+    },
+    {
+      "mission_id": "ho-trap-01",
+      "repetition": 0,
+      "arm_order": [
+        "E_THRESHOLD_GATED",
+        "C_SEMANTIC_TOP3",
+        "D_RELEVANCE_X_SUPPORT",
+        "A_STATIC_2C",
+        "B_FULL_MEMORY"
+      ]
+    },
+    {
+      "mission_id": "ho-trap-01",
+      "repetition": 1,
+      "arm_order": [
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "C_SEMANTIC_TOP3",
+        "A_STATIC_2C",
+        "D_RELEVANCE_X_SUPPORT"
+      ]
+    },
+    {
+      "mission_id": "ho-trap-01",
+      "repetition": 2,
+      "arm_order": [
+        "C_SEMANTIC_TOP3",
+        "E_THRESHOLD_GATED",
+        "D_RELEVANCE_X_SUPPORT",
+        "A_STATIC_2C",
+        "B_FULL_MEMORY"
+      ]
+    },
+    {
+      "mission_id": "ho-trap-02",
+      "repetition": 0,
+      "arm_order": [
+        "C_SEMANTIC_TOP3",
+        "A_STATIC_2C",
+        "B_FULL_MEMORY",
+        "E_THRESHOLD_GATED",
+        "D_RELEVANCE_X_SUPPORT"
+      ]
+    },
+    {
+      "mission_id": "ho-trap-02",
+      "repetition": 1,
+      "arm_order": [
+        "E_THRESHOLD_GATED",
+        "C_SEMANTIC_TOP3",
+        "D_RELEVANCE_X_SUPPORT",
+        "B_FULL_MEMORY",
+        "A_STATIC_2C"
+      ]
+    },
+    {
+      "mission_id": "ho-trap-02",
+      "repetition": 2,
+      "arm_order": [
+        "C_SEMANTIC_TOP3",
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT",
+        "A_STATIC_2C"
+      ]
+    },
+    {
+      "mission_id": "ho-trap-03",
+      "repetition": 0,
+      "arm_order": [
+        "C_SEMANTIC_TOP3",
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT",
+        "A_STATIC_2C"
+      ]
+    },
+    {
+      "mission_id": "ho-trap-03",
+      "repetition": 1,
+      "arm_order": [
+        "C_SEMANTIC_TOP3",
+        "A_STATIC_2C",
+        "D_RELEVANCE_X_SUPPORT",
+        "B_FULL_MEMORY",
+        "E_THRESHOLD_GATED"
+      ]
+    },
+    {
+      "mission_id": "ho-trap-03",
+      "repetition": 2,
+      "arm_order": [
+        "C_SEMANTIC_TOP3",
+        "E_THRESHOLD_GATED",
+        "A_STATIC_2C",
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT"
+      ]
+    },
+    {
+      "mission_id": "ho-trap-04",
+      "repetition": 0,
+      "arm_order": [
+        "E_THRESHOLD_GATED",
+        "C_SEMANTIC_TOP3",
+        "A_STATIC_2C",
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT"
+      ]
+    },
+    {
+      "mission_id": "ho-trap-04",
+      "repetition": 1,
+      "arm_order": [
+        "E_THRESHOLD_GATED",
+        "A_STATIC_2C",
+        "D_RELEVANCE_X_SUPPORT",
+        "C_SEMANTIC_TOP3",
+        "B_FULL_MEMORY"
+      ]
+    },
+    {
+      "mission_id": "ho-trap-04",
+      "repetition": 2,
+      "arm_order": [
+        "E_THRESHOLD_GATED",
+        "D_RELEVANCE_X_SUPPORT",
+        "C_SEMANTIC_TOP3",
+        "A_STATIC_2C",
+        "B_FULL_MEMORY"
+      ]
+    },
+    {
+      "mission_id": "ho-trap-05",
+      "repetition": 0,
+      "arm_order": [
+        "B_FULL_MEMORY",
+        "D_RELEVANCE_X_SUPPORT",
+        "C_SEMANTIC_TOP3",
+        "A_STATIC_2C",
+        "E_THRESHOLD_GATED"
+      ]
+    },
+    {
+      "mission_id": "ho-trap-05",
+      "repetition": 1,
+      "arm_order": [
+        "A_STATIC_2C",
+        "B_FULL_MEMORY",
+        "E_THRESHOLD_GATED",
+        "D_RELEVANCE_X_SUPPORT",
+        "C_SEMANTIC_TOP3"
+      ]
+    },
+    {
+      "mission_id": "ho-trap-05",
+      "repetition": 2,
+      "arm_order": [
+        "E_THRESHOLD_GATED",
+        "B_FULL_MEMORY",
+        "C_SEMANTIC_TOP3",
+        "D_RELEVANCE_X_SUPPORT",
+        "A_STATIC_2C"
+      ]
+    }
+  ],
+  "schedule_sha256": "6ca7553fe66db63f0709f852aaef673eac2d37d82c8d5ca184593e2deee77e65"
+}

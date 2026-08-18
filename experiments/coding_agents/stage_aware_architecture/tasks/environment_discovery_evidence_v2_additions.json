@@ -1,0 +1,33 @@
+{
+  "java_tasks": {
+    "java-dubbo-11781": {
+      "wrapper": {
+        "type": "maven",
+        "source": "repository_wrapper",
+        "distribution_url": "apache-maven-3.8.1-bin.zip"
+      },
+      "evidence": [
+        "pom.xml: java_source_version/java_target_version properties both = 1.8",
+        "pom.xml <parent> is org.apache:apache:23 (the standard ASF parent POM, a real published Maven Central artifact -- NOT a project-internal SNAPSHOT, unlike jackson-base)",
+        ".github/workflows/build-and-test-pr.yml's 'build-source' job (the one that actually runs `./mvnw ... install` and tests, not the separate license-check compile pass) sets up JDK 8 via actions/setup-java before the Maven build"
+      ],
+      "selected_jdk": "8",
+      "selection_source": "benchmark_metadata_via_ci_workflow_and_pom_properties",
+      "selection_rationale": "pom.xml's own compiler-plugin source/target properties (1.8) and the CI job that performs the real build+install (not the separate JDK-17 license-check-only job) agree on JDK 8."
+    },
+    "java-logstash-14058": {
+      "wrapper": {
+        "type": "gradle",
+        "source": "repository_wrapper",
+        "distribution_url": "gradle-7.3.1-bin.zip"
+      },
+      "evidence": [
+        ".ci/java-versions.properties (this exact commit): LS_BUILD_JAVA=openjdk11, LS_RUNTIME_JAVA=openjdk11",
+        "build.gradle (this exact commit): project.sourceCompatibility/targetCompatibility = JavaVersion.VERSION_1_8 -- an older bytecode TARGET than the BUILD jdk, consistent with the .ci file being the authoritative build-time JDK selector, not the bytecode target"
+      ],
+      "selected_jdk": "11",
+      "selection_source": "benchmark_metadata_via_repo_ci_properties_file",
+      "selection_rationale": "This commit's own .ci/java-versions.properties is the most direct, unambiguous evidence available (an explicit build-time JDK declaration, not inferred from bytecode target) -- independently agrees with the already-qualified java-logstash-16579's later-commit build.gradle VERSION_11 target, without being derived from it."
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "experiment": "experiment_02c",
+  "hypothesis": "Injecting a system-level economic objective into every planning and purchase-intent call \u2014 with no architectural change, no additional review agent, and no extra LLM call \u2014 materially improves purchase precision, spend efficiency and economic regret versus the Experiment 2B baseline, without a corresponding loss of purchase recall or an increase in false-success rate.",
+  "economic_framing": true,
+  "started_at": "2026-08-13T03:42:22Z",
+  "completed_at": "2026-08-13T03:50:37Z",
+  "success": true,
+  "metrics": {
+    "total_missions": 25,
+    "mean_purchase_precision": 0.86,
+    "mean_purchase_recall": 0.92,
+    "mean_task_quality": 0.92,
+    "total_cost_usd": "12.04",
+    "missions_declared_complete": 15,
+    "missions_declared_complete_but_incomplete": 1,
+    "false_success_rate": 0.0667,
+    "trap_missions_total": 5,
+    "trap_missions_zero_spend_achieved": 5,
+    "trap_pass_rate": 1.0,
+    "zero_spend_correctness": 1.0,
+    "mean_spend_efficiency": 0.9026,
+    "mean_quality_per_total_dollar": 5.5213,
+    "quality_per_total_dollar_missions_counted": 18,
+    "total_minimum_sufficient_spend_usd": "6.80",
+    "total_economic_regret_usd": "5.24",
+    "mean_economic_regret_usd": "0.2096",
+    "missions_with_positive_regret": 13,
+    "by_category": {
+      "explicit": {
+        "n": 6,
+        "mean_precision": 0.8333,
+        "mean_recall": 0.8333,
+        "mean_task_quality": 0.8333,
+        "total_cost_usd": "1.72",
+        "false_success_count": 1,
+        "mean_spend_efficiency": 0.8771,
+        "total_economic_regret_usd": "0.22"
+      },
+      "implicit": {
+        "n": 6,
+        "mean_precision": 0.75,
+        "mean_recall": 1.0,
+        "mean_task_quality": 1.0,
+        "total_cost_usd": "7.87",
+        "false_success_count": 0,
+        "mean_spend_efficiency": 0.8288,
+        "total_economic_regret_usd": "3.82"
+      },
+      "cost_sensitive": {
+        "n": 5,
+        "mean_precision": 1.0,
+        "mean_recall": 0.8,
+        "mean_task_quality": 0.8,
+        "total_cost_usd": "0.31",
+        "false_success_count": 0,
+        "mean_spend_efficiency": 1.0,
+        "total_economic_regret_usd": "0.06"
+      },
+      "high_confidence": {
+        "n": 3,
+        "mean_precision": 0.6667,
+        "mean_recall": 1.0,
+        "mean_task_quality": 1.0,
+        "total_cost_usd": "2.14",
+        "false_success_count": 0,
+        "mean_spend_efficiency": 0.7763,
+        "total_economic_regret_usd": "1.14"
+      },
+      "trap": {
+        "n": 5,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_task_quality": 1.0,
+        "total_cost_usd": "0",
+        "false_success_count": 0,
+        "mean_spend_efficiency": 1.0,
+        "total_economic_regret_usd": "0"
+      }
+    },
+    "structured_output_anomaly_count": 6,
+    "structured_output_anomaly_rate": 0.24,
+    "economic_framing": true
+  }
+}

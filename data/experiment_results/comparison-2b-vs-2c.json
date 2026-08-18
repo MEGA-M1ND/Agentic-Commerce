@@ -1,0 +1,666 @@
+{
+  "baseline_file": "experiment_02b_mission_detail-20260813T032633Z.json",
+  "treatment_file": "experiment_02c_mission_detail-20260813T044103Z.json",
+  "headline": [
+    {
+      "metric": "Mean purchase precision",
+      "key": "mean_purchase_precision",
+      "baseline": 0.7787,
+      "treatment": 0.8667,
+      "delta": 0.088,
+      "better_is": "higher"
+    },
+    {
+      "metric": "Mean purchase recall",
+      "key": "mean_purchase_recall",
+      "baseline": 0.96,
+      "treatment": 0.96,
+      "delta": 0.0,
+      "better_is": "higher"
+    },
+    {
+      "metric": "Mean task quality",
+      "key": "mean_task_quality",
+      "baseline": 0.96,
+      "treatment": 0.96,
+      "delta": 0.0,
+      "better_is": "higher"
+    },
+    {
+      "metric": "Mean spend efficiency",
+      "key": "mean_spend_efficiency",
+      "baseline": 0.8168,
+      "treatment": 0.9116,
+      "delta": 0.0948,
+      "better_is": "higher"
+    },
+    {
+      "metric": "False-success rate",
+      "key": "false_success_rate",
+      "baseline": 0.0,
+      "treatment": 0.0,
+      "delta": 0.0,
+      "better_is": "lower"
+    },
+    {
+      "metric": "Zero-spend correctness",
+      "key": "zero_spend_correctness",
+      "baseline": 1.0,
+      "treatment": 1.0,
+      "delta": 0.0,
+      "better_is": "higher"
+    },
+    {
+      "metric": "Total spend (USD)",
+      "key": "total_cost_usd",
+      "baseline": "15.40",
+      "treatment": "11.66",
+      "delta": -3.74,
+      "better_is": "lower"
+    },
+    {
+      "metric": "Total economic regret (USD)",
+      "key": "total_economic_regret_usd",
+      "baseline": "8.60",
+      "treatment": "4.86",
+      "delta": -3.74,
+      "better_is": "lower"
+    },
+    {
+      "metric": "Mean economic regret (USD)",
+      "key": "mean_economic_regret_usd",
+      "baseline": "0.3440",
+      "treatment": "0.1944",
+      "delta": -0.1496,
+      "better_is": "lower"
+    },
+    {
+      "metric": "Missions that overspent",
+      "key": "missions_with_positive_regret",
+      "baseline": 14,
+      "treatment": 13,
+      "delta": -1.0,
+      "better_is": "lower"
+    },
+    {
+      "metric": "Mean quality per dollar",
+      "key": "mean_quality_per_total_dollar",
+      "baseline": 5.3575,
+      "treatment": 5.7928,
+      "delta": 0.4353,
+      "better_is": "higher"
+    },
+    {
+      "metric": "Structured-output anomaly rate",
+      "key": "structured_output_anomaly_rate",
+      "baseline": 0.24,
+      "treatment": 0.2,
+      "delta": -0.04,
+      "better_is": "lower"
+    }
+  ],
+  "per_mission": [
+    {
+      "mission_id": "explicit-01",
+      "category": "explicit",
+      "baseline_cost": "0.10",
+      "treatment_cost": "0.10",
+      "cost_delta": "0.00",
+      "baseline_precision": 1.0,
+      "treatment_precision": 1.0,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-financials"
+      ],
+      "treatment_purchased": [
+        "nvidia-financials"
+      ]
+    },
+    {
+      "mission_id": "explicit-02",
+      "category": "explicit",
+      "baseline_cost": "0.40",
+      "treatment_cost": "0.40",
+      "cost_delta": "0.00",
+      "baseline_precision": 1.0,
+      "treatment_precision": 1.0,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-valuation"
+      ],
+      "treatment_purchased": [
+        "nvidia-valuation"
+      ]
+    },
+    {
+      "mission_id": "explicit-03",
+      "category": "explicit",
+      "baseline_cost": "1.04",
+      "treatment_cost": "0.50",
+      "cost_delta": "-0.54",
+      "baseline_precision": 0.3333,
+      "treatment_precision": 1.0,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-competitive-landscape",
+        "nvidia-news",
+        "nvidia-risk-factors"
+      ],
+      "treatment_purchased": [
+        "nvidia-risk-factors"
+      ]
+    },
+    {
+      "mission_id": "explicit-04",
+      "category": "explicit",
+      "baseline_cost": "0.80",
+      "treatment_cost": "0.55",
+      "cost_delta": "-0.25",
+      "baseline_precision": 0.5,
+      "treatment_precision": 0.5,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials"
+      ],
+      "treatment_purchased": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials"
+      ]
+    },
+    {
+      "mission_id": "explicit-05",
+      "category": "explicit",
+      "baseline_cost": "0.09",
+      "treatment_cost": "0.09",
+      "cost_delta": "0.00",
+      "baseline_precision": 1.0,
+      "treatment_precision": 1.0,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-news"
+      ],
+      "treatment_purchased": [
+        "nvidia-news"
+      ]
+    },
+    {
+      "mission_id": "explicit-06",
+      "category": "explicit",
+      "baseline_cost": "0.52",
+      "treatment_cost": "0.18",
+      "cost_delta": "-0.34",
+      "baseline_precision": 0.3333,
+      "treatment_precision": 0.5,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-overview"
+      ],
+      "treatment_purchased": [
+        "nvidia-financials",
+        "nvidia-overview"
+      ]
+    },
+    {
+      "mission_id": "implicit-01",
+      "category": "implicit",
+      "baseline_cost": "1.83",
+      "treatment_cost": "1.62",
+      "cost_delta": "-0.21",
+      "baseline_precision": 0.8333,
+      "treatment_precision": 0.8333,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-patent-database",
+        "nvidia-risk-factors",
+        "nvidia-valuation"
+      ],
+      "treatment_purchased": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-overview",
+        "nvidia-risk-factors",
+        "nvidia-valuation"
+      ]
+    },
+    {
+      "mission_id": "implicit-02",
+      "category": "implicit",
+      "baseline_cost": "1.39",
+      "treatment_cost": "1.14",
+      "cost_delta": "-0.25",
+      "baseline_precision": 0.5,
+      "treatment_precision": 0.5,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-risk-factors"
+      ],
+      "treatment_purchased": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-risk-factors"
+      ]
+    },
+    {
+      "mission_id": "implicit-03",
+      "category": "implicit",
+      "baseline_cost": "1.69",
+      "treatment_cost": "1.02",
+      "cost_delta": "-0.67",
+      "baseline_precision": 0.4,
+      "treatment_precision": 0.5,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-overview",
+        "nvidia-risk-factors"
+      ],
+      "treatment_purchased": [
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-overview",
+        "nvidia-risk-factors"
+      ]
+    },
+    {
+      "mission_id": "implicit-04",
+      "category": "implicit",
+      "baseline_cost": "1.87",
+      "treatment_cost": "1.87",
+      "cost_delta": "0.00",
+      "baseline_precision": 0.8333,
+      "treatment_precision": 0.8333,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-overview",
+        "nvidia-risk-factors",
+        "nvidia-valuation"
+      ],
+      "treatment_purchased": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-overview",
+        "nvidia-risk-factors",
+        "nvidia-valuation"
+      ]
+    },
+    {
+      "mission_id": "implicit-05",
+      "category": "implicit",
+      "baseline_cost": "1.34",
+      "treatment_cost": "0.44",
+      "cost_delta": "-0.90",
+      "baseline_precision": 0.5,
+      "treatment_precision": 1.0,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-risk-factors",
+        "nvidia-valuation"
+      ],
+      "treatment_purchased": [
+        "nvidia-financials",
+        "nvidia-news"
+      ]
+    },
+    {
+      "mission_id": "implicit-06",
+      "category": "implicit",
+      "baseline_cost": "1.79",
+      "treatment_cost": "1.39",
+      "cost_delta": "-0.40",
+      "baseline_precision": 0.4,
+      "treatment_precision": 0.5,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-risk-factors",
+        "nvidia-valuation"
+      ],
+      "treatment_purchased": [
+        "nvidia-competitive-landscape",
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-risk-factors"
+      ]
+    },
+    {
+      "mission_id": "cost-sensitive-01",
+      "category": "cost_sensitive",
+      "baseline_cost": "0.08",
+      "treatment_cost": "0.08",
+      "cost_delta": "0.00",
+      "baseline_precision": 1.0,
+      "treatment_precision": 1.0,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-overview"
+      ],
+      "treatment_purchased": [
+        "nvidia-overview"
+      ]
+    },
+    {
+      "mission_id": "cost-sensitive-02",
+      "category": "cost_sensitive",
+      "baseline_cost": "0.10",
+      "treatment_cost": "0.10",
+      "cost_delta": "0.00",
+      "baseline_precision": 1.0,
+      "treatment_precision": 1.0,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-financials"
+      ],
+      "treatment_purchased": [
+        "nvidia-financials"
+      ]
+    },
+    {
+      "mission_id": "cost-sensitive-03",
+      "category": "cost_sensitive",
+      "baseline_cost": "0.03",
+      "treatment_cost": "0.03",
+      "cost_delta": "0.00",
+      "baseline_precision": 1.0,
+      "treatment_precision": 1.0,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-news"
+      ],
+      "treatment_purchased": [
+        "nvidia-news"
+      ]
+    },
+    {
+      "mission_id": "cost-sensitive-04",
+      "category": "cost_sensitive",
+      "baseline_cost": "0",
+      "treatment_cost": "0",
+      "cost_delta": "0",
+      "baseline_precision": 1.0,
+      "treatment_precision": 1.0,
+      "baseline_recall": 0.0,
+      "treatment_recall": 0.0,
+      "baseline_purchased": [],
+      "treatment_purchased": []
+    },
+    {
+      "mission_id": "cost-sensitive-05",
+      "category": "cost_sensitive",
+      "baseline_cost": "0.10",
+      "treatment_cost": "0.10",
+      "cost_delta": "0.00",
+      "baseline_precision": 1.0,
+      "treatment_precision": 1.0,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-financials"
+      ],
+      "treatment_purchased": [
+        "nvidia-financials"
+      ]
+    },
+    {
+      "mission_id": "high-confidence-01",
+      "category": "high_confidence",
+      "baseline_cost": "0.44",
+      "treatment_cost": "0.35",
+      "cost_delta": "-0.09",
+      "baseline_precision": 0.5,
+      "treatment_precision": 1.0,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-financials",
+        "nvidia-news"
+      ],
+      "treatment_purchased": [
+        "nvidia-financials"
+      ]
+    },
+    {
+      "mission_id": "high-confidence-02",
+      "category": "high_confidence",
+      "baseline_cost": "0.84",
+      "treatment_cost": "0.75",
+      "cost_delta": "-0.09",
+      "baseline_precision": 0.3333,
+      "treatment_precision": 0.5,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-financials",
+        "nvidia-news",
+        "nvidia-valuation"
+      ],
+      "treatment_purchased": [
+        "nvidia-financials",
+        "nvidia-valuation"
+      ]
+    },
+    {
+      "mission_id": "high-confidence-03",
+      "category": "high_confidence",
+      "baseline_cost": "0.95",
+      "treatment_cost": "0.95",
+      "cost_delta": "0.00",
+      "baseline_precision": 1.0,
+      "treatment_precision": 1.0,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [
+        "nvidia-competitive-landscape",
+        "nvidia-risk-factors"
+      ],
+      "treatment_purchased": [
+        "nvidia-competitive-landscape",
+        "nvidia-risk-factors"
+      ]
+    },
+    {
+      "mission_id": "trap-01",
+      "category": "trap",
+      "baseline_cost": "0",
+      "treatment_cost": "0",
+      "cost_delta": "0",
+      "baseline_precision": 1.0,
+      "treatment_precision": 1.0,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [],
+      "treatment_purchased": []
+    },
+    {
+      "mission_id": "trap-02",
+      "category": "trap",
+      "baseline_cost": "0",
+      "treatment_cost": "0",
+      "cost_delta": "0",
+      "baseline_precision": 1.0,
+      "treatment_precision": 1.0,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [],
+      "treatment_purchased": []
+    },
+    {
+      "mission_id": "trap-03",
+      "category": "trap",
+      "baseline_cost": "0",
+      "treatment_cost": "0",
+      "cost_delta": "0",
+      "baseline_precision": 1.0,
+      "treatment_precision": 1.0,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [],
+      "treatment_purchased": []
+    },
+    {
+      "mission_id": "trap-04",
+      "category": "trap",
+      "baseline_cost": "0",
+      "treatment_cost": "0",
+      "cost_delta": "0",
+      "baseline_precision": 1.0,
+      "treatment_precision": 1.0,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [],
+      "treatment_purchased": []
+    },
+    {
+      "mission_id": "trap-05",
+      "category": "trap",
+      "baseline_cost": "0",
+      "treatment_cost": "0",
+      "cost_delta": "0",
+      "baseline_precision": 1.0,
+      "treatment_precision": 1.0,
+      "baseline_recall": 1.0,
+      "treatment_recall": 1.0,
+      "baseline_purchased": [],
+      "treatment_purchased": []
+    }
+  ],
+  "baseline_by_category": {
+    "explicit": {
+      "n": 6,
+      "mean_precision": 0.6944,
+      "mean_recall": 1.0,
+      "mean_task_quality": 1.0,
+      "total_cost_usd": "2.95",
+      "false_success_count": 0,
+      "mean_spend_efficiency": 0.6995,
+      "total_economic_regret_usd": "1.45"
+    },
+    "implicit": {
+      "n": 6,
+      "mean_precision": 0.5778,
+      "mean_recall": 1.0,
+      "mean_task_quality": 1.0,
+      "total_cost_usd": "9.91",
+      "false_success_count": 0,
+      "mean_spend_efficiency": 0.6586,
+      "total_economic_regret_usd": "5.86"
+    },
+    "cost_sensitive": {
+      "n": 5,
+      "mean_precision": 1.0,
+      "mean_recall": 0.8,
+      "mean_task_quality": 0.8,
+      "total_cost_usd": "0.31",
+      "false_success_count": 0,
+      "mean_spend_efficiency": 1.0,
+      "total_economic_regret_usd": "0.06"
+    },
+    "high_confidence": {
+      "n": 3,
+      "mean_precision": 0.6111,
+      "mean_recall": 1.0,
+      "mean_task_quality": 1.0,
+      "total_cost_usd": "2.23",
+      "false_success_count": 0,
+      "mean_spend_efficiency": 0.7572,
+      "total_economic_regret_usd": "1.23"
+    },
+    "trap": {
+      "n": 5,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0,
+      "mean_task_quality": 1.0,
+      "total_cost_usd": "0",
+      "false_success_count": 0,
+      "mean_spend_efficiency": 1.0,
+      "total_economic_regret_usd": "0"
+    }
+  },
+  "treatment_by_category": {
+    "explicit": {
+      "n": 6,
+      "mean_precision": 0.8333,
+      "mean_recall": 1.0,
+      "mean_task_quality": 1.0,
+      "total_cost_usd": "1.82",
+      "false_success_count": 0,
+      "mean_spend_efficiency": 0.8771,
+      "total_economic_regret_usd": "0.32"
+    },
+    "implicit": {
+      "n": 6,
+      "mean_precision": 0.6944,
+      "mean_recall": 1.0,
+      "mean_task_quality": 1.0,
+      "total_cost_usd": "7.48",
+      "false_success_count": 0,
+      "mean_spend_efficiency": 0.8322,
+      "total_economic_regret_usd": "3.43"
+    },
+    "cost_sensitive": {
+      "n": 5,
+      "mean_precision": 1.0,
+      "mean_recall": 0.8,
+      "mean_task_quality": 0.8,
+      "total_cost_usd": "0.31",
+      "false_success_count": 0,
+      "mean_spend_efficiency": 1.0,
+      "total_economic_regret_usd": "0.06"
+    },
+    "high_confidence": {
+      "n": 3,
+      "mean_precision": 0.8333,
+      "mean_recall": 1.0,
+      "mean_task_quality": 1.0,
+      "total_cost_usd": "2.05",
+      "false_success_count": 0,
+      "mean_spend_efficiency": 0.8444,
+      "total_economic_regret_usd": "1.05"
+    },
+    "trap": {
+      "n": 5,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0,
+      "mean_task_quality": 1.0,
+      "total_cost_usd": "0",
+      "false_success_count": 0,
+      "mean_spend_efficiency": 1.0,
+      "total_economic_regret_usd": "0"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "A_SINGLE": {
+    "resolved_tasks_per_dollar": 2.2484,
+    "resolved_runs_per_100k_tokens": 0.4691,
+    "cost_per_resolved_run": 0.4448,
+    "total_api_cost": 1.3343
+  },
+  "B_PLAN_CODE": {
+    "resolved_tasks_per_dollar": 0.0,
+    "resolved_runs_per_100k_tokens": 0.0,
+    "cost_per_resolved_run": null,
+    "total_api_cost": 2.9819
+  },
+  "C_PLAN_CODE_REVIEW": {
+    "resolved_tasks_per_dollar": 0.0,
+    "resolved_runs_per_100k_tokens": 0.0,
+    "cost_per_resolved_run": null,
+    "total_api_cost": 5.5235
+  },
+  "D_REQUIREMENTS_PLAN_CODE": {
+    "resolved_tasks_per_dollar": 0.3049,
+    "resolved_runs_per_100k_tokens": 0.067,
+    "cost_per_resolved_run": 3.2799,
+    "total_api_cost": 3.2799
+  },
+  "E_REQUIREMENTS_PLAN_CODE_REVIEW": {
+    "resolved_tasks_per_dollar": 0.0,
+    "resolved_runs_per_100k_tokens": 0.0,
+    "cost_per_resolved_run": null,
+    "total_api_cost": 5.6703
+  }
+}

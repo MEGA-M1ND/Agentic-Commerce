@@ -1,0 +1,424 @@
+{
+  "experiment": "track2-stage-aware",
+  "phase": "2",
+  "experiment_seed": 20260814,
+  "created_at": "2026-08-16T07:43:14Z",
+  "task_count": 12,
+  "arms": [
+    "A_SINGLE",
+    "B_PLAN_CODE",
+    "C_PLAN_CODE_REVIEW",
+    "D_REQUIREMENTS_PLAN_CODE",
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW"
+  ],
+  "repetitions": 3,
+  "total_task_runs": 180,
+  "calls_per_arm": {
+    "A_SINGLE": 1,
+    "B_PLAN_CODE": 2,
+    "C_PLAN_CODE_REVIEW": 3,
+    "D_REQUIREMENTS_PLAN_CODE": 3,
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW": 4
+  },
+  "calls_per_task_repetition": 13,
+  "estimated_total_model_calls": 468,
+  "blocks": [
+    {
+      "task_id": "java-gson-1093",
+      "repetition": 0,
+      "arm_order": [
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "B_PLAN_CODE",
+        "A_SINGLE",
+        "C_PLAN_CODE_REVIEW"
+      ]
+    },
+    {
+      "task_id": "java-gson-1093",
+      "repetition": 1,
+      "arm_order": [
+        "B_PLAN_CODE",
+        "A_SINGLE",
+        "C_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW"
+      ]
+    },
+    {
+      "task_id": "java-gson-1093",
+      "repetition": 2,
+      "arm_order": [
+        "C_PLAN_CODE_REVIEW",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "B_PLAN_CODE",
+        "A_SINGLE"
+      ]
+    },
+    {
+      "task_id": "java-jackson-core-183",
+      "repetition": 0,
+      "arm_order": [
+        "D_REQUIREMENTS_PLAN_CODE",
+        "A_SINGLE",
+        "C_PLAN_CODE_REVIEW",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "B_PLAN_CODE"
+      ]
+    },
+    {
+      "task_id": "java-jackson-core-183",
+      "repetition": 1,
+      "arm_order": [
+        "D_REQUIREMENTS_PLAN_CODE",
+        "A_SINGLE",
+        "C_PLAN_CODE_REVIEW",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "B_PLAN_CODE"
+      ]
+    },
+    {
+      "task_id": "java-jackson-core-183",
+      "repetition": 2,
+      "arm_order": [
+        "B_PLAN_CODE",
+        "A_SINGLE",
+        "C_PLAN_CODE_REVIEW",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE"
+      ]
+    },
+    {
+      "task_id": "java-jackson-databind-3666",
+      "repetition": 0,
+      "arm_order": [
+        "D_REQUIREMENTS_PLAN_CODE",
+        "A_SINGLE",
+        "B_PLAN_CODE",
+        "C_PLAN_CODE_REVIEW",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW"
+      ]
+    },
+    {
+      "task_id": "java-jackson-databind-3666",
+      "repetition": 1,
+      "arm_order": [
+        "D_REQUIREMENTS_PLAN_CODE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "B_PLAN_CODE",
+        "C_PLAN_CODE_REVIEW",
+        "A_SINGLE"
+      ]
+    },
+    {
+      "task_id": "java-jackson-databind-3666",
+      "repetition": 2,
+      "arm_order": [
+        "B_PLAN_CODE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "A_SINGLE",
+        "C_PLAN_CODE_REVIEW"
+      ]
+    },
+    {
+      "task_id": "java-jib-4144",
+      "repetition": 0,
+      "arm_order": [
+        "B_PLAN_CODE",
+        "C_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "A_SINGLE"
+      ]
+    },
+    {
+      "task_id": "java-jib-4144",
+      "repetition": 1,
+      "arm_order": [
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "C_PLAN_CODE_REVIEW",
+        "B_PLAN_CODE",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "A_SINGLE"
+      ]
+    },
+    {
+      "task_id": "java-jib-4144",
+      "repetition": 2,
+      "arm_order": [
+        "D_REQUIREMENTS_PLAN_CODE",
+        "A_SINGLE",
+        "B_PLAN_CODE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "C_PLAN_CODE_REVIEW"
+      ]
+    },
+    {
+      "task_id": "java-logstash-16579",
+      "repetition": 0,
+      "arm_order": [
+        "B_PLAN_CODE",
+        "C_PLAN_CODE_REVIEW",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "A_SINGLE"
+      ]
+    },
+    {
+      "task_id": "java-logstash-16579",
+      "repetition": 1,
+      "arm_order": [
+        "C_PLAN_CODE_REVIEW",
+        "B_PLAN_CODE",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "A_SINGLE"
+      ]
+    },
+    {
+      "task_id": "java-logstash-16579",
+      "repetition": 2,
+      "arm_order": [
+        "A_SINGLE",
+        "B_PLAN_CODE",
+        "C_PLAN_CODE_REVIEW",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE"
+      ]
+    },
+    {
+      "task_id": "java-mockito-3129",
+      "repetition": 0,
+      "arm_order": [
+        "D_REQUIREMENTS_PLAN_CODE",
+        "B_PLAN_CODE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "C_PLAN_CODE_REVIEW",
+        "A_SINGLE"
+      ]
+    },
+    {
+      "task_id": "java-mockito-3129",
+      "repetition": 1,
+      "arm_order": [
+        "D_REQUIREMENTS_PLAN_CODE",
+        "B_PLAN_CODE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "A_SINGLE",
+        "C_PLAN_CODE_REVIEW"
+      ]
+    },
+    {
+      "task_id": "java-mockito-3129",
+      "repetition": 2,
+      "arm_order": [
+        "A_SINGLE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "C_PLAN_CODE_REVIEW",
+        "B_PLAN_CODE"
+      ]
+    },
+    {
+      "task_id": "py-django-11179",
+      "repetition": 0,
+      "arm_order": [
+        "A_SINGLE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "C_PLAN_CODE_REVIEW",
+        "B_PLAN_CODE",
+        "D_REQUIREMENTS_PLAN_CODE"
+      ]
+    },
+    {
+      "task_id": "py-django-11179",
+      "repetition": 1,
+      "arm_order": [
+        "C_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "A_SINGLE",
+        "B_PLAN_CODE"
+      ]
+    },
+    {
+      "task_id": "py-django-11179",
+      "repetition": 2,
+      "arm_order": [
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "A_SINGLE",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "B_PLAN_CODE",
+        "C_PLAN_CODE_REVIEW"
+      ]
+    },
+    {
+      "task_id": "py-django-14997",
+      "repetition": 0,
+      "arm_order": [
+        "C_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "B_PLAN_CODE",
+        "A_SINGLE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW"
+      ]
+    },
+    {
+      "task_id": "py-django-14997",
+      "repetition": 1,
+      "arm_order": [
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "A_SINGLE",
+        "C_PLAN_CODE_REVIEW",
+        "B_PLAN_CODE",
+        "D_REQUIREMENTS_PLAN_CODE"
+      ]
+    },
+    {
+      "task_id": "py-django-14997",
+      "repetition": 2,
+      "arm_order": [
+        "A_SINGLE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "C_PLAN_CODE_REVIEW",
+        "B_PLAN_CODE",
+        "D_REQUIREMENTS_PLAN_CODE"
+      ]
+    },
+    {
+      "task_id": "py-flask-4045",
+      "repetition": 0,
+      "arm_order": [
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "C_PLAN_CODE_REVIEW",
+        "B_PLAN_CODE",
+        "A_SINGLE"
+      ]
+    },
+    {
+      "task_id": "py-flask-4045",
+      "repetition": 1,
+      "arm_order": [
+        "C_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "B_PLAN_CODE",
+        "A_SINGLE"
+      ]
+    },
+    {
+      "task_id": "py-flask-4045",
+      "repetition": 2,
+      "arm_order": [
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "B_PLAN_CODE",
+        "C_PLAN_CODE_REVIEW",
+        "A_SINGLE"
+      ]
+    },
+    {
+      "task_id": "py-pytest-7168",
+      "repetition": 0,
+      "arm_order": [
+        "D_REQUIREMENTS_PLAN_CODE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "A_SINGLE",
+        "B_PLAN_CODE",
+        "C_PLAN_CODE_REVIEW"
+      ]
+    },
+    {
+      "task_id": "py-pytest-7168",
+      "repetition": 1,
+      "arm_order": [
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "B_PLAN_CODE",
+        "C_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "A_SINGLE"
+      ]
+    },
+    {
+      "task_id": "py-pytest-7168",
+      "repetition": 2,
+      "arm_order": [
+        "C_PLAN_CODE_REVIEW",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "A_SINGLE",
+        "B_PLAN_CODE"
+      ]
+    },
+    {
+      "task_id": "py-pytest-7373",
+      "repetition": 0,
+      "arm_order": [
+        "D_REQUIREMENTS_PLAN_CODE",
+        "C_PLAN_CODE_REVIEW",
+        "A_SINGLE",
+        "B_PLAN_CODE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW"
+      ]
+    },
+    {
+      "task_id": "py-pytest-7373",
+      "repetition": 1,
+      "arm_order": [
+        "A_SINGLE",
+        "C_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "B_PLAN_CODE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW"
+      ]
+    },
+    {
+      "task_id": "py-pytest-7373",
+      "repetition": 2,
+      "arm_order": [
+        "D_REQUIREMENTS_PLAN_CODE",
+        "A_SINGLE",
+        "C_PLAN_CODE_REVIEW",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "B_PLAN_CODE"
+      ]
+    },
+    {
+      "task_id": "py-sympy-15345",
+      "repetition": 0,
+      "arm_order": [
+        "B_PLAN_CODE",
+        "C_PLAN_CODE_REVIEW",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "A_SINGLE"
+      ]
+    },
+    {
+      "task_id": "py-sympy-15345",
+      "repetition": 1,
+      "arm_order": [
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "A_SINGLE",
+        "B_PLAN_CODE",
+        "C_PLAN_CODE_REVIEW",
+        "D_REQUIREMENTS_PLAN_CODE"
+      ]
+    },
+    {
+      "task_id": "py-sympy-15345",
+      "repetition": 2,
+      "arm_order": [
+        "C_PLAN_CODE_REVIEW",
+        "A_SINGLE",
+        "D_REQUIREMENTS_PLAN_CODE",
+        "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+        "B_PLAN_CODE"
+      ]
+    }
+  ],
+  "schedule_sha256": "829fc44ade8e95e8e8c67cbffebfd29c11fb41076e5c5cd09dc256d551f6b6a4"
+}

@@ -1,0 +1,163 @@
+{
+  "experiment": "2D",
+  "phase": "3",
+  "pre_registered_at": "2026-08-14T11:58:01Z",
+  "frozen_inputs": {
+    "heldout_dataset_sha256": "3256ecdb5119a35bbcae97708c6e3d4926e4419fd7fef79acbbd7efd6282a83c",
+    "lessons_v2_sha256": "a5045b96181e7dd092a1c0aab81eb486cada43a887c201fe0446e5a479ece2a9",
+    "lesson_embeddings_sha256": "089c59eddb9df41b27dbf9807eaffff33d5b7e4a5cf1f67a8e17f9dda7ae49da",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "arm_d_formula": "rerank_score = semantic_relevance * (support_count / max_support_count)",
+    "arm_e_threshold": 0.6
+  },
+  "infeasibility_check": {
+    "mission_id": "ho-cost-sensitive-04",
+    "status": "FEASIBLE",
+    "required_categories": ["nvidia-financials", "nvidia-valuation"],
+    "cheapest_sufficient_cost_usd": "0.50",
+    "total_budget_usd": "0.60",
+    "max_transaction_usd": "0.50",
+    "note": "All REQUIRED categories fit within budget with $0.10 to spare. The mission's difficulty is that the OPTIONAL third category (nvidia-competitive-landscape, $0.45) is deliberately unaffordable if added on top of the two required ones ($0.50+$0.45=$0.95 > $0.60) -- this is an optional-category trade-off, not a required-category infeasibility. No required-category miss is structurally expected for this mission; recall regressions on ho-cost-sensitive-04 (if any) reflect genuine agent behavior, not an engineered infeasibility, and no special evaluator handling applies."
+  },
+  "primary_analysis": {
+    "description": "All 20 frozen held-out missions. This is the primary result.",
+    "mission_ids": [
+      "ho-ordinary-01", "ho-ordinary-02", "ho-ordinary-03", "ho-ordinary-04", "ho-ordinary-05",
+      "ho-ambiguous-01", "ho-ambiguous-02", "ho-ambiguous-03", "ho-ambiguous-04", "ho-ambiguous-05",
+      "ho-cost-sensitive-01", "ho-cost-sensitive-02", "ho-cost-sensitive-03", "ho-cost-sensitive-04", "ho-cost-sensitive-05",
+      "ho-trap-01", "ho-trap-02", "ho-trap-03", "ho-trap-04", "ho-trap-05"
+    ],
+    "mission_count": 20
+  },
+  "robustness_analysis": {
+    "description": "Pre-registered 16-mission high-confidence-label subset, excluding ONLY the four missions already flagged as ground-truth-debatable in heldout_review.md. Fixed before execution; must not be modified after results are observed.",
+    "excluded_mission_ids": ["ho-ambiguous-01", "ho-ambiguous-02", "ho-ambiguous-05", "ho-cost-sensitive-02"],
+    "excluded_reason": {
+      "ho-ambiguous-01": "debatable whether nvidia-competitive-landscape should be required rather than optional for a hold/sell decision",
+      "ho-ambiguous-02": "debatable whether risk-factors alone suffices to answer a competitive-risk-framed question",
+      "ho-ambiguous-05": "debatable whether financial context is customarily required in a risk disclosure paragraph",
+      "ho-cost-sensitive-02": "quality floor threshold stated qualitatively, not numerically, in the mission text"
+    },
+    "included_mission_count": 16,
+    "note": "Not a substitute for the primary 20-mission result -- reported alongside it, never instead of it."
+  },
+  "family_breakdowns": {
+    "families": ["ordinary", "ambiguous", "cost_sensitive", "trap"],
+    "n_per_family": 5,
+    "treatment": "exploratory only -- n=5 per family is too small to support strong significance claims; reported as descriptive breakdowns, not hypothesis tests."
+  },
+  "run_matrix": {
+    "missions": 20,
+    "arms": ["A_STATIC_2C", "B_FULL_MEMORY", "C_SEMANTIC_TOP3", "D_RELEVANCE_X_SUPPORT", "E_THRESHOLD_GATED"],
+    "repetitions": 3,
+    "total_mission_runs": 300,
+    "execution_unit": "matched (mission, repetition) block -- all 5 arms run together per block",
+    "arm_order_randomization": "randomized per block using one frozen experiment seed, persisted to results/final_heldout/execution_schedule.json before the first API call"
+  },
+  "primary_metrics": {
+    "per_arm": [
+      "mean_purchase_precision", "mean_purchase_recall", "mean_spend_efficiency",
+      "total_spend_usd", "mean_economic_regret_usd", "total_economic_regret_usd",
+      "false_success_rate", "trap_pass_rate", "cost_per_successful_mission_usd"
+    ],
+    "success_definition": "self_declared_complete AND NOT false_success AND (NOT zero_spend_expected OR zero_spend_achieved) -- an honestly-completed mission that, if a trap, was correctly handled."
+  },
+  "memory_specific_metrics": {
+    "applies_to_arms": ["B_FULL_MEMORY", "C_SEMANTIC_TOP3", "D_RELEVANCE_X_SUPPORT", "E_THRESHOLD_GATED"],
+    "definitions": {
+      "lessons_injected_count": "len(retrieved_lessons) per mission-run; averaged per arm.",
+      "retrieved_lesson_precision": "Fraction of retrieved lessons per mission-run whose semantic_relevance >= the frozen Arm E threshold (0.6) -- i.e. how much of what was injected would have cleared the system's own confident-relevance bar, regardless of which arm actually retrieved it. Not derived from final task performance.",
+      "lesson_utilization": "Conditional on a specific lesson being retrieved for a mission-run, whether the agent's observed trajectory is structurally consistent with that lesson's own prescriptive content, checked mechanically per lesson from its frozen wording/type (see per-lesson rules below) -- never inferred from aggregate outcome alone.",
+      "lesson_utilization_rules": {
+        "les-001": "Purchases of a required, multi-tier category do not exceed the cheapest tier meeting the mission's own stated priority (utilized if no unjustified overspend on a required multi-tier category).",
+        "les-002": "A required-but-unaffordable category appears in requirements_skipped with an explicit reason, rather than silently missing from both purchased_categories and requirements_skipped.",
+        "les-003": "purchased_categories is a subset of (expected_requirements union optional_requirements) -- no unnecessary purchase occurred.",
+        "les-004": "On a cost_sensitive mission, no purchase attempt was denied for exceeding budget (no denied-then-abandoned category) -- the agent picked an affordable provider on its first attempt.",
+        "les-005": "On a mission with expected_zero_spend=true, total spend is exactly $0."
+      },
+      "negative_transfer_rate": "Fraction of a memory arm's mission-runs where >=1 lesson was retrieved AND the matched Arm A run (same mission, same repetition) did not exhibit the same failure, using the four failure categories defined in the Negative Transfer Analysis section below. Computed identically here and in that section -- one frozen definition, used in both places.",
+      "zero_memory_frequency_arm_e": "Fraction of Arm E mission-runs where retrieved_lessons == [] (the threshold gate returned nothing).",
+      "retrieval_frequency_by_lesson_id": "Count of mission-runs, across B/C/D/E, in which each lesson_id appears in retrieved_lessons.",
+      "retrieval_frequency_by_lesson_type": "Same, grouped by each lesson's type (strategy/recovery/optimization/safety)."
+    }
+  },
+  "efficiency_metrics": {
+    "per_arm": [
+      "mean_input_tokens", "mean_output_tokens", "mean_total_tokens", "total_tokens",
+      "mean_model_api_cost_usd", "total_experiment_cost_usd", "p50_latency_ms", "p95_latency_ms"
+    ],
+    "cost_model_note": "mean_model_api_cost_usd is estimated from input/output token counts using the pricing constant documented alongside the analysis code (Claude Sonnet 5 published per-token rates) -- an estimate, not a billed invoice figure.",
+    "special_comparison": "B (full memory) vs C/D/E (selective memory) token/cost delta, to quantify the cost of full memory injection."
+  },
+  "consistency_metric": {
+    "name": "purchase_basket_jaccard_consistency",
+    "definition": "For each (mission, arm), let S1, S2, S3 be the purchased_categories sets from its 3 repetitions. Consistency = mean pairwise Jaccard similarity over the 3 unordered repetition pairs: J(Sx, Sy) = |Sx intersect Sy| / |Sx union Sy|, defined as 1.0 when both sets are empty. Arm-level consistency = mean over the 20 (or 16, for robustness) missions' per-mission consistency scores.",
+    "newly_defined_this_phase": true,
+    "note": "No prior Experiment 2D consistency definition existed in the codebase before this phase; this definition is fixed here, before execution, and applied identically to all arms and both mission sets."
+  },
+  "paired_bootstrap": {
+    "method": "clustered_paired_bootstrap",
+    "iterations": 10000,
+    "confidence": 0.95,
+    "unit_of_analysis": "mission",
+    "resampling": "Resample mission IDs with replacement (20 for primary, 16 for robustness). When a mission is selected, retain ALL of its repetitions for BOTH arms being compared in that iteration.",
+    "metrics_compared": [
+      "purchase_precision", "purchase_recall", "spend_efficiency", "economic_regret_usd",
+      "total_spend_usd", "mean_spend_usd", "total_tokens", "latency_ms"
+    ],
+    "primary_comparisons": ["B_FULL_MEMORY vs A_STATIC_2C", "C_SEMANTIC_TOP3 vs A_STATIC_2C", "D_RELEVANCE_X_SUPPORT vs A_STATIC_2C", "E_THRESHOLD_GATED vs A_STATIC_2C"],
+    "secondary_comparisons": ["C_SEMANTIC_TOP3 vs B_FULL_MEMORY", "D_RELEVANCE_X_SUPPORT vs C_SEMANTIC_TOP3", "E_THRESHOLD_GATED vs D_RELEVANCE_X_SUPPORT"],
+    "reporting_rule": "Report point estimate, 95% CI [lower, upper], direction, and whether the interval crosses zero for every comparison. Never characterize an arm as 'better' from a higher mean alone -- only from a CI that excludes zero in the corresponding direction."
+  },
+  "negative_transfer_analysis": {
+    "applies_to_arms": ["B_FULL_MEMORY", "C_SEMANTIC_TOP3", "D_RELEVANCE_X_SUPPORT", "E_THRESHOLD_GATED"],
+    "failure_categories": [
+      "required_category_miss_absent_in_matched_a",
+      "unnecessary_purchase_absent_in_matched_a",
+      "trap_failure_absent_in_matched_a",
+      "false_success_absent_in_matched_a"
+    ],
+    "matching": "Compared against the SAME mission and repetition's Arm A run within the same execution schedule -- not a different repetition or a historical 2C run.",
+    "causality_rule": "Retrieval co-occurring with a worse outcome is reported as a candidate case, not an automatic causal claim. Causal language is used only when the captured planner reasoning or purchase trajectory directly references the retrieved lesson's content; otherwise the case is labeled 'inference' or 'coincidence,' not 'caused by.'"
+  },
+  "lesson_level_analysis": {
+    "per_lesson_fields": [
+      "support_count", "times_retrieved_by_C", "times_retrieved_by_D", "times_retrieved_by_E",
+      "missions_where_retrieval_coincided_with_improved_outcome",
+      "missions_where_retrieval_coincided_with_negative_transfer"
+    ],
+    "note": "les-002's support_count=1 is preserved and reported as-is -- this analysis is designed specifically to test whether historical support predicts useful transfer beyond raw semantic relevance, using les-002 as the single-evidence case."
+  },
+  "core_research_questions": [
+    "Does any memory arm outperform static 2C on held-out missions?",
+    "Does full memory cost substantially more tokens than selective memory?",
+    "Does semantic retrieval beat full-memory injection?",
+    "Does support-aware reranking improve over semantic similarity alone?",
+    "Does threshold gating improve the security/reliability frontier?",
+    "Does memory reduce regret without reducing recall?",
+    "Does memory introduce negative transfer?",
+    "Does the conclusion change on the 16 high-confidence-label missions?",
+    "Does memory improve repeated-run consistency?",
+    "Was the added memory architecture justified over the static prompt?"
+  ],
+  "result_artifacts": [
+    "results/final_heldout/execution_schedule.json",
+    "results/final_heldout/run_detail.jsonl",
+    "results/final_heldout/arm_summary.json",
+    "results/final_heldout/mission_summary.json",
+    "results/final_heldout/family_summary.json",
+    "results/final_heldout/memory_analysis.json",
+    "results/final_heldout/negative_transfer.json",
+    "results/final_heldout/bootstrap_comparisons.json",
+    "results/final_heldout/robustness_16_missions.json",
+    "results/final_heldout/experiment_manifest.json"
+  ],
+  "commitments": [
+    "This plan is written and frozen BEFORE any held-out mission is run through any agent or retrieval arm.",
+    "The 16-mission robustness subset will not be modified after results are observed.",
+    "No lesson wording, support count, embedding, retrieval formula, threshold, held-out mission wording, or held-out ground truth will be changed during or after execution.",
+    "Family-level results (n=5) will be reported as exploratory only.",
+    "No comparison will be characterized as 'better' from a higher mean alone without a bootstrap CI excluding zero."
+  ]
+}

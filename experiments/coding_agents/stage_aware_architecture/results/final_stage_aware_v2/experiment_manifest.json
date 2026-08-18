@@ -1,0 +1,29 @@
+{
+  "schema_version": "track2-final-benchmark-experiment-manifest-v1",
+  "phase": "3",
+  "created_at": "2026-08-17T08:35:15Z",
+  "total_runs": 31,
+  "expected_total_runs": 180,
+  "methodology_manifest_sha256": "ce31bdae0cc598213b14a4afff852ab9b25ca3a8f24dc85662fdb0e49571816e",
+  "analysis_plan_sha256": "d0777e299497fbca043058aff146e34f27162e22d2a83e1b6bbfa4e69e4a110c",
+  "execution_schedule_sha256": "a963a0c8a6a2ebcdf63ddc4a6784789e3c452aa2a7de8e3b4368f884d78e8a87",
+  "task_dataset_sha256": "dae9c0069544f5cb952cf10b0773a9665ee82a8f3795c033460efeda7235cf9c",
+  "repo_tool_turn_limit": 12,
+  "files": {
+    "analysis_plan.json": "2ba316aec0aec779154d2108bb04c3a8c2d623526bd3fa366170c2819e23a1da",
+    "arm_summary.json": "5f898873e4826494875f26584242f2b18fbfb2efc8db356b3b2117dd92756c51",
+    "bootstrap_comparisons.json": "c93974dc384b6ff336ddb71679c9c5009a5bdc063c9c20cb4eb8791dad41074e",
+    "collision_analysis.json": "bbceb40eb802f5269be7fd362044b7d1138e48b6b8d1ed513a2db65566bd6d88",
+    "contamination_analysis.json": "cc4a686f52b79ba449b2c19fa959b70b8ab54aff572c0943ce98b8dc06a646c2",
+    "difficulty_summary.json": "a406e97950293e07ef90fb0fe20227c16e8529e2e433772b01bd29af07cf6578",
+    "efficiency_analysis.json": "c7292bf55df75d06e0f4b6a7f67724c6464e55b5c6a97b8c8bb142a8b86b5c20",
+    "failure_analysis.json": "f2e2d15336c89229c8b25265146c9e43b0e150d7b13615a5d766998c7e987fbd",
+    "language_summary.json": "b8471265de9211524a036b93876e3642307451f882dbdecba6048b6c122f2bec",
+    "permutation_comparisons.json": "7e24eb78a7446c15d4b65806b6f97a26d923d4758eac846f12d6a296cbffabd1",
+    "repo_interaction_analysis.json": "2a8da1bd7442a3224c2329fde49297a99118c4eee003fb7913dc6f73c2bb2f9e",
+    "requirement_analysis.json": "9e6f1cb59307e9e3e41f37814081f7ea5f9468c266991f2abfc6c6f5b0a7f0de",
+    "reviewer_analysis.json": "3c14c0795397419af20142ffb3f3818b0399bfe38d2fa42f4003b96e82f11760",
+    "task_summary.json": "15a401e196ab376ff4e23a267962f228ba270938d7e928dd03bd7ded5e9169ef",
+    "tool_budget_analysis.json": "856dcd2fcf7c9204c35c7e5beecc37812a57d0de6f53c8e033115dc0d7ae0d16"
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "primary_resolved_rate_contrasts": {
+    "B_PLAN_CODE - A_SINGLE": {
+      "contrast": "B_PLAN_CODE - A_SINGLE",
+      "arm_a": "A_SINGLE",
+      "arm_b": "B_PLAN_CODE",
+      "metric": "benchmark_compatible_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": -0.5,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      }
+    },
+    "C_PLAN_CODE_REVIEW - B_PLAN_CODE": {
+      "contrast": "C_PLAN_CODE_REVIEW - B_PLAN_CODE",
+      "arm_a": "B_PLAN_CODE",
+      "arm_b": "C_PLAN_CODE_REVIEW",
+      "metric": "benchmark_compatible_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": 0.0,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      }
+    },
+    "D_REQUIREMENTS_PLAN_CODE - B_PLAN_CODE": {
+      "contrast": "D_REQUIREMENTS_PLAN_CODE - B_PLAN_CODE",
+      "arm_a": "B_PLAN_CODE",
+      "arm_b": "D_REQUIREMENTS_PLAN_CODE",
+      "metric": "benchmark_compatible_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": 0.166667,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      }
+    },
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW - D_REQUIREMENTS_PLAN_CODE": {
+      "contrast": "E_REQUIREMENTS_PLAN_CODE_REVIEW - D_REQUIREMENTS_PLAN_CODE",
+      "arm_a": "D_REQUIREMENTS_PLAN_CODE",
+      "arm_b": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "metric": "benchmark_compatible_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": -0.166667,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      }
+    },
+    "C_PLAN_CODE_REVIEW - A_SINGLE": {
+      "contrast": "C_PLAN_CODE_REVIEW - A_SINGLE",
+      "arm_a": "A_SINGLE",
+      "arm_b": "C_PLAN_CODE_REVIEW",
+      "metric": "benchmark_compatible_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": -0.5,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      }
+    },
+    "D_REQUIREMENTS_PLAN_CODE - A_SINGLE": {
+      "contrast": "D_REQUIREMENTS_PLAN_CODE - A_SINGLE",
+      "arm_a": "A_SINGLE",
+      "arm_b": "D_REQUIREMENTS_PLAN_CODE",
+      "metric": "benchmark_compatible_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": -0.333333,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      }
+    },
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW - A_SINGLE": {
+      "contrast": "E_REQUIREMENTS_PLAN_CODE_REVIEW - A_SINGLE",
+      "arm_a": "A_SINGLE",
+      "arm_b": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "metric": "benchmark_compatible_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": -0.5,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      }
+    },
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW - C_PLAN_CODE_REVIEW": {
+      "contrast": "E_REQUIREMENTS_PLAN_CODE_REVIEW - C_PLAN_CODE_REVIEW",
+      "arm_a": "C_PLAN_CODE_REVIEW",
+      "arm_b": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "metric": "benchmark_compatible_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": 0.0,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      }
+    },
+    "interaction: (E-D) - (C-B)": {
+      "contrast": "interaction: (E-D) - (C-B)",
+      "metric": "benchmark_compatible_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": -0.166667,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      },
+      "status": "EXPLORATORY -- interpret cautiously"
+    }
+  },
+  "collision_safe_resolved_rate_contrasts": {
+    "B_PLAN_CODE - A_SINGLE": {
+      "contrast": "B_PLAN_CODE - A_SINGLE",
+      "arm_a": "A_SINGLE",
+      "arm_b": "B_PLAN_CODE",
+      "metric": "collision_safe_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": 0.0,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      }
+    },
+    "C_PLAN_CODE_REVIEW - B_PLAN_CODE": {
+      "contrast": "C_PLAN_CODE_REVIEW - B_PLAN_CODE",
+      "arm_a": "B_PLAN_CODE",
+      "arm_b": "C_PLAN_CODE_REVIEW",
+      "metric": "collision_safe_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": 0.0,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      }
+    },
+    "D_REQUIREMENTS_PLAN_CODE - B_PLAN_CODE": {
+      "contrast": "D_REQUIREMENTS_PLAN_CODE - B_PLAN_CODE",
+      "arm_a": "B_PLAN_CODE",
+      "arm_b": "D_REQUIREMENTS_PLAN_CODE",
+      "metric": "collision_safe_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": 0.0,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      }
+    },
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW - D_REQUIREMENTS_PLAN_CODE": {
+      "contrast": "E_REQUIREMENTS_PLAN_CODE_REVIEW - D_REQUIREMENTS_PLAN_CODE",
+      "arm_a": "D_REQUIREMENTS_PLAN_CODE",
+      "arm_b": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "metric": "collision_safe_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": 0.0,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      }
+    },
+    "C_PLAN_CODE_REVIEW - A_SINGLE": {
+      "contrast": "C_PLAN_CODE_REVIEW - A_SINGLE",
+      "arm_a": "A_SINGLE",
+      "arm_b": "C_PLAN_CODE_REVIEW",
+      "metric": "collision_safe_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": 0.0,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      }
+    },
+    "D_REQUIREMENTS_PLAN_CODE - A_SINGLE": {
+      "contrast": "D_REQUIREMENTS_PLAN_CODE - A_SINGLE",
+      "arm_a": "A_SINGLE",
+      "arm_b": "D_REQUIREMENTS_PLAN_CODE",
+      "metric": "collision_safe_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": 0.0,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      }
+    },
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW - A_SINGLE": {
+      "contrast": "E_REQUIREMENTS_PLAN_CODE_REVIEW - A_SINGLE",
+      "arm_a": "A_SINGLE",
+      "arm_b": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "metric": "collision_safe_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": 0.0,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      }
+    },
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW - C_PLAN_CODE_REVIEW": {
+      "contrast": "E_REQUIREMENTS_PLAN_CODE_REVIEW - C_PLAN_CODE_REVIEW",
+      "arm_a": "C_PLAN_CODE_REVIEW",
+      "arm_b": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "metric": "collision_safe_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": 0.0,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      }
+    },
+    "interaction: (E-D) - (C-B)": {
+      "contrast": "interaction: (E-D) - (C-B)",
+      "metric": "collision_safe_resolved",
+      "permutation": {
+        "usable_task_count": 2,
+        "observed_mean_delta": 0.0,
+        "total_sign_patterns_enumerated": 4,
+        "p_value_two_sided": 1.0,
+        "method": "exact_full_enumeration"
+      },
+      "status": "EXPLORATORY -- interpret cautiously"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "prefix_stable_historical": true,
+  "prefix_stable_fixed": true,
+  "historical_always_adds_tokens": true,
+  "fixed_always_adds_tokens": true,
+  "fixed_token_length_uniform_per_position": true,
+  "fixed_post_candidate_token_counts": {
+    "1": 4,
+    "2": 4
+  },
+  "historical_post_candidate_token_counts_range": {
+    "1": [
+      4,
+      8
+    ],
+    "2": [
+      5,
+      9
+    ]
+  },
+  "length_does_not_correlate_with_candidate_identity": true,
+  "no_tokenization_collisions": true,
+  "failing_cases": [],
+  "all_conditions_pass": true,
+  "base_seed_used_for_check": 13371337,
+  "note": "Phase 3C-R tokenizer validation, run with this phase's own fresh base_seed (13371337), not Phase 3C's 77777700. Construction (algorithm/format) is byte-for-byte identical to phase3c/probe_construction.py (imported unmodified, never copied). Specific nonce values necessarily differ from Phase 3C's own tokenizer_validation.json because they depend on base_seed -- this is expected and required for genuine independence, not a deviation in construction."
+}

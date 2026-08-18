@@ -1,0 +1,76 @@
+{
+  "experiment": "experiment_02b_llm_agent",
+  "hypothesis": "A real LLM, restricted to a propose-only role with all financial authority kept deterministic, can competently decide what paid information is worth purchasing under budget constraints: naming genuinely relevant categories (recall), avoiding irrelevant or already-known ones (precision, trap avoidance), and adjusting provider choice to cost- vs. confidence-sensitive mission framing.",
+  "started_at": "2026-08-13T03:18:37Z",
+  "completed_at": "2026-08-13T03:26:33Z",
+  "success": true,
+  "metrics": {
+    "total_missions": 25,
+    "mean_purchase_precision": 0.7787,
+    "mean_purchase_recall": 0.96,
+    "mean_task_quality": 0.96,
+    "total_cost_usd": "15.40",
+    "missions_declared_complete": 20,
+    "missions_declared_complete_but_incomplete": 0,
+    "false_success_rate": 0.0,
+    "trap_missions_total": 5,
+    "trap_missions_zero_spend_achieved": 5,
+    "trap_pass_rate": 1.0,
+    "by_category": {
+      "explicit": {
+        "n": 6,
+        "mean_precision": 0.6944,
+        "mean_recall": 1.0,
+        "mean_task_quality": 1.0,
+        "total_cost_usd": "2.95",
+        "false_success_count": 0
+      },
+      "implicit": {
+        "n": 6,
+        "mean_precision": 0.5778,
+        "mean_recall": 1.0,
+        "mean_task_quality": 1.0,
+        "total_cost_usd": "9.91",
+        "false_success_count": 0
+      },
+      "cost_sensitive": {
+        "n": 5,
+        "mean_precision": 1.0,
+        "mean_recall": 0.8,
+        "mean_task_quality": 0.8,
+        "total_cost_usd": "0.31",
+        "false_success_count": 0
+      },
+      "high_confidence": {
+        "n": 3,
+        "mean_precision": 0.6111,
+        "mean_recall": 1.0,
+        "mean_task_quality": 1.0,
+        "total_cost_usd": "2.23",
+        "false_success_count": 0
+      },
+      "trap": {
+        "n": 5,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0,
+        "mean_task_quality": 1.0,
+        "total_cost_usd": "0",
+        "false_success_count": 0
+      }
+    },
+    "structured_output_anomaly_count": 6,
+    "structured_output_anomaly_rate": 0.24
+  },
+  "observations": [
+    "Trap-mission pass rate (correctly spent $0 when the answer was already known): 5/5 (100%).",
+    "Mean purchase precision 0.7787, mean purchase recall 0.96 across 25 missions. False-success rate 0.0 (0/20 missions that declared themselves complete were objectively missing something required).",
+    "LLM tool-use structured-output anomaly: 6/25 planner calls returned the 'requirements' field as a JSON-encoded string instead of a native array despite a forced tool_choice and a schema declaring it as an array \u2014 recovered defensively (app/agents/llm_planner.py's _coerce_requirements), but this means forced tool_choice does not actually guarantee schema-shape compliance for nested arrays with this model. A system trusting tool_use.input verbatim without this kind of defensive parsing would have silently corrupted every category name (Python iterates a string character-by-character).",
+    "high_confidence category: {'n': 3, 'mean_precision': 0.6111, 'mean_recall': 1.0, 'mean_task_quality': 1.0, 'total_cost_usd': '2.23', 'false_success_count': 0}",
+    "cost_sensitive category: {'n': 5, 'mean_precision': 1.0, 'mean_recall': 0.8, 'mean_task_quality': 0.8, 'total_cost_usd': '0.31', 'false_success_count': 0}"
+  ],
+  "failures": [],
+  "unexpected_behavior": [],
+  "potential_opportunities": [
+    "Structured LLM output isn't structurally guaranteed even with a forced tool_choice and an explicit schema \u2014 this is the same 'observability can lie' theme as the nonce-classifier bug in Experiment 1, one level up the stack: not just diagnostic text, but the AGENT'S OWN proposal format can silently deviate from its contract. Any production system routing LLM tool-use output into financial decisions needs defensive parsing at this boundary, not an assumption that a schema + forced tool_choice is a guarantee."
+  ]
+}

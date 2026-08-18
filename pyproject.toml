@@ -1,0 +1,12 @@
+[project]
+name = "agentic-commerce-lab"
+version = "0.1.0"
+description = "Experimental lab for autonomous agent spending and x402-based machine commerce"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "slow: exercises a real local model load (Track 3) — no paid API calls, but slower than pure unit tests",
+]

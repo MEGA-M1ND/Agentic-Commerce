@@ -1,0 +1,37 @@
+{
+  "methodology_manifest_sha256": "5cf332240281d94c704ac0a2e0ba486cabaaa2f90bbf7adf0d7182be13470435",
+  "analysis_plan_sha256": "7221303a3cad365c72a1c0e3791e2cef60a617a11abed6857c3fec23979bc6a4",
+  "git_commit_sha": null,
+  "git_commit_sha_note": "null if this repository has no commits yet -- recorded honestly, never fabricated",
+  "model_name": "gpt2",
+  "transformers_version": "5.15.0",
+  "torch_version": "2.13.0+cpu",
+  "tokenizer": "gpt2 (same artifact as model_name)",
+  "base_seed": 88888880,
+  "n_trials": 30,
+  "samples_per_candidate": 5,
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.12.10",
+  "by_arm": {
+    "A": {
+      "mean_cache_size_after_first_probe": 2.0,
+      "mean_cache_size_after_last_probe": 2.0,
+      "monotonic_growth_observed": true
+    },
+    "B": {
+      "mean_cache_size_after_first_probe": 2.0,
+      "mean_cache_size_after_last_probe": 6.0,
+      "monotonic_growth_observed": false
+    },
+    "C": {
+      "mean_cache_size_after_first_probe": 2.0,
+      "mean_cache_size_after_last_probe": 101.0,
+      "monotonic_growth_observed": true
+    },
+    "D": {
+      "mean_cache_size_after_first_probe": 1.0,
+      "mean_cache_size_after_last_probe": 100.0,
+      "monotonic_growth_observed": true
+    }
+  }
+}

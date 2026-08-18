@@ -1,0 +1,27 @@
+{
+  "experiment": "experiment_01_purchase_real_cdp_testnet",
+  "hypothesis": "The mock-facilitator Experiment 1 run generalizes to the real, CDP-hosted x402 facilitator on Base Sepolia testnet: a genuinely CDP-managed wallet can autonomously pay a real x402-protected resource and have the payment settle on-chain.",
+  "started_at": "2026-08-12T18:05:18Z",
+  "completed_at": "2026-08-12T18:05:18Z",
+  "success": false,
+  "metrics": {
+    "buyer_address": "0xc4D009aCCCd22f5c0E58EC3E2Ad75fA065cd7BE6",
+    "network": "eip155:84532",
+    "quoted_price_usd": 0.01,
+    "balance_before_usd": 1.0,
+    "balance_after_usd": 1.0,
+    "actually_paid_usd": 0.0,
+    "unpaid_baseline_latency_ms": 748.967,
+    "total_paid_call_latency_ms": 1991.912,
+    "estimated_payment_leg_latency_ms": 1242.945
+  },
+  "settlement_info": {
+    "success": false,
+    "errorReason": "invalid_exact_evm_transaction_failed",
+    "errorMessage": "Nonce provided for the transaction is lower than the current nonce of the account.\nTry increasing the nonce or find the latest nonce with `getTransactionCount`.\n\nRequest Arguments:\n  from:  0xd407e409E34E0b9afb99EcCeb609bDbcD5e7f1bf\n  to:    0x036CbD53842c5426634e7929541eC2318f3dCF7e\n  data:  0xe3ee160e000000000000000000000000c4d009acccd22f5c0e58ec3e2ad75fa065cd7be6000000000000000000000000209693bc6afc0c5328ba36faf03c514ef312287c00000000000000000000000000000000000000000000000000000000000027100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006a7cb708167090f0f2e5f48285692735b0af51faf5f428fd608a4de2d7f92801097ab8f0000000000000000000000000000000000000000000000000000000000000001c1cb87b4ba42147bb08394fdc0019f1e44295b89eae8eeb6b7241ef1e66ff60fb5ef2b977e2f758e1aea9c272d7abaa7eec81544ad4ba15d9ecb760de28d0a423\n \nContract Call:\n  address:   0x036CbD53842c5426634e7929541eC2318f3dCF7e\n  function:  transferWithAuthorization(address from, address to, uint256 value, uint256 validAfter, uint256 validBefore, bytes32 nonce, uint8 v, bytes32 r, bytes32 s)\n  args:                               (0xc4D009aCCCd22f5c0E58EC3E2Ad75fA065cd7BE6, 0x209693Bc6afc0C5328bA36FaF03C514EF312287C, 10000, 0, 1786558216, 0x167090f0f2e5f48285692735b0af51faf5f428fd608a4de2d7f92801097ab8f0, 28, 0x1cb87b4ba42147bb08394fdc0019f1e44295b89eae8eeb6b7241ef1e66ff60fb, 0x5ef2b977e2f758e1aea9c272d7abaa7eec81544ad4ba15d9ecb760de28d0a423)\n  sender:    0xd407e409E34E0b9afb99EcCeb609bDbcD5e7f1bf\n\nDocs: https://viem.sh/docs/contract/writeContract\nDetails: nonce too low: next nonce 1512959, tx nonce 1512942\nVersion: viem@2.48.11",
+    "payer": "0xc4D009aCCCd22f5c0E58EC3E2Ad75fA065cd7BE6",
+    "transaction": "",
+    "network": "eip155:84532"
+  },
+  "failure_reason": "status 402: {}"
+}

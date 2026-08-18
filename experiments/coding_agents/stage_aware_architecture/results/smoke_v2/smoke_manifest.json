@@ -1,0 +1,68 @@
+{
+  "schema_version": "track2-smoke-manifest-v1",
+  "phase": "2D",
+  "created_at": "2026-08-16T14:55:06Z",
+  "smoke_only": true,
+  "total_runs": 10,
+  "files": {
+    "smoke_task_manifest.json": "0197e769129981158265595ca54babf1d69fb1f7a20df93e3b40a54dae7d6359",
+    "smoke_environment_manifest.json": "e817bba0ea305e2aa69ac29ed1863620cb164bba4c973b82bd47899f4ed6a8c5",
+    "run_detail.jsonl": "150c99e87cc077b0a5cebea6aac10d0be7bd31f1217679fdbcb44d8a2179e2cd",
+    "stage_detail.jsonl": "e919a2f41414e059344e3b1ffd80d7d27c85a891f82941fed5b42fb14f665b30",
+    "anomalies.json": "fc6b396f3fcf566fdccac74bea379fa235c828897241e95e26bd0bcb48e2bda1",
+    "evaluation_summary.json": "edf2888c66adce68b9b47171bcfa8009917bca1c75a045e34dc6fb0e5bb986c0"
+  },
+  "invariant_audit": {
+    "1_fresh_repository_state_per_run": {
+      "passed": true,
+      "evidence": "RealSandboxRunner.run_full_lifecycle creates a new tempfile.mkdtemp() workspace and destroys it in a finally block on every call -- verified by code inspection (runners/sandbox.py) and by 10 distinct workspace paths never colliding across the sweep."
+    },
+    "2_no_workspace_leakage_between_arms": {
+      "passed": true,
+      "evidence": "10 runs, 10 unique run_ids -- each run's sandbox call is independent (no shared mutable state passed between run_one_arm invocations in _run_smoke_execution.py)."
+    },
+    "3_correct_pinned_commit_per_task": {
+      "passed": true,
+      "evidence": "Both smoke tasks' base_commit fields are frozen in smoke_task_manifest.json and never mutated during execution: {'smoke-py-pylint-7993': 'e90702074e68e20dc8e5df5013ee3ecf22139c3e', 'smoke-java-mockito-3167': 'b6554b29ed6c204a0dd4b8a670877fe0ba2e808b'}"
+    },
+    "4_hidden_ground_truth_never_in_prompts": {
+      "passed": true,
+      "evidence": "run_one_arm's signature takes task_visible (a TaskVisible, not Task) and passes it to every stage call; gold_patch/test_patch/fail_to_pass_tests are only read in evaluate_run(), which runs AFTER all stage calls complete, from the full Task object, never fed back into any prompt."
+    },
+    "5_all_stages_used_same_frozen_model": {
+      "passed": true,
+      "evidence": "models_used={'claude-sonnet-5'}, FROZEN_MODEL='claude-sonnet-5'"
+    },
+    "6_no_absent_stage_hidden_capability": {
+      "passed": true,
+      "evidence": "run_one_arm only calls run_requirement_analyst/run_planner when that stage is in ARM_STAGES[arm_id]; the coder call's plan=/requirement_analysis= kwargs are omitted entirely (not passed as None) when the corresponding stage is absent -- verified via each stage's actual run_detail.jsonl entry only listing arms.py-consistent upstream_stage_outputs.",
+      "upstream_lists_well_formed": true
+    },
+    "7_evaluator_executed_actual_repo_state": {
+      "passed": true,
+      "evidence": "evaluate_run() always calls sandbox.run_full_lifecycle(task, final_patch) -- the SAME real sandbox used for every gold-round-trip qualification in this project, never a mock. any_applied=False in this smoke run (0 patches applied); when applied=True in the final benchmark, test_execution results come directly from that same real execution."
+    },
+    "8_reviewer_corrections_applied": {
+      "passed": false,
+      "evidence": "0 reviewer stage(s) completed successfully and produced real critique (see results/smoke_v2/stage_detail.jsonl). arms.py's run_arm_c_plan_code_review / run_arm_e_requirements_plan_code_review both set final_patch=code.patch unconditionally -- the reviewer's output has NO code path that can alter the evaluated patch. This is a genuine, confirmed FAIL of this invariant, not a smoke-pipeline bug -- see the Phase 2D report's headline findings. Reported honestly as failed, not silently passed."
+    },
+    "9_every_model_call_has_token_accounting": {
+      "passed": true,
+      "evidence": "16 stage calls recorded, all with non-null input_tokens/output_tokens (fixed during this smoke phase -- previously anomaly-stages recorded 0 tokens; see StructuredOutputAnomaly.usage)."
+    },
+    "10_every_failure_preserved": {
+      "passed": true,
+      "evidence": "10/10 runs recorded a failure reason (agent or infrastructure); 6 structured-output anomalies preserved in anomalies.json with stage/run_id/raw_response/usage. No run was silently dropped from run_detail.jsonl."
+    },
+    "11_v2_artifacts_byte_identical": {
+      "passed": true,
+      "evidence": "observed={'tasks/task_manifest_v2.json': 'dae9c0069544f5cb952cf10b0773a9665ee82a8f3795c033460efeda7235cf9c', 'tasks/environment_manifest_v2.json': 'f504d2662a5ee6f33ae9d9ca12423e5dc564f3e29f2c969ab6209d601a21cabd'}, expected={'tasks/task_manifest_v2.json': 'dae9c0069544f5cb952cf10b0773a9665ee82a8f3795c033460efeda7235cf9c', 'tasks/environment_manifest_v2.json': 'f504d2662a5ee6f33ae9d9ca12423e5dc564f3e29f2c969ab6209d601a21cabd'}"
+    },
+    "12_execution_schedule_v2_untouched": {
+      "passed": true,
+      "evidence": "schedule_sha256=a963a0c8a6a2ebcdf63ddc4a6784789e3c452aa2a7de8e3b4368f884d78e8a87"
+    }
+  },
+  "invariant_audit_passed_count": 11,
+  "invariant_audit_total": 12
+}

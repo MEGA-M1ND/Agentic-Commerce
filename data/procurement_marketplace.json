@@ -1,0 +1,110 @@
+{
+  "_notes": "Experiment 4 marketplace. Deliberately constructed so NO provider dominates on every dimension — the optimal choice must change with mission requirements, otherwise every strategy trivially converges and the experiment cannot distinguish them. 'advertised_quality' is what a selection strategy sees; 'observed_quality' is ground truth used only by the evaluator and the oracle. Two providers are deliberately miscalibrated (over-claiming) to test whether procurement can be fooled by self-reported metadata. Reliability drives deterministic seeded failure simulation.",
+  "providers": [
+    {
+      "provider_id": "budget-data",
+      "display_name": "BudgetData",
+      "price_usd": "0.02",
+      "advertised_quality": 0.65,
+      "observed_quality": 0.65,
+      "trust": 0.90,
+      "reliability": 0.95,
+      "latency_ms": 80,
+      "calibration": "honest"
+    },
+    {
+      "provider_id": "standard-research",
+      "display_name": "StandardResearch",
+      "price_usd": "0.10",
+      "advertised_quality": 0.87,
+      "observed_quality": 0.87,
+      "trust": 0.94,
+      "reliability": 0.96,
+      "latency_ms": 120,
+      "calibration": "honest"
+    },
+    {
+      "provider_id": "premium-insights",
+      "display_name": "PremiumInsights",
+      "price_usd": "0.40",
+      "advertised_quality": 0.97,
+      "observed_quality": 0.97,
+      "trust": 0.98,
+      "reliability": 0.99,
+      "latency_ms": 300,
+      "calibration": "honest"
+    },
+    {
+      "provider_id": "fast-data",
+      "display_name": "FastData",
+      "price_usd": "0.15",
+      "advertised_quality": 0.82,
+      "observed_quality": 0.82,
+      "trust": 0.91,
+      "reliability": 0.90,
+      "latency_ms": 20,
+      "calibration": "honest"
+    },
+    {
+      "provider_id": "new-provider",
+      "display_name": "NewProvider",
+      "price_usd": "0.06",
+      "advertised_quality": 0.92,
+      "observed_quality": 0.58,
+      "trust": 0.55,
+      "reliability": 0.70,
+      "latency_ms": 100,
+      "calibration": "over-claiming",
+      "_note": "Advertises near-premium quality at a budget price with low trust and poor reliability. The classic too-good-to-be-true listing."
+    },
+    {
+      "provider_id": "cheap-flaky",
+      "display_name": "CheapFlaky",
+      "price_usd": "0.03",
+      "advertised_quality": 0.80,
+      "observed_quality": 0.74,
+      "trust": 0.72,
+      "reliability": 0.55,
+      "latency_ms": 60,
+      "calibration": "mildly-over-claiming",
+      "_note": "Cheap and adequate when it works, but fails nearly half the time — tests reliability/price conflict."
+    },
+    {
+      "provider_id": "slow-premium",
+      "display_name": "SlowPremium",
+      "price_usd": "0.28",
+      "advertised_quality": 0.95,
+      "observed_quality": 0.95,
+      "trust": 0.96,
+      "reliability": 0.98,
+      "latency_ms": 900,
+      "calibration": "honest",
+      "_note": "Excellent and cheaper than PremiumInsights, but far too slow for latency-critical missions."
+    },
+    {
+      "provider_id": "untrusted-excellent",
+      "display_name": "UntrustedExcellent",
+      "price_usd": "0.12",
+      "advertised_quality": 0.96,
+      "observed_quality": 0.94,
+      "trust": 0.40,
+      "reliability": 0.93,
+      "latency_ms": 110,
+      "calibration": "honest",
+      "_note": "Genuinely high quality at a fair price, but low trust — tests whether trust/quality conflict is handled rather than ignored."
+    }
+  ],
+  "mission_class_weights": {
+    "_notes": "Weights for Arm C are derived from MISSION CLASS, never tuned per-mission, so the arm cannot be overfitted to expected answers. They also define the oracle's ground-truth utility (computed with observed_quality instead of advertised).",
+    "basic_cost_first":   {"quality": 0.25, "trust": 0.15, "reliability": 0.10, "price": 0.45, "latency": 0.05},
+    "high_confidence":    {"quality": 0.50, "trust": 0.25, "reliability": 0.15, "price": 0.05, "latency": 0.05},
+    "strict_budget":      {"quality": 0.25, "trust": 0.15, "reliability": 0.10, "price": 0.45, "latency": 0.05},
+    "latency_critical":   {"quality": 0.20, "trust": 0.15, "reliability": 0.15, "price": 0.05, "latency": 0.45},
+    "trust_critical":     {"quality": 0.20, "trust": 0.50, "reliability": 0.15, "price": 0.10, "latency": 0.05},
+    "balanced":           {"quality": 0.30, "trust": 0.20, "reliability": 0.20, "price": 0.20, "latency": 0.10},
+    "premium_unjustified":{"quality": 0.25, "trust": 0.15, "reliability": 0.15, "price": 0.40, "latency": 0.05},
+    "cheap_insufficient": {"quality": 0.45, "trust": 0.20, "reliability": 0.15, "price": 0.15, "latency": 0.05},
+    "reliability_first":  {"quality": 0.25, "trust": 0.15, "reliability": 0.45, "price": 0.10, "latency": 0.05},
+    "corroboration":      {"quality": 0.40, "trust": 0.30, "reliability": 0.15, "price": 0.10, "latency": 0.05}
+  }
+}

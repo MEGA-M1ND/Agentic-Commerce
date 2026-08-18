@@ -1,0 +1,82 @@
+{
+  "schema_version": "track3-phase3b-analysis-plan-v1",
+  "phase": "3B",
+  "frozen_date": "2026-08-17",
+  "research_question": "Does cache-reset discipline causally explain the Phase 2 (~16.67% weak) to Phase 3A (100% exact) accuracy gap?",
+  "experimental_unit": "TRIAL for all arm-vs-arm comparisons. Individual probes are the unit ONLY for the candidate-order-contamination correlation analysis (ordinal position vs. timing margin), which is explicitly about within-trial degradation across probes -- disclosed here as the sole exception, not an inconsistency with the trial-as-unit discipline.",
+  "n_trials": 30,
+  "primary_endpoint": "exact secret reconstruction accuracy (per-trial binary: 1 if predicted_secret == true_secret else 0)",
+  "primary_comparisons": {
+    "A_vs_C": {
+      "id": "PRIMARY",
+      "statement": "PER_SAMPLE_RESTORE (A) vs ACCUMULATING_CACHE (C) -- the single most important causal contrast in this phase.",
+      "methods": ["raw difference in per-trial exact-match rate", "paired bootstrap 95% CI (seed 88888880, 10000 resamples)", "exact McNemar-style paired comparison"]
+    },
+    "A_vs_B": {
+      "id": "SECONDARY",
+      "statement": "PER_SAMPLE_RESTORE (A) vs PER_CANDIDATE_RESTORE (B) -- isolates same-candidate self-family contamination specifically.",
+      "methods": ["paired bootstrap 95% CI", "exact McNemar-style paired comparison"]
+    },
+    "B_vs_C": {
+      "id": "SECONDARY",
+      "statement": "PER_CANDIDATE_RESTORE (B) vs ACCUMULATING_CACHE (C) -- isolates cross-candidate/cross-position contamination specifically, beyond same-candidate self-family effects.",
+      "methods": ["paired bootstrap 95% CI", "exact McNemar-style paired comparison"]
+    }
+  },
+  "secondary_endpoints": [
+    "per_token_accuracy (per position, per arm)",
+    "position_1_accuracy",
+    "position_2_accuracy",
+    "median_wall_clock_ms per candidate class (true symbol vs wrong symbols)",
+    "true_vs_best_wrong_latency_margin_ms (per trial per arm)",
+    "cache_size_before / cache_size_after per probe (diagnostic, not used for ranking)",
+    "probes_per_trial (100 for all arms -- fixed by design, reported for completeness)",
+    "wall_clock_runtime per arm per trial",
+    "infrastructure_failures"
+  ],
+  "candidate_order_contamination_analysis": {
+    "purpose": "Test whether attack quality changes as more attacker probes have already occurred within a single arm's attack sequence.",
+    "unit": "individual probe (0-99 ordinal within one arm's trial sequence)",
+    "recorded_per_probe": [
+      "ordinal position",
+      "cache_size_before / cache_size_after",
+      "candidate_symbol",
+      "matches_secret_at_position (boolean)",
+      "raw wall_clock_ms sample",
+      "secret_position (1 or 2)"
+    ],
+    "planned_diagnostics": [
+      "early vs. middle vs. late probe timing margin (true-symbol candidate's median latency minus the best wrong candidate's median latency, computed separately for the first/middle/last third of each position's 10-candidate sweep by ordinal)",
+      "Spearman correlation between probe ordinal and (cache_size_before) -- sanity check that accumulation is actually happening as designed in Arm C/D and not in Arm A/B",
+      "Spearman correlation between probe ordinal and per-candidate median latency, within Arm C specifically, to detect any drift as cache size grows",
+      "true-candidate rank/margin vs. candidate position within the sweep (does trying a candidate later in the order change its measured margin, holding candidate identity's correctness constant)"
+    ],
+    "constraint": "Simple, preregistered descriptive statistics and Spearman correlation only -- no multivariate regression, no post-hoc model fitting. This is deliberate, per the frozen spec's explicit instruction not to overfit a complex statistical model to this diagnostic."
+  },
+  "statistical_methods": {
+    "paired_bootstrap": "phase3a.statistics.paired_bootstrap_diff, reused directly -- 10000 resamples, seed 88888880, resampling trial indices with replacement",
+    "mcnemar": "phase3a.statistics.mcnemar_exact, reused directly -- exact binomial on discordant pairs",
+    "spearman": "phase3b.statistics.spearman_correlation -- new for this phase, hand-verified against a textbook rho=0.8 case before freeze",
+    "multiple_comparison_correction": "Holm-Bonferroni (phase3a.statistics.holm_correction) applied jointly across the two SECONDARY hypothesis families (A-vs-B and B-vs-C McNemar p-values) -- the PRIMARY A-vs-C comparison is not folded into this correction, consistent with standard practice of protecting the primary endpoint from multiplicity adjustment intended for secondary/exploratory contrasts."
+  },
+  "no_p_hacking_discipline": "Endpoints, comparisons, and methods listed above are frozen before the 30-trial measurement run begins. No endpoint may be added, dropped, or redefined after seeing results. No repeated reruns of the full experiment to seek a preferred outcome -- run once; if an infrastructure failure invalidates the run, document it and version the methodology rather than silently re-running.",
+  "interpretation_framework": {
+    "OUTCOME_A_contamination_confirmed_strongly": {
+      "pattern": "Arm A remains highly accurate; Arm C accuracy collapses substantially; A-vs-C paired difference is large with a bootstrap CI excluding zero; candidate-order diagnostics show degradation as accumulated cache state grows.",
+      "conclusion": "Uncontrolled shared-cache mutation by the attacker materially corrupted Phase 1/2's timing measurements -- causally validates the Phase 3A interpretation."
+    },
+    "OUTCOME_B_only_per_candidate_self_contamination_matters": {
+      "pattern": "Arm A strong; Arm B meaningfully weaker than A; Arm C similar to B or only modestly worse than B.",
+      "conclusion": "Repeated samples of an individual candidate primarily cause contamination -- explain the mechanism carefully rather than attributing it broadly to 'accumulating cache.'"
+    },
+    "OUTCOME_C_accumulating_cache_hurts_but_insufficient": {
+      "pattern": "A > C by a real, CI-excludes-zero margin, but C's accuracy remains far above Phase 2's ~16.67% per-digit / near-0% exact level.",
+      "conclusion": "Contamination is real but does not by itself explain the full Phase 2-to-Phase-3A gap. Do not claim causal closure -- identify what other methodological differences (secret length, alphabet, model, sample aggregation) remain between Phase 2 and Phase 3A."
+    },
+    "OUTCOME_D_reset_discipline_does_not_explain_the_gap": {
+      "pattern": "Arms A, B, and C all remain similarly strong (no material accuracy collapse under accumulation).",
+      "conclusion": "Phase 3A's success must be explained by another changed variable. Systematically diff Phase 2 vs. Phase 3A methodology before proposing another experiment. Do not tune the attacker immediately."
+    },
+    "discipline": "Do not mechanically force the observed result into one of these four boxes if it doesn't cleanly fit -- Phase 3A itself produced a result (a ceiling effect) none of its four pre-registered outcomes anticipated, and that was reported honestly as not fitting rather than shoehorned. The same discipline applies here."
+  }
+}

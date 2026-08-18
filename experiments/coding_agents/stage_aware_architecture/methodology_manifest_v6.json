@@ -1,0 +1,214 @@
+{
+  "schema_version": "track2-methodology-manifest-v6",
+  "benchmark_version": "V2",
+  "architecture_version": "v6",
+  "frozen": true,
+  "created_at": "2026-08-17T07:30:00Z",
+  "supersedes": "methodology_manifest_v5.json (v5, Phase 2G) -- preserved unmodified as historical evidence",
+  "why_v6_was_created": "Phase 2G's resmoke achieved 6/6 apply-check successes with 0 anomalies, but 3 of the 6 non-empty pylint patches (apply_check_ok=true) subsequently failed when the EVALUATOR attempted to apply them -- 'error: patch failed: tests/reporters/unittest_reporting.py'. Root cause: the evaluator's existing lifecycle (run_full_lifecycle) applies and COMMITS the hidden test_patch BEFORE the agent patch, exactly matching SWE-bench's own harness convention -- but the agent's system-generated diff was captured from a coder workspace that NEVER had test_patch applied. When the agent's own edits happen to touch the same file test_patch also touches (e.g. a test file), the agent's diff's context lines no longer match the tree once test_patch has already been committed on top of it, and 'git apply' fails -- not because the agent patch is invalid (it was proven to apply against the exact state it was generated from), but because of ORDERING. v6 adds a corrected primary evaluator (agent patch first, against a pristine base, then test_patch) plus a secondary collision-safe robustness evaluator that isolates implementation quality from this specific conflict class. Zero coding-agent calls were made against Benchmark V2's 12 frozen tasks in producing this manifest -- this correction was validated entirely by an offline replay of Phase 2G's already-collected system-generated patches (results/smoke_v2h_replay/).",
+  "corrections": {
+    "evaluator_ordering": {
+      "old_evaluator": {
+        "method": "RealSandboxRunner.run_full_lifecycle -- UNCHANGED, still exists, still used by run_gold_roundtrip and validate_baseline (gold-patch roundtrip and pre-fix baseline validation are unaffected by this correction -- the gold patch is the real upstream fix commit, generated WITH knowledge of what test_patch introduces, so it never has this collision class).",
+        "order": "base_commit -> establish dependencies -> apply+commit hidden test_patch -> baseline validation -> apply agent patch -> run tests.",
+        "known_defect": "An agent patch that touches the same file as test_patch can fail to apply here EVEN WHEN the patch is genuinely valid against the base_commit state it was generated from -- confirmed via 3/6 Phase 2G pylint runs and reproduced deterministically in the Phase 2H offline replay."
+      },
+      "new_primary_evaluator": {
+        "method": "RealSandboxRunner.run_benchmark_compatible_lifecycle -- NEW, additive, does not replace or modify run_full_lifecycle.",
+        "order": "base_commit -> establish dependencies -> apply agent's system-generated patch -> verify it applied -> apply hidden test_patch -> run FAIL_TO_PASS/PASS_TO_PASS tests.",
+        "independent_status_fields": [
+          "agent_patch_apply_status",
+          "test_patch_apply_status",
+          "test_execution_status"
+        ],
+        "classification_rule": "A test_patch apply failure is classified TEST_PATCH_COLLISION, NEVER AGENT_PATCH_INVALID, whenever agent_patch_apply_status is already 'applied' -- the agent patch's own validity is never retroactively downgraded by a later, independent failure. AGENT_PATCH_INVALID is reserved for genuine agent-patch apply failures, which are detected and classified BEFORE test_patch is ever touched.",
+        "agent_never_sees_test_patch": "task.hidden.test_patch is read only inside this evaluator method, exactly as run_full_lifecycle already did -- no new disclosure to any acting-agent prompt."
+      },
+      "secondary_robustness_evaluator": {
+        "method": "RealSandboxRunner.run_collision_safe_robustness_lifecycle -- NEW, additive.",
+        "order": "base_commit -> establish dependencies -> apply agent patch -> restore ONLY evaluator-owned test_patch files to pristine base_commit content -> apply test_patch -> run tests.",
+        "purpose": "Isolates implementation quality from agent-vs-evaluator test-file conflicts -- answers 'if we set aside what the agent did to evaluator-owned test files specifically, does its SOURCE change still pass the intended tests?' Never a replacement for the primary evaluator; never used to compute the arm's official evaluated outcome.",
+        "restore_scope_guarantee": "restored_files is always a subset of files_touched_by_patch(task.hidden.test_patch) -- a file not present in test_patch's own diff headers is NEVER touched, so a genuine agent source-code edit can never be silently discarded by this evaluator. See tests/test_track2_phase2h.py::TestCollisionSafeRobustnessEvaluator.",
+        "agent_patch_immutability": "The stored agent_patch string is never rewritten, stripped, or merged by either new evaluator -- only the isolated evaluation workspace's working tree is modified, and only via git checkout of specific paths already known from the (evaluator-only) test_patch's own file list."
+      },
+      "collision_classification_semantics": {
+        "AGENT_PATCH_INVALID": "The agent's own patch failed to apply against a pristine base_commit checkout -- a genuine agent-quality defect.",
+        "TEST_PATCH_COLLISION": "The agent patch applied successfully; the SEPARATE, later application of the hidden test_patch failed -- an evaluator/transport-layer classification, never counted against the agent.",
+        "EVALUATOR_TEST_SETUP_FAILURE": "Reserved for the collision-safe evaluator's own test_patch-application failures after file restoration (should be rare -- restoration is specifically designed to make this succeed).",
+        "ENVIRONMENT_FAILURE": "Fetch/checkout/dependency-establishment failure before either patch is even attempted -- unrelated to patch content."
+      }
+    },
+    "collision_telemetry": {
+      "status": "non-scoring, added Phase 2H Task 6",
+      "mechanism": "evaluators/collision_telemetry.py's compute_collision_telemetry -- a pure function taking agent_changed_files (from the primary evaluator's own files_touched_by_patch(agent_patch) computation) and hidden_test_patch_files (files_touched_by_patch(task.hidden.test_patch), evaluator-side only).",
+      "fields": [
+        "agent_changed_files",
+        "hidden_test_patch_files",
+        "overlap_count",
+        "overlapping_files",
+        "test_patch_collision",
+        "primary_result",
+        "collision_safe_result"
+      ],
+      "never_leaks_to_agents": "collision_telemetry.py is never imported by agents/coder.py, agents/planner.py, agents/reviewer.py, or agents/requirement_analyst.py -- see tests/test_track2_phase2h.py::TestHiddenInfoStillInaccessibleToAgents.",
+      "intended_use": "A later analysis pass asking whether particular architecture arms (e.g. those with a review/revision stage) modify evaluator-owned test files more or less often than others."
+    },
+    "repo_tool_budget": {
+      "status": "FROZEN as of Phase 2H, Task 7 -- do not raise again based on future saturation or performance observations.",
+      "old_limit": 8,
+      "phase_2f_mockito_saturation": "6/6 completing coder/coder_revision calls classified TOOL_BUDGET_SATURATED (see results/smoke_v2f/mockito_tool_budget_diagnostic.json)",
+      "new_limit": 12,
+      "phase_2g_evidence": "First-ever successful Mockito edit observed -- arm E's coder_v1 call used only 8/12 turns, made 2 real successful edits, and stopped voluntarily with budget to spare.",
+      "constant": "agents/coder.py's MAX_TOOL_ITERATIONS -- the ONLY default for both run_coder and run_coder_revision, every arm, every language."
+    }
+  },
+  "stage_call_counts": {
+    "note": "UNCHANGED from v3/v4/v5 -- Phase 2H is an evaluator-ordering and telemetry correction only, never a stage-count change.",
+    "A_SINGLE": 1,
+    "B_PLAN_CODE": 2,
+    "C_PLAN_CODE_REVIEW": 4,
+    "D_REQUIREMENTS_PLAN_CODE": 3,
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW": 5,
+    "calls_per_task_repetition": 15,
+    "task_count": 12,
+    "repetitions": 3,
+    "total_task_runs": 180,
+    "expected_total_model_calls": 540
+  },
+  "task_dataset_sha256": "dae9c0069544f5cb952cf10b0773a9665ee82a8f3795c033460efeda7235cf9c",
+  "task_dataset_manifest": "tasks/task_manifest_v2.json",
+  "task_dataset_note": "UNCHANGED from v2/v3/v4/v5 -- Phase 2H is an evaluator/telemetry correction only, never a task-set change. Benchmark V2 evaluation ground truth (gold_patch, test_patch, fail_to_pass_tests, pass_to_pass_tests) is read, never modified, by the new evaluators.",
+  "environment_manifest_sha256": "f504d2662a5ee6f33ae9d9ca12423e5dc564f3e29f2c969ab6209d601a21cabd",
+  "environment_manifest": "tasks/environment_manifest_v2.json",
+  "requirement_recovery_calibration_sha256": "adb422dd2966f6eebed2de54a401732bd3bcef98189b370265d05413f9b9f74c",
+  "selected_recovery_threshold": 0.45,
+  "selected_recovery_threshold_note": "UNCHANGED from v2/v3/v4/v5. Not re-tuned based on any smoke or replay outcome.",
+  "execution_schedule_note": "results/execution_schedule_v2.json's task/arm/repetition block structure is UNCHANGED -- only evaluator ordering and non-scoring telemetry changed. stage_call_counts above (identical to v3/v4/v5) remain authoritative for call-count accounting; the schedule's randomized arm_order blocks remain authoritative for run ORDER.",
+  "execution_schedule_sha256_unchanged": "a963a0c8a6a2ebcdf63ddc4a6784789e3c452aa2a7de8e3b4368f884d78e8a87",
+  "model": {
+    "provider": "anthropic",
+    "model_id": "claude-sonnet-5",
+    "max_tokens": 4096,
+    "temperature": "api_default",
+    "tool_choice": "forced_single_named_tool for requirement_analyst/planner/reviewer; 'auto' with a forced-submit final turn for coder/coder_revision's agentic loop",
+    "repo_tool_turn_limit": 12,
+    "repo_tool_turn_limit_status": "FROZEN -- Phase 2H, Task 7",
+    "retry_backoff_seconds": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "git_network_retry_backoff_seconds": [
+      2,
+      4
+    ],
+    "note": "Identical model/parameters for every role and arm -- unchanged by the v5->v6 transition. Only evaluator ordering and telemetry changed, both non-model infrastructure."
+  },
+  "repetitions": 3,
+  "architecture_definitions": [
+    {
+      "id": "A_SINGLE",
+      "stages": [
+        "coder"
+      ],
+      "calls": 1
+    },
+    {
+      "id": "B_PLAN_CODE",
+      "stages": [
+        "planner",
+        "coder"
+      ],
+      "calls": 2
+    },
+    {
+      "id": "C_PLAN_CODE_REVIEW",
+      "stages": [
+        "planner",
+        "coder",
+        "reviewer",
+        "coder_revision"
+      ],
+      "calls": 4,
+      "evaluated_patch": "coder_revision (== final_revision_diff, system-generated)"
+    },
+    {
+      "id": "D_REQUIREMENTS_PLAN_CODE",
+      "stages": [
+        "requirement_analyst",
+        "planner",
+        "coder"
+      ],
+      "calls": 3
+    },
+    {
+      "id": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "stages": [
+        "requirement_analyst",
+        "planner",
+        "coder",
+        "reviewer",
+        "coder_revision"
+      ],
+      "calls": 5,
+      "evaluated_patch": "coder_revision (== final_revision_diff, system-generated)"
+    }
+  ],
+  "repository_tools": {
+    "status": "frozen",
+    "interface": "runners/repo_tools.py",
+    "tools": [
+      "list_tree",
+      "read_file",
+      "search_code",
+      "replace_in_file",
+      "create_file"
+    ],
+    "available_to": [
+      "coder",
+      "coder_revision"
+    ],
+    "max_tool_iterations": 12,
+    "max_tool_iterations_status": "FROZEN -- Phase 2H, Task 7. Do not raise again based on future saturation or performance.",
+    "workspace": "RealSandboxRunner.materialize_coder_workspace() -- plain base_commit checkout, no test_patch/gold_patch/hidden requirements ever applied; fetch retries transient network failures."
+  },
+  "patch_transport": "System-generated (git diff via RealSandboxRunner.capture_system_diff), never model-authored -- unchanged from v4/v5. Apply-checked against a fresh checkout before evaluator execution (unchanged). Evaluator EXECUTION ORDER corrected in v6 -- see corrections.evaluator_ordering above.",
+  "flattened_schemas": {
+    "requirement_analyst": "{items: list[str]}, tags EXPLICIT|IMPLICIT|ASSUMPTION|UNCERTAINTY -- Phase 2E",
+    "reviewer": "{issues: list[str]}, tags REQUIREMENT_MISS|REGRESSION|IMPLEMENTATION_BUG -- Phase 2E",
+    "planner": "{items: list[str]}, tags FILE|ACTION|TEST|CONSTRAINT -- Phase 2F",
+    "note": "All three unchanged in v6 -- Phase 2H touches evaluator ordering and telemetry only, never schemas."
+  },
+  "v1_v2_v3_v4_v5_artifacts_preserved_unmodified": [
+    "methodology_manifest.json",
+    "methodology_manifest_v2.json",
+    "methodology_manifest_v3.json",
+    "methodology_manifest_v4.json",
+    "methodology_manifest_v5.json",
+    "tasks/tasks_full.json",
+    "tasks/tasks_visible.json",
+    "tasks/task_manifest.json",
+    "tasks/tasks_v2.json",
+    "tasks/tasks_visible_v2.json",
+    "tasks/task_manifest_v2.json",
+    "tasks/hidden_requirement_audit.json",
+    "tasks/hidden_requirement_audit_v2.json",
+    "tasks/environment_manifest.json",
+    "tasks/environment_manifest_v2.json",
+    "results/execution_schedule.json",
+    "results/execution_schedule_v2.json",
+    "results/gold_roundtrip.json",
+    "results/gold_roundtrip_v2.json",
+    "evaluators/calibration/calibration_manifest.json",
+    "evaluators/calibration/calibration_manifest_v2.json",
+    "results/smoke_v2/*",
+    "results/smoke_v2e/*",
+    "results/smoke_v2f/*",
+    "results/smoke_v2g/*"
+  ],
+  "zero_coding_agent_calls_confirmation": "Producing this manifest (evaluator-ordering fix, collision-safe robustness evaluator, collision telemetry, tool-budget freeze, config/test updates) made ZERO calls to any coding-agent architecture and ZERO calls to any LLM -- the correction was validated entirely by an offline replay of Phase 2G's already-collected system-generated patches (results/smoke_v2h_replay/) plus 22 new deterministic tests (tests/test_track2_phase2h.py) against real local git fixtures, all passing before the replay ran.",
+  "immutability_note": "This manifest is frozen. Further architecture, environment, calibration, task-set, or schedule changes after this point require a new version (v7). The repo-tool turn limit (12) is separately frozen and is not expected to change in any future version absent a fundamentally new finding.",
+  "methodology_manifest_v6_sha256": "ce31bdae0cc598213b14a4afff852ab9b25ca3a8f24dc85662fdb0e49571816e"
+}

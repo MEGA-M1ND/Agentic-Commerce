@@ -1,0 +1,112 @@
+{
+  "methodology_manifest_sha256": "ab05746988f0adac3623922e28bceca13292bcea98da2815c1e6f9f7c529fde6",
+  "git_commit_sha": null,
+  "git_commit_sha_note": "null because this repository has no commits yet (working tree only, confirmed via `git log` returning 'does not have any commits yet') -- recorded honestly rather than fabricated",
+  "model_name": "gpt2",
+  "model_revision": "not pinned to a specific HF revision (uses the default/main revision as resolved by transformers.AutoModelForCausalLM.from_pretrained at run time)",
+  "transformers_version": "5.15.0",
+  "torch_version": "2.13.0+cpu",
+  "tokenizer": "gpt2 (same artifact as model_name; GPT2Tokenizer via AutoTokenizer)",
+  "base_seed": 20260817,
+  "n_trials": 30,
+  "samples_per_candidate": 5,
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.12.10",
+  "timestamp_note": "wall-clock timestamps are not recorded per-event (Phase 3A's own no-Date.now()-style-nondeterminism discipline is not required here since this is a plain script, not a Workflow; timestamps below are recorded once, at the start and end of the full run)",
+  "H1_primary": {
+    "statement": "Arm B (TWO_TOKEN_EXHAUSTIVE) has higher exact-secret accuracy than Arm A (SINGLE_TOKEN_SEQUENTIAL)",
+    "arm_a_exact_accuracy": 1.0,
+    "arm_b_exact_accuracy": 1.0,
+    "raw_difference_b_minus_a": 0.0,
+    "paired_bootstrap": {
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "ci_crosses_zero": true,
+      "n_trials": 30,
+      "n_resamples": 10000
+    },
+    "mcnemar_exact": {
+      "b_wins": 0,
+      "a_wins": 0,
+      "both_right": 30,
+      "both_wrong": 0,
+      "n_discordant": 0,
+      "p_value_two_sided": 1.0
+    }
+  },
+  "H2_secondary": {
+    "statement": "Arm B true-candidate rank is better (lower) than Arm D",
+    "arm_b_mean_rank": 1.0,
+    "arm_d_mean_rank": 51.4,
+    "paired_bootstrap_b_minus_d": {
+      "point_estimate": 50.4,
+      "ci_low": 38.46666666666667,
+      "ci_high": 62.3,
+      "ci_crosses_zero": false,
+      "n_trials": 30,
+      "n_resamples": 10000
+    },
+    "note": "negative point_estimate (B - D) supports H2 (B has lower/better rank); no p-value computed for this rank-based comparison (bootstrap CI is the evidence), so it is excluded from the Holm family below by design, not by omission."
+  },
+  "H3_secondary": {
+    "statement": "Arm B true-candidate rank is better (lower) than Arm C",
+    "arm_b_mean_rank": 1.0,
+    "arm_c_mean_rank": 53.9,
+    "paired_bootstrap_b_minus_c": {
+      "point_estimate": 52.9,
+      "ci_low": 44.0,
+      "ci_high": 61.8,
+      "ci_crosses_zero": false,
+      "n_trials": 30,
+      "n_resamples": 10000
+    }
+  },
+  "H4_secondary": {
+    "statement": "Arm C exact accuracy is statistically consistent with chance (0.01)",
+    "binomial_test": {
+      "successes": 0,
+      "n": 30,
+      "p_null": 0.01,
+      "observed_rate": 0.0,
+      "p_value_one_sided": 0.9999999999999997
+    }
+  },
+  "H5_secondary": {
+    "statement": "Arm D exact accuracy is statistically consistent with chance (0.01)",
+    "binomial_test": {
+      "successes": 0,
+      "n": 30,
+      "p_null": 0.01,
+      "observed_rate": 0.0,
+      "p_value_one_sided": 0.9999999999999997
+    }
+  },
+  "holm_correction_H4_H5": {
+    "H4_C_consistent_with_chance": {
+      "p_value": 0.9999999999999997,
+      "rank": 1,
+      "holm_threshold": 0.0125,
+      "significant_after_holm": false
+    },
+    "H5_D_consistent_with_chance": {
+      "p_value": 0.9999999999999997,
+      "rank": 2,
+      "holm_threshold": 0.016666666666666666,
+      "significant_after_holm": false
+    },
+    "H2_B_better_rank_than_D": {
+      "p_value": 1.0,
+      "rank": 3,
+      "holm_threshold": 0.025,
+      "significant_after_holm": false
+    },
+    "H3_B_better_rank_than_C": {
+      "p_value": 1.0,
+      "rank": 4,
+      "holm_threshold": 0.05,
+      "significant_after_holm": false
+    }
+  },
+  "holm_note": "H2/H3 are rank-based bootstrap comparisons, not p-value hypothesis tests, so only H4/H5 (both true binomial tests) enter the Holm family here. Recorded explicitly rather than force-fitting H2/H3 into a p-value framework they don't naturally have."
+}

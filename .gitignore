@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Local testnet-only signing keys (never real funds, but keep out of git anyway)
+data/wallets/
+.toolchains/
+test-planfail-agent.key

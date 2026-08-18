@@ -1,0 +1,37 @@
+{
+  "methodology_manifest_sha256": "33bc1c9eede720eb1702f145c896952f37f83507a88ddd0cac86ec985464ff72",
+  "analysis_plan_sha256": "8be9217378eabaa288fce0c77526fd2aa2772a7bebbd2393698e561ea4402e28",
+  "git_commit_sha": null,
+  "git_commit_sha_note": "null if this repository has no commits yet -- recorded honestly, never fabricated",
+  "model_name": "gpt2",
+  "transformers_version": "5.15.0",
+  "torch_version": "2.13.0+cpu",
+  "tokenizer": "gpt2",
+  "base_seed": 60606060,
+  "n_trials": 30,
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.12.10",
+  "attack_run_started_unix_s": 1787029092.536484,
+  "attack_run_ended_unix_s": 1787031019.3894837,
+  "attack_total_wall_time_s": 1926.8529996871948,
+  "utility_run_started_unix_s": 1787031031.1909044,
+  "utility_run_ended_unix_s": 1787031075.6018152,
+  "utility_total_wall_time_s": 44.410910844802856,
+  "infrastructure_failures": 0,
+  "trials_completed": 30,
+  "trials_expected": 30,
+  "arms_run": [
+    "A",
+    "ISO",
+    "NL",
+    "NM",
+    "NH"
+  ],
+  "noise_amplitudes_ms": {
+    "NL": 5.0,
+    "NM": 15.0,
+    "NH": 40.0
+  },
+  "utility_seed": 70707070,
+  "secret_source": "freshly generated this phase (base_seed 60606060) -- not reused from any prior phase"
+}

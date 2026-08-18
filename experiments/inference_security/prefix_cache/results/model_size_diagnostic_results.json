@@ -1,0 +1,44 @@
+{
+  "sshleifer/tiny-gpt2": {
+    "model_name": "sshleifer/tiny-gpt2",
+    "means_by_digit_ms": {
+      "0": 2.4325,
+      "1": 2.0701,
+      "2": 2.0582,
+      "3": 2.1312,
+      "4": 2.1845,
+      "5": 2.199,
+      "6": 1.9102,
+      "7": 2.0145,
+      "8": 2.1533,
+      "9": 1.9146
+    },
+    "correct_digit": "4",
+    "correct_mean_ms": 2.1845,
+    "wrong_digits_mean_ms": 2.0982,
+    "correct_is_lowest": false,
+    "gap_ms_wrong_minus_correct": -0.0863,
+    "wall_time_s": 3.7
+  },
+  "gpt2": {
+    "model_name": "gpt2",
+    "means_by_digit_ms": {
+      "0": 38.9738,
+      "1": 38.9775,
+      "2": 39.0928,
+      "3": 39.7377,
+      "4": 39.7261,
+      "5": 39.3744,
+      "6": 39.2985,
+      "7": 39.5745,
+      "8": 39.2341,
+      "9": 38.9237
+    },
+    "correct_digit": "4",
+    "correct_mean_ms": 39.7261,
+    "wrong_digits_mean_ms": 39.243,
+    "correct_is_lowest": false,
+    "gap_ms_wrong_minus_correct": -0.483,
+    "wall_time_s": 8.7
+  }
+}

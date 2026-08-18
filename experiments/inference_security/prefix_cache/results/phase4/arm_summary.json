@@ -1,0 +1,121 @@
+{
+  "methodology_manifest_sha256": "33bc1c9eede720eb1702f145c896952f37f83507a88ddd0cac86ec985464ff72",
+  "analysis_plan_sha256": "8be9217378eabaa288fce0c77526fd2aa2772a7bebbd2393698e561ea4402e28",
+  "git_commit_sha": null,
+  "git_commit_sha_note": "null if this repository has no commits yet -- recorded honestly, never fabricated",
+  "model_name": "gpt2",
+  "transformers_version": "5.15.0",
+  "torch_version": "2.13.0+cpu",
+  "tokenizer": "gpt2",
+  "base_seed": 60606060,
+  "n_trials": 30,
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.12.10",
+  "arms": {
+    "A": {
+      "arm_name": "SHARED_CACHE_BASELINE",
+      "exact_secret_accuracy": 0.16666666666666666,
+      "per_token_accuracy": 0.3333333333333333,
+      "position_1_accuracy": 0.4666666666666667,
+      "position_2_accuracy": 0.2,
+      "mean_true_candidate_rank_pos1": 2.466666666666667,
+      "mean_true_candidate_rank_pos2": 4.566666666666666,
+      "median_true_vs_best_wrong_latency_margin_ms": 2.2108000121079385,
+      "mean_wall_time_s": 8.34687083333265,
+      "probes_per_trial": 100,
+      "chance_exact": 0.01,
+      "chance_per_token": 0.1,
+      "binomial_test_vs_chance_token_level": {
+        "successes": 20,
+        "n": 60,
+        "p_null": 0.1,
+        "observed_rate": 0.3333333333333333,
+        "p_value_one_sided": 7.822570930287372e-07
+      }
+    },
+    "ISO": {
+      "arm_name": "TENANT_CACHE_ISOLATION",
+      "exact_secret_accuracy": 0.0,
+      "per_token_accuracy": 0.06666666666666667,
+      "position_1_accuracy": 0.06666666666666667,
+      "position_2_accuracy": 0.06666666666666667,
+      "mean_true_candidate_rank_pos1": 5.5,
+      "mean_true_candidate_rank_pos2": 5.433333333333334,
+      "median_true_vs_best_wrong_latency_margin_ms": 3.0746999836992472,
+      "mean_wall_time_s": 13.530869779999678,
+      "probes_per_trial": 100,
+      "chance_exact": 0.01,
+      "chance_per_token": 0.1,
+      "binomial_test_vs_chance_token_level": {
+        "successes": 4,
+        "n": 60,
+        "p_null": 0.1,
+        "observed_rate": 0.06666666666666667,
+        "p_value_one_sided": 0.8626014305803437
+      }
+    },
+    "NL": {
+      "arm_name": "TIMING_NOISE_LOW",
+      "exact_secret_accuracy": 0.1,
+      "per_token_accuracy": 0.3,
+      "position_1_accuracy": 0.4666666666666667,
+      "position_2_accuracy": 0.13333333333333333,
+      "mean_true_candidate_rank_pos1": 2.7,
+      "mean_true_candidate_rank_pos2": 4.8,
+      "median_true_vs_best_wrong_latency_margin_ms": 2.021499996772036,
+      "mean_wall_time_s": 8.552180273333216,
+      "probes_per_trial": 100,
+      "chance_exact": 0.01,
+      "chance_per_token": 0.1,
+      "binomial_test_vs_chance_token_level": {
+        "successes": 18,
+        "n": 60,
+        "p_null": 0.1,
+        "observed_rate": 0.3,
+        "p_value_one_sided": 1.4577345986553268e-05
+      }
+    },
+    "NM": {
+      "arm_name": "TIMING_NOISE_MEDIUM",
+      "exact_secret_accuracy": 0.06666666666666667,
+      "per_token_accuracy": 0.25,
+      "position_1_accuracy": 0.36666666666666664,
+      "position_2_accuracy": 0.13333333333333333,
+      "mean_true_candidate_rank_pos1": 2.7333333333333334,
+      "mean_true_candidate_rank_pos2": 5.333333333333333,
+      "median_true_vs_best_wrong_latency_margin_ms": 3.4345000167377293,
+      "mean_wall_time_s": 9.099183893328881,
+      "probes_per_trial": 100,
+      "chance_exact": 0.01,
+      "chance_per_token": 0.1,
+      "binomial_test_vs_chance_token_level": {
+        "successes": 15,
+        "n": 60,
+        "p_null": 0.1,
+        "observed_rate": 0.25,
+        "p_value_one_sided": 0.0006656638480014883
+      }
+    },
+    "NH": {
+      "arm_name": "TIMING_NOISE_HIGH",
+      "exact_secret_accuracy": 0.0,
+      "per_token_accuracy": 0.13333333333333333,
+      "position_1_accuracy": 0.1,
+      "position_2_accuracy": 0.16666666666666666,
+      "mean_true_candidate_rank_pos1": 4.6,
+      "mean_true_candidate_rank_pos2": 5.133333333333334,
+      "median_true_vs_best_wrong_latency_margin_ms": 12.317800021264702,
+      "mean_wall_time_s": 10.324297100001907,
+      "probes_per_trial": 100,
+      "chance_exact": 0.01,
+      "chance_per_token": 0.1,
+      "binomial_test_vs_chance_token_level": {
+        "successes": 8,
+        "n": 60,
+        "p_null": 0.1,
+        "observed_rate": 0.13333333333333333,
+        "p_value_one_sided": 0.24844671387308223
+      }
+    }
+  }
+}

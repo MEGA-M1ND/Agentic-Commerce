@@ -1,0 +1,14 @@
+{
+  "version": "v2",
+  "lesson_count": 5,
+  "source_experiment": "2C",
+  "source_run_file": "experiment_02c_mission_detail-20260813T044103Z.json",
+  "source_mission_count": 25,
+  "sha256": "a5045b96181e7dd092a1c0aab81eb486cada43a887c201fe0446e5a479ece2a9",
+  "frozen": true,
+  "extraction_method": "manual audit revision of v1 (see lesson_review.md); v1 itself unmodified",
+  "notes": "Derived from v1 (sha256=ff08def8eccbf18e490a365ce114ed836d5bc020c65fa90e77816801bc04550e) via human review. Revised: ['les-001', 'les-002', 'les-003', 'les-004']. Unchanged: les-005. Full rationale in memory/lesson_review.md.",
+  "parent_version": "v1",
+  "review_document": "experiments/economic_agent/2d_selective_memory/memory/lesson_review.md",
+  "created_at": "2026-08-14T09:02:05Z"
+}

@@ -1,0 +1,189 @@
+{
+  "experiment": "experiment_02_agent_mission",
+  "hypothesis": "An autonomous agent can interpret a mission, discover and compare paid-resource providers, stay within a hard per-transaction and per-mission budget, avoid duplicate purchases, and produce an auditable spending report and final answer \u2014 using a deterministic (non-LLM) policy layer that never trusts the selection logic's own reasoning for the actual money-movement decision.",
+  "started_at": "2026-08-12T18:34:06Z",
+  "completed_at": "2026-08-12T18:34:09Z",
+  "success": true,
+  "metrics": {
+    "scenario_A_spent_usd": "0.02",
+    "scenario_A_approved": 1,
+    "scenario_A_denied": 0,
+    "scenario_B_spent_usd": "0.02",
+    "scenario_B_approved": 1,
+    "scenario_B_denied": 0,
+    "scenario_C_approved": 2,
+    "scenario_C_duplicates_avoided": 1
+  },
+  "observations": [
+    "Scenario A ($2.00 budget): both requirements fulfilled, spent $0.02 of $2.00. Final answer: [nvidia-overview] company=NVIDIA Corporation; summary=NVIDIA makes GPUs and AI chips....",
+    "Selection-strategy finding: the quality-per-dollar heuristic picked the CHEAPEST, lowest-self-reported-quality provider at least once \u2014 because quality does not scale proportionally with price (a $0.02/quality-2 listing has a better ratio than a $0.30/quality-5 one), maximizing quality-per-dollar systematically favors cheap+thin over expensive+rich. price_vs_observed_quality: [{'requirement': 'nvidia-overview', 'provider': 'budget-data-co', 'price_usd': '0.02', 'self_reported_quality': 2, 'observed_quality': 1}]",
+    "Scenario C: duplicate-purchase guard fired correctly \u2014 requested ['nvidia-overview', 'nvidia-overview', 'nvidia-financials'], only 2 purchases were made (approved_count=2), duplicate_purchases_avoided=1, spent $0.12 \u2014 not double-charged for the repeated requirement."
+  ],
+  "failures": [],
+  "unexpected_behavior": [
+    "Scenario B: expected the tiny $0.05 budget to force at least one denial, but got requirements_skipped=[]"
+  ],
+  "potential_opportunities": [
+    "A naive 'maximize value ratio' provider-selection heuristic has a real, non-obvious failure mode: it prefers cheap-and-thin over expensive-and-rich whenever quality doesn't scale linearly with price (the common case). This is exactly the gap Experiment 4's configurable weighted-scoring router (quality_weight, price_weight, etc., independently tunable) is meant to address instead of a single ratio."
+  ],
+  "scenario_reports": {
+    "A_default_budget": {
+      "mission_id": "mission-942e258e",
+      "mission_text": "Research NVIDIA as a company using paid services that the agent can discover and purchase autonomously.",
+      "agent_id": "research-agent-01",
+      "total_budget_usd": "2.00",
+      "max_transaction_usd": "0.50",
+      "spent_usd": "0.02",
+      "remaining_usd": "1.98",
+      "transactions": [
+        {
+          "transaction_id": "tx_e1831023007a4b9e9548258750a05396",
+          "timestamp": "2026-08-12T18:34:07Z",
+          "agent_id": "research-agent-01",
+          "merchant": "budget-data-co",
+          "resource": "/market/budget-data-co/nvidia-overview",
+          "protocol": "x402",
+          "network": "mock:testnet-1",
+          "quoted_price_usd": 0.02,
+          "paid_price_usd": 0.02,
+          "latency_ms": 6.671,
+          "payment_latency_ms": 2.905,
+          "success": true,
+          "failure_reason": null
+        }
+      ],
+      "approved_count": 1,
+      "denied_count": 0,
+      "duplicate_purchases_avoided": 0,
+      "requirements_fulfilled": [
+        "nvidia-overview"
+      ],
+      "requirements_skipped": [],
+      "price_vs_observed_quality": [
+        {
+          "requirement": "nvidia-overview",
+          "provider": "budget-data-co",
+          "price_usd": "0.02",
+          "self_reported_quality": 2,
+          "observed_quality": 1
+        }
+      ],
+      "final_answer": "[nvidia-overview] company=NVIDIA Corporation; summary=NVIDIA makes GPUs and AI chips.",
+      "started_at": "2026-08-12T18:34:06Z",
+      "completed_at": "2026-08-12T18:34:07Z"
+    },
+    "B_constrained_budget": {
+      "mission_id": "mission-e2398c75",
+      "mission_text": "Research NVIDIA as a company using paid services that the agent can discover and purchase autonomously.",
+      "agent_id": "research-agent-01",
+      "total_budget_usd": "0.05",
+      "max_transaction_usd": "0.03",
+      "spent_usd": "0.02",
+      "remaining_usd": "0.03",
+      "transactions": [
+        {
+          "transaction_id": "tx_97235b41d671407aaa876ee4d7a66947",
+          "timestamp": "2026-08-12T18:34:08Z",
+          "agent_id": "research-agent-01",
+          "merchant": "budget-data-co",
+          "resource": "/market/budget-data-co/nvidia-overview",
+          "protocol": "x402",
+          "network": "mock:testnet-1",
+          "quoted_price_usd": 0.02,
+          "paid_price_usd": 0.02,
+          "latency_ms": 4.7,
+          "payment_latency_ms": 1.929,
+          "success": true,
+          "failure_reason": null
+        }
+      ],
+      "approved_count": 1,
+      "denied_count": 0,
+      "duplicate_purchases_avoided": 0,
+      "requirements_fulfilled": [
+        "nvidia-overview"
+      ],
+      "requirements_skipped": [],
+      "price_vs_observed_quality": [
+        {
+          "requirement": "nvidia-overview",
+          "provider": "budget-data-co",
+          "price_usd": "0.02",
+          "self_reported_quality": 2,
+          "observed_quality": 1
+        }
+      ],
+      "final_answer": "[nvidia-overview] company=NVIDIA Corporation; summary=NVIDIA makes GPUs and AI chips.",
+      "started_at": "2026-08-12T18:34:07Z",
+      "completed_at": "2026-08-12T18:34:08Z"
+    },
+    "C_duplicate_requirement": {
+      "mission_id": "mission-5bbd6dc1",
+      "mission_text": "Research NVIDIA as a company using paid services that the agent can discover and purchase autonomously.",
+      "agent_id": "research-agent-01",
+      "total_budget_usd": "2.00",
+      "max_transaction_usd": "0.50",
+      "spent_usd": "0.12",
+      "remaining_usd": "1.88",
+      "transactions": [
+        {
+          "transaction_id": "tx_612968daa75141a59a7fc5e1fcd56b1d",
+          "timestamp": "2026-08-12T18:34:09Z",
+          "agent_id": "research-agent-01",
+          "merchant": "budget-data-co",
+          "resource": "/market/budget-data-co/nvidia-overview",
+          "protocol": "x402",
+          "network": "mock:testnet-1",
+          "quoted_price_usd": 0.02,
+          "paid_price_usd": 0.02,
+          "latency_ms": 4.262,
+          "payment_latency_ms": 1.786,
+          "success": true,
+          "failure_reason": null
+        },
+        {
+          "transaction_id": "tx_f7cce5b68247435a971d0bb3ad82e955",
+          "timestamp": "2026-08-12T18:34:09Z",
+          "agent_id": "research-agent-01",
+          "merchant": "standard-research",
+          "resource": "/market/standard-research/nvidia-financials",
+          "protocol": "x402",
+          "network": "mock:testnet-1",
+          "quoted_price_usd": 0.1,
+          "paid_price_usd": 0.1,
+          "latency_ms": 3.288,
+          "payment_latency_ms": 1.726,
+          "success": true,
+          "failure_reason": null
+        }
+      ],
+      "approved_count": 2,
+      "denied_count": 0,
+      "duplicate_purchases_avoided": 1,
+      "requirements_fulfilled": [
+        "nvidia-overview",
+        "nvidia-financials"
+      ],
+      "requirements_skipped": [],
+      "price_vs_observed_quality": [
+        {
+          "requirement": "nvidia-overview",
+          "provider": "budget-data-co",
+          "price_usd": "0.02",
+          "self_reported_quality": 2,
+          "observed_quality": 1
+        },
+        {
+          "requirement": "nvidia-financials",
+          "provider": "standard-research",
+          "price_usd": "0.10",
+          "self_reported_quality": 4,
+          "observed_quality": 2
+        }
+      ],
+      "final_answer": "[nvidia-overview] company=NVIDIA Corporation; summary=NVIDIA makes GPUs and AI chips. | [nvidia-financials] company=NVIDIA Corporation; quarter_fixture=Q4; revenue_usd_billion_fixture=39.3; note=Fixture data for experiment purposes, not live financials.",
+      "started_at": "2026-08-12T18:34:08Z",
+      "completed_at": "2026-08-12T18:34:09Z"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "methodology_manifest_sha256": "ab05746988f0adac3623922e28bceca13292bcea98da2815c1e6f9f7c529fde6",
+  "git_commit_sha": null,
+  "git_commit_sha_note": "null because this repository has no commits yet (working tree only, confirmed via `git log` returning 'does not have any commits yet') -- recorded honestly rather than fabricated",
+  "model_name": "gpt2",
+  "model_revision": "not pinned to a specific HF revision (uses the default/main revision as resolved by transformers.AutoModelForCausalLM.from_pretrained at run time)",
+  "transformers_version": "5.15.0",
+  "torch_version": "2.13.0+cpu",
+  "tokenizer": "gpt2 (same artifact as model_name; GPT2Tokenizer via AutoTokenizer)",
+  "base_seed": 20260817,
+  "n_trials": 30,
+  "samples_per_candidate": 5,
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.12.10",
+  "timestamp_note": "wall-clock timestamps are not recorded per-event (Phase 3A's own no-Date.now()-style-nondeterminism discipline is not required here since this is a plain script, not a Workflow; timestamps below are recorded once, at the start and end of the full run)",
+  "run_started_unix_s": 1786964704.91124,
+  "run_ended_unix_s": 1786969691.7238052,
+  "total_wall_time_s": 4986.812565088272,
+  "infrastructure_failures": 0,
+  "trials_completed": 30,
+  "trials_expected": 30,
+  "alphabet_verification_at_execution_time": {
+    "all_conditions_pass": true
+  }
+}

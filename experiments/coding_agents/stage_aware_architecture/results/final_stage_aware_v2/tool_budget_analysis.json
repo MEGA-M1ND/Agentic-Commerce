@@ -1,0 +1,52 @@
+{
+  "frozen_limit": 12,
+  "by_arm": {
+    "A_SINGLE": {
+      "coder_stage_count": 6,
+      "mean_tool_turns": 8.5,
+      "saturation_rate": 0.5,
+      "zero_edit_after_saturation_rate": 1.0,
+      "voluntary_no_edit_rate": 0.0
+    },
+    "B_PLAN_CODE": {
+      "coder_stage_count": 7,
+      "mean_tool_turns": 11.4286,
+      "saturation_rate": 0.7143,
+      "zero_edit_after_saturation_rate": 0.6,
+      "voluntary_no_edit_rate": 0.0
+    },
+    "C_PLAN_CODE_REVIEW": {
+      "coder_stage_count": 12,
+      "mean_tool_turns": 9.5,
+      "saturation_rate": 0.5833,
+      "zero_edit_after_saturation_rate": 0.7143,
+      "voluntary_no_edit_rate": 0.1667
+    },
+    "D_REQUIREMENTS_PLAN_CODE": {
+      "coder_stage_count": 6,
+      "mean_tool_turns": 10.3333,
+      "saturation_rate": 0.6667,
+      "zero_edit_after_saturation_rate": 0.75,
+      "voluntary_no_edit_rate": 0.0
+    },
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW": {
+      "coder_stage_count": 11,
+      "mean_tool_turns": 9.7273,
+      "saturation_rate": 0.4545,
+      "zero_edit_after_saturation_rate": 0.8,
+      "voluntary_no_edit_rate": 0.0
+    }
+  },
+  "by_language": {
+    "python": {
+      "coder_stage_count": 0,
+      "mean_tool_turns": null,
+      "saturation_rate": null
+    },
+    "java": {
+      "coder_stage_count": 42,
+      "mean_tool_turns": 9.8571,
+      "saturation_rate": 0.5714
+    }
+  }
+}

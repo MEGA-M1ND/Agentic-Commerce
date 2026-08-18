@@ -1,0 +1,145 @@
+{
+  "_purpose": "Track 2 Phase 2B, Task 1 -- raw per-task environment discovery evidence. Every runtime/build-tool version selected in environment_manifest.json traces back to an entry here. This file is INPUT to the manifest builder, not itself the frozen manifest.",
+  "_method": "Each task's repository was shallow-checked-out at its exact frozen base_commit (git fetch --depth 1 origin <commit>) into a scratch workspace, read-only, zero LLM calls, and inspected for its OWN historical build/runtime metadata (pyproject.toml/setup.py/setup.cfg/tox.ini/requirements files/CI workflows for Python; pom.xml/build.gradle/wrapper files/CI workflows for Java). No version was chosen merely because it is the newest release available today.",
+  "python_tasks": {
+    "py-django-11179": {
+      "commit_date": "2019-04-08T11:26:06+02:00",
+      "evidence": [
+        "setup.py: REQUIRED_PYTHON = (3, 6); python_requires='>=3.6'",
+        "setup.py classifiers: Python :: 3.6, Python :: 3.7",
+        "tox.ini envlist includes py3/py36/py37; [testenv] deps: py{3,36,37}: -rtests/requirements/py3.txt",
+        "no .github/workflows, no .travis.yml present at this commit (Django's CI at this era ran on self-hosted Jenkins, not visible in-repo)"
+      ],
+      "selected_python_version": "3.7",
+      "selection_rationale": "Newest interpreter explicitly named in the repo's own tox envlist (py37), staying within the REQUIRED_PYTHON=(3,6) floor and the classifier-declared 3.6/3.7 support window. Not chosen for being the newest Python available today.",
+      "dependency_install_evidence": "tests/requirements/py3.txt is the tox-declared dependency file for py3/py36/py37 envs",
+      "build_tool": "pip + tox (no compiled/native build step)"
+    },
+    "py-django-14997": {
+      "commit_date": "2021-10-18T07:27:00+02:00",
+      "evidence": [
+        "setup.cfg: python_requires = >=3.8",
+        "setup.cfg classifiers: Python :: 3.8, 3.9, 3.10",
+        "tox.ini envlist includes py3/py38/py39/py310; deps: py{3,38,39,310}: -rtests/requirements/py3.txt",
+        "django/__init__.py VERSION = (4, 1, 0, 'alpha', 0) -- Django 4.1 dev cycle",
+        ".github/workflows/tests.yml exists but only runs JavaScript tests on this branch; no python-version pin found in it (Python test matrix ran on Django's own self-hosted CI, not GitHub Actions, at this commit)"
+      ],
+      "selected_python_version": "3.10",
+      "selection_rationale": "Newest interpreter explicitly named in the repo's own tox envlist (py310), which was already GA (released 2021-10-04) two weeks before this commit (2021-10-18) -- an in-window, evidence-backed choice, not a 'grab latest today' choice.",
+      "dependency_install_evidence": "tests/requirements/py3.txt is the tox-declared dependency file for py3/py38/py39/py310 envs",
+      "build_tool": "pip + tox (no compiled/native build step)"
+    },
+    "py-flask-4045": {
+      "commit_date": "2021-05-13T13:35:12-07:00",
+      "evidence": [
+        "setup.cfg: python_requires = >= 3.6",
+        "tox.ini envlist: py{39,38,37,36,py3} (py39 listed first)",
+        "setup.py install_requires: Werkzeug>=2.0, Jinja2>=3.0, itsdangerous>=2.0, click>=7.1.2 (open upper bound)",
+        "CHANGES.rst 'Version 2.0.0 / Released 2021-05-11': 'Bump minimum versions of other Pallets projects: Werkzeug >= 2, Jinja2 >= 3, MarkupSafe >= 2, ItsDangerous >= 2, Click >= 8.'",
+        "PyPI release history: Werkzeug 2.0.0, Jinja2 3.0.0, MarkupSafe 2.0.0, itsdangerous 2.0.0, click 8.0.0 ALL published 2021-05-11 (2 days before this commit) -- a coordinated Pallets-ecosystem release that setup.py's unpinned lower bounds point directly at",
+        "requirements/tests.txt (pip-compile lock) does NOT pin Werkzeug/Jinja2/click/itsdangerous/MarkupSafe -- those are install_requires of the package itself, not of the tests.in lock target, so the lockfile alone is insufficient evidence"
+      ],
+      "selected_python_version": "3.9",
+      "selection_rationale": "Newest interpreter listed first in the repo's own tox envlist.",
+      "dependency_pin_reconstruction": {
+        "problem": "Phase 2's plain 'pip install -e .' resolved Werkzeug/Jinja2/etc. to whatever was newest on PyPI at INSTALL time (mid-2026), many major versions ahead of what Flask 2.0.0-era code expects (e.g. werkzeug.urls.url_quote and other names removed in Werkzeug >=2.3), producing a real import/startup failure that is NOT the benchmark's intended bug.",
+        "fix": "Pin Werkzeug==2.0.0, Jinja2==3.0.0, MarkupSafe==2.0.0, itsdangerous==2.0.0, click==8.0.0 -- reconstructed from CHANGES.rst's explicit minimum-version bump combined with each package's own PyPI release date landing exactly 2021-05-11, not chosen by trial-and-error.",
+        "source": "repo CHANGES.rst (in-repo) + PyPI JSON API release history (https://pypi.org/pypi/<pkg>/json), cross-checked for consistency"
+      },
+      "build_tool": "pip (no compiled/native build step)"
+    },
+    "py-pytest-7168": {
+      "commit_date": "2020-05-05T23:34:05+03:00",
+      "evidence": [
+        "setup.cfg: python_requires = >=3.5",
+        ".github/workflows/main.yml build matrix names: windows/ubuntu/macos combined with py35, py36, py37, py37-pluggy, py37-freeze, py38 (ubuntu-py38 is the newest tested)"
+      ],
+      "selected_python_version": "3.8",
+      "selection_rationale": "Newest interpreter explicitly present in the repo's own CI matrix (ubuntu-py38) as of this commit.",
+      "dependency_install_evidence": "tox-driven; CI matrix installs via 'pip install --upgrade pip' then project-specific tox envs",
+      "build_tool": "pip + tox"
+    },
+    "py-pytest-7373": {
+      "commit_date": "2020-06-15T19:41:21+03:00",
+      "evidence": [
+        "setup.cfg: python_requires = >=3.5",
+        ".github/workflows/main.yml build matrix names now include ubuntu-py39 in addition to py35-py38 (newest tested)"
+      ],
+      "selected_python_version": "3.9",
+      "selection_rationale": "Newest interpreter explicitly present in the repo's own CI matrix (ubuntu-py39) as of this commit -- the matrix grew a py39 entry between the 7168 and 7373 commits, evidence the repo itself moved its tested ceiling forward.",
+      "dependency_install_evidence": "tox-driven; same CI structure as py-pytest-7168",
+      "build_tool": "pip + tox"
+    },
+    "py-sympy-15345": {
+      "commit_date": "2018-10-04T10:09:16+02:00",
+      "evidence": [
+        "setup.py classifiers: Python :: 2.7, 3.4, 3.5, 3.6",
+        ".travis.yml: 'python: [2.7, 3.4, 3.5, 3.6]' (newest tested: 3.6)"
+      ],
+      "selected_python_version": "3.6",
+      "selection_rationale": "Newest interpreter explicitly present in the repo's own .travis.yml matrix as of this commit.",
+      "dependency_install_evidence": "no requirements.txt; setup.py has no install_requires beyond stdlib for core sympy; test deps (pytest not used -- sympy uses its own test runner) resolved via base install",
+      "build_tool": "pip (no compiled/native build step for core sympy at this commit)"
+    }
+  },
+  "java_tasks": {
+    "java-mockito-3129": {
+      "wrapper": {"type": "gradle", "source": "repository_wrapper", "distribution_url": "gradle-8.2-bin.zip"},
+      "evidence": [
+        ".github/workflows/ci.yml: explicit 'java-version: 17' (repeated across matrix jobs)"
+      ],
+      "selected_jdk": "17",
+      "selection_source": "benchmark_metadata_via_ci_workflow"
+    },
+    "java-jackson-core-183": {
+      "wrapper": {"type": "none", "source": "other"},
+      "evidence": [
+        "pom.xml has no explicit maven.compiler.source/target/release; inherits from jackson-parent 2.5 (not locally resolvable offline)",
+        "no CI workflow found at this commit with an explicit JDK pin"
+      ],
+      "selected_jdk": "8",
+      "selection_source": "other",
+      "selection_caveat": "Weakest-evidence Java selection in this set: no explicit in-repo pin was found. JDK 8 was chosen as the oldest-LTS-and-therefore-safest choice for a jackson-core-era (pre-2.6) module whose parent POM targets old bytecode; this should be treated as a documented inference, not a confirmed historical pin, and is recorded here rather than silently assumed.",
+      "build_tool_fallback": "no wrapper present -- uses the qualification-acquired standalone Maven 3.9.9 (.toolchains/maven), the newest reasonable Maven release compatible with a plain 'mvn test' invocation; not itself evidence of the historical Maven version, since none was declared in-repo"
+    },
+    "java-gson-1093": {
+      "wrapper": {"type": "none", "source": "other"},
+      "evidence": [
+        "pom.xml: <maven-compiler-plugin> configured with <source>1.6</source> <target>1.6</target> via <java.version>1.6</java.version> property"
+      ],
+      "selected_jdk": "8",
+      "selection_source": "repository_config",
+      "selection_rationale": "JDK 8 is the newest Temurin release that still supports '-target 6' bytecode generation (removed starting JDK 9's stricter cross-compilation requirements without an explicit bootclasspath); required to satisfy the repo's own declared target=1.6.",
+      "build_tool_fallback": "no wrapper present -- uses the qualification-acquired standalone Maven 3.9.9 (.toolchains/maven)"
+    },
+    "java-jib-4144": {
+      "wrapper": {"type": "gradle", "source": "repository_wrapper", "distribution_url": "gradle-6.9.2-bin.zip"},
+      "evidence": [
+        "build.gradle: sourceCompatibility = targetCompatibility = 1.8 (bytecode floor only, not the build JDK)",
+        ".github/workflows/unit-tests.yml: matrix 'java: [8, 11]'",
+        ".github/workflows/sonar.yml: explicit 'java-version: 11'"
+      ],
+      "selected_jdk": "11",
+      "selection_source": "benchmark_metadata_via_ci_workflow",
+      "selection_rationale": "Chosen from within the repo's own tested CI matrix (java: [8, 11]); 11 is also what the repo's own sonar/analysis workflow standardizes on."
+    },
+    "java-jackson-databind-3666": {
+      "wrapper": {"type": "maven", "source": "repository_wrapper", "distribution_url": "apache-maven-3.8.5-bin.zip"},
+      "evidence": [
+        ".github/workflows/main.yml: matrix 'java_version: [\"8\", \"11\"]' with an explicit comment 'JDK 17 has a few failures so cannot yet enable for this module'"
+      ],
+      "selected_jdk": "11",
+      "selection_source": "benchmark_metadata_via_ci_workflow",
+      "selection_rationale": "Strongest-evidence Java selection in this set: the repo's own CI comment explicitly rules out JDK 17 and tests 8/11; 11 chosen as the newer of the two tested versions."
+    },
+    "java-logstash-16579": {
+      "wrapper": {"type": "gradle", "source": "repository_wrapper", "distribution_url": "gradle-8.7-bin.zip"},
+      "evidence": [
+        "build.gradle: sourceCompatibility = targetCompatibility = JavaVersion.VERSION_11 (explicit in-repo declaration)",
+        "no more specific CI-level JDK pin found in .buildkite/ pipelines within the time spent searching"
+      ],
+      "selected_jdk": "11",
+      "selection_source": "repository_config"
+    }
+  }
+}

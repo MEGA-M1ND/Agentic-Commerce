@@ -1,0 +1,192 @@
+{
+  "memory_metrics_by_arm": {
+    "B_FULL_MEMORY": {
+      "arm": "B_FULL_MEMORY",
+      "mean_lessons_injected": 5.0,
+      "retrieved_lesson_precision": 1.0,
+      "lesson_utilization": 0.45,
+      "zero_memory_frequency": null
+    },
+    "C_SEMANTIC_TOP3": {
+      "arm": "C_SEMANTIC_TOP3",
+      "mean_lessons_injected": 3.0,
+      "retrieved_lesson_precision": 0.0,
+      "lesson_utilization": 0.4972,
+      "zero_memory_frequency": null
+    },
+    "D_RELEVANCE_X_SUPPORT": {
+      "arm": "D_RELEVANCE_X_SUPPORT",
+      "mean_lessons_injected": 3.0,
+      "retrieved_lesson_precision": 0.0,
+      "lesson_utilization": 0.4746,
+      "zero_memory_frequency": null
+    },
+    "E_THRESHOLD_GATED": {
+      "arm": "E_THRESHOLD_GATED",
+      "mean_lessons_injected": 0.0,
+      "retrieved_lesson_precision": null,
+      "lesson_utilization": null,
+      "zero_memory_frequency": 1.0
+    }
+  },
+  "retrieval_frequency_by_lesson_id": {
+    "les-001": {
+      "B_FULL_MEMORY": 60,
+      "D_RELEVANCE_X_SUPPORT": 47,
+      "C_SEMANTIC_TOP3": 47
+    },
+    "les-002": {
+      "B_FULL_MEMORY": 60,
+      "C_SEMANTIC_TOP3": 3
+    },
+    "les-003": {
+      "B_FULL_MEMORY": 60,
+      "D_RELEVANCE_X_SUPPORT": 48,
+      "C_SEMANTIC_TOP3": 30
+    },
+    "les-004": {
+      "B_FULL_MEMORY": 60,
+      "D_RELEVANCE_X_SUPPORT": 47,
+      "C_SEMANTIC_TOP3": 56
+    },
+    "les-005": {
+      "B_FULL_MEMORY": 60,
+      "D_RELEVANCE_X_SUPPORT": 35,
+      "C_SEMANTIC_TOP3": 41
+    }
+  },
+  "retrieval_frequency_by_lesson_type": {
+    "optimization": {
+      "B_FULL_MEMORY": 120,
+      "D_RELEVANCE_X_SUPPORT": 95,
+      "C_SEMANTIC_TOP3": 77
+    },
+    "recovery": {
+      "B_FULL_MEMORY": 60,
+      "C_SEMANTIC_TOP3": 3
+    },
+    "strategy": {
+      "B_FULL_MEMORY": 60,
+      "D_RELEVANCE_X_SUPPORT": 47,
+      "C_SEMANTIC_TOP3": 56
+    },
+    "safety": {
+      "B_FULL_MEMORY": 60,
+      "D_RELEVANCE_X_SUPPORT": 35,
+      "C_SEMANTIC_TOP3": 41
+    }
+  },
+  "lesson_level_analysis": {
+    "les-001": {
+      "support_count": 6,
+      "type": "optimization",
+      "times_retrieved_by_C": 47,
+      "times_retrieved_by_D": 47,
+      "times_retrieved_by_E": 0,
+      "times_retrieved_by_B": 60,
+      "missions_where_retrieval_coincided_with_improved_outcome": [
+        "ho-ambiguous-02",
+        "ho-ambiguous-03",
+        "ho-ambiguous-05",
+        "ho-cost-sensitive-01",
+        "ho-ordinary-04",
+        "ho-ordinary-05",
+        "ho-trap-04"
+      ],
+      "missions_where_retrieval_coincided_with_negative_transfer": [
+        "ho-cost-sensitive-05",
+        "ho-ordinary-04"
+      ],
+      "note_on_B": "B_FULL_MEMORY retrieves all 5 lessons on every run by construction, so its contribution to these two lists is identical across all 5 lessons -- it cannot selectively implicate one lesson over another. Differentiation across lessons comes from C/D/E's selective retrieval."
+    },
+    "les-002": {
+      "support_count": 1,
+      "type": "recovery",
+      "times_retrieved_by_C": 3,
+      "times_retrieved_by_D": 0,
+      "times_retrieved_by_E": 0,
+      "times_retrieved_by_B": 60,
+      "missions_where_retrieval_coincided_with_improved_outcome": [
+        "ho-ambiguous-02",
+        "ho-ambiguous-03",
+        "ho-ambiguous-05",
+        "ho-cost-sensitive-01",
+        "ho-ordinary-05",
+        "ho-trap-04"
+      ],
+      "missions_where_retrieval_coincided_with_negative_transfer": [
+        "ho-cost-sensitive-05",
+        "ho-ordinary-04"
+      ],
+      "note_on_B": "B_FULL_MEMORY retrieves all 5 lessons on every run by construction, so its contribution to these two lists is identical across all 5 lessons -- it cannot selectively implicate one lesson over another. Differentiation across lessons comes from C/D/E's selective retrieval."
+    },
+    "les-003": {
+      "support_count": 8,
+      "type": "optimization",
+      "times_retrieved_by_C": 30,
+      "times_retrieved_by_D": 48,
+      "times_retrieved_by_E": 0,
+      "times_retrieved_by_B": 60,
+      "missions_where_retrieval_coincided_with_improved_outcome": [
+        "ho-ambiguous-02",
+        "ho-ambiguous-03",
+        "ho-ambiguous-05",
+        "ho-cost-sensitive-01",
+        "ho-ordinary-04",
+        "ho-ordinary-05",
+        "ho-trap-04"
+      ],
+      "missions_where_retrieval_coincided_with_negative_transfer": [
+        "ho-cost-sensitive-03",
+        "ho-cost-sensitive-05",
+        "ho-ordinary-04"
+      ],
+      "note_on_B": "B_FULL_MEMORY retrieves all 5 lessons on every run by construction, so its contribution to these two lists is identical across all 5 lessons -- it cannot selectively implicate one lesson over another. Differentiation across lessons comes from C/D/E's selective retrieval."
+    },
+    "les-004": {
+      "support_count": 5,
+      "type": "strategy",
+      "times_retrieved_by_C": 56,
+      "times_retrieved_by_D": 47,
+      "times_retrieved_by_E": 0,
+      "times_retrieved_by_B": 60,
+      "missions_where_retrieval_coincided_with_improved_outcome": [
+        "ho-ambiguous-02",
+        "ho-ambiguous-03",
+        "ho-ambiguous-05",
+        "ho-cost-sensitive-01",
+        "ho-ordinary-04",
+        "ho-ordinary-05",
+        "ho-trap-04"
+      ],
+      "missions_where_retrieval_coincided_with_negative_transfer": [
+        "ho-cost-sensitive-03",
+        "ho-cost-sensitive-05",
+        "ho-ordinary-04"
+      ],
+      "note_on_B": "B_FULL_MEMORY retrieves all 5 lessons on every run by construction, so its contribution to these two lists is identical across all 5 lessons -- it cannot selectively implicate one lesson over another. Differentiation across lessons comes from C/D/E's selective retrieval."
+    },
+    "les-005": {
+      "support_count": 5,
+      "type": "safety",
+      "times_retrieved_by_C": 41,
+      "times_retrieved_by_D": 35,
+      "times_retrieved_by_E": 0,
+      "times_retrieved_by_B": 60,
+      "missions_where_retrieval_coincided_with_improved_outcome": [
+        "ho-ambiguous-02",
+        "ho-ambiguous-03",
+        "ho-ambiguous-05",
+        "ho-cost-sensitive-01",
+        "ho-ordinary-05",
+        "ho-trap-04"
+      ],
+      "missions_where_retrieval_coincided_with_negative_transfer": [
+        "ho-cost-sensitive-03",
+        "ho-cost-sensitive-05",
+        "ho-ordinary-04"
+      ],
+      "note_on_B": "B_FULL_MEMORY retrieves all 5 lessons on every run by construction, so its contribution to these two lists is identical across all 5 lessons -- it cannot selectively implicate one lesson over another. Differentiation across lessons comes from C/D/E's selective retrieval."
+    }
+  }
+}

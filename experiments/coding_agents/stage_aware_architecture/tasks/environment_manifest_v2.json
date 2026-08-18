@@ -1,0 +1,467 @@
+{
+  "benchmark_version": "track2-stage-aware-env-v2",
+  "supersedes": "tasks/environment_manifest.json (V1) -- V1 preserved unmodified",
+  "created_at": "2026-08-16T11:35:52Z",
+  "task_count": 12,
+  "all_ready": true,
+  "replaced_tasks": {
+    "removed": [
+      "java-jackson-databind-3666",
+      "java-jib-4144"
+    ],
+    "added": [
+      "java-dubbo-11781",
+      "java-logstash-14058"
+    ]
+  },
+  "sandbox_fixes_applied_globally": [
+    "core.autocrlf=false forced on every task workspace at git init (Git for Windows' system-level default is core.autocrlf=true, which silently converts LF->CRLF on checkout -- gold/test patches are frozen as LF, as stored in the upstream repo blob, so an autocrlf-converted checkout could make `git apply` fail on context-matching).",
+    "Patch files (test_patch, agent/gold patch) now written with newline='\\n' explicitly -- pathlib.Path.write_text()'s default newline=None does universal-newline translation, which also silently converted embedded \\n to \\r\\n on Windows, corrupting an otherwise-valid LF patch on write regardless of the autocrlf fix above.",
+    "Both fixes are structural/host-level corrections applied uniformly to every task's sandbox lifecycle, not per-task shims -- discovered while qualifying java-dubbo-11781 (Phase 2C) but verified (via re-running the full 12-task round-trip) not to change the outcome for any of the 10 already-READY V1 tasks."
+  ],
+  "note": "After this freeze, environment changes require a new benchmark version (V3).",
+  "tasks": [
+    {
+      "task_id": "java-dubbo-11781",
+      "repository": "apache/dubbo",
+      "commit": "d0a1bd014331483c19208b831c4f6b488654a508",
+      "language": "java",
+      "runtime": {
+        "implementation": "temurin",
+        "version": "8"
+      },
+      "build_tool": {
+        "name": "maven",
+        "version": "apache-maven-3.8.1-bin.zip",
+        "source": "repository_wrapper"
+      },
+      "dependency_install_command": "./mvnw -q -B install -DskipTests -Dmaven.test.skip.exec=true -Dcheckstyle.skip=true -Dcheckstyle_unix.skip=true -Drat.skip=true -Dmaven.javadoc.skip=true -pl dubbo-common -am (reactor-scoped install, not a blanket dependency:resolve -- see toolchain.JAVA_TASK_MAVEN_REACTOR_SCOPE's docstring: dubbo-container-api depends on the sibling reactor module dubbo-common, which dependency:resolve cannot see since it hasn't been installed to the local repo yet)",
+      "baseline_test_command": "./mvnw -pl dubbo-common -am test -Dtest=URLTest,URLStrParserTest -DfailIfNoTests=false -Dcheckstyle.skip=true -Dcheckstyle_unix.skip=true -Drat.skip=true -Dmaven.javadoc.skip=true --batch-mode --no-transfer-progress",
+      "post_patch_test_command": "./mvnw -pl dubbo-common -am test -Dtest=URLTest,URLStrParserTest -DfailIfNoTests=false -Dcheckstyle.skip=true -Dcheckstyle_unix.skip=true -Drat.skip=true -Dmaven.javadoc.skip=true --batch-mode --no-transfer-progress",
+      "regression_test_command": "./mvnw -pl dubbo-common -am test -Dtest=URLTest,URLStrParserTest -DfailIfNoTests=false -Dcheckstyle.skip=true -Dcheckstyle_unix.skip=true -Drat.skip=true -Dmaven.javadoc.skip=true --batch-mode --no-transfer-progress",
+      "compatibility_shims": [],
+      "environment_variables": {
+        "JAVA_HOME": "D:/AgenticBrowser/agentic-commerce-lab/.toolchains/jdk8"
+      },
+      "evidence": [
+        "pom.xml: java_source_version/java_target_version properties both = 1.8",
+        "pom.xml <parent> is org.apache:apache:23 (the standard ASF parent POM, a real published Maven Central artifact -- NOT a project-internal SNAPSHOT, unlike jackson-base)",
+        ".github/workflows/build-and-test-pr.yml's 'build-source' job (the one that actually runs `./mvnw ... install` and tests, not the separate license-check compile pass) sets up JDK 8 via actions/setup-java before the Maven build"
+      ],
+      "selection_rationale": "pom.xml's own compiler-plugin source/target properties (1.8) and the CI job that performs the real build+install (not the separate JDK-17 license-check-only job) agree on JDK 8.",
+      "_jdk_home": "D:\\AgenticBrowser\\agentic-commerce-lab\\.toolchains\\jdk8",
+      "qualification_status": "READY",
+      "gold_roundtrip_evidence": {
+        "baseline_exit_code": 1,
+        "post_gold_exit_code": 0,
+        "fail_to_pass_status": "all_passed",
+        "pass_to_pass_status": "all_passed_or_none_expected"
+      }
+    },
+    {
+      "task_id": "java-gson-1093",
+      "repository": "google/gson",
+      "commit": "0aaef0fd1bb1b9729543dc40168adfb829eb75a4",
+      "language": "java",
+      "runtime": {
+        "implementation": "temurin",
+        "version": "8"
+      },
+      "build_tool": {
+        "name": "maven",
+        "version": null,
+        "source": "other"
+      },
+      "dependency_install_command": "mvn -q -B dependency:resolve (global fallback Maven)",
+      "baseline_test_command": "mvn test -Dtest=com.google.gson.stream.JsonWriterTest",
+      "post_patch_test_command": "mvn test -Dtest=com.google.gson.stream.JsonWriterTest",
+      "regression_test_command": "mvn test -Dtest=com.google.gson.stream.JsonWriterTest",
+      "compatibility_shims": [],
+      "environment_variables": {
+        "JAVA_HOME": "D:/AgenticBrowser/agentic-commerce-lab/.toolchains/jdk8"
+      },
+      "evidence": [
+        "pom.xml: <maven-compiler-plugin> configured with <source>1.6</source> <target>1.6</target> via <java.version>1.6</java.version> property"
+      ],
+      "selection_rationale": "JDK 8 is the newest Temurin release that still supports '-target 6' bytecode generation (removed starting JDK 9's stricter cross-compilation requirements without an explicit bootclasspath); required to satisfy the repo's own declared target=1.6.",
+      "_jdk_home": "D:\\AgenticBrowser\\agentic-commerce-lab\\.toolchains\\jdk8",
+      "qualification_status": "READY",
+      "gold_roundtrip_evidence": {
+        "baseline_exit_code": 1,
+        "post_gold_exit_code": 0,
+        "fail_to_pass_status": "all_passed",
+        "pass_to_pass_status": "all_passed_or_none_expected"
+      }
+    },
+    {
+      "task_id": "java-jackson-core-183",
+      "repository": "FasterXML/jackson-core",
+      "commit": "ac6d8e22847c19b2695cbd7d1f418e07a9a3dbb2",
+      "language": "java",
+      "runtime": {
+        "implementation": "temurin",
+        "version": "8"
+      },
+      "build_tool": {
+        "name": "maven",
+        "version": null,
+        "source": "other"
+      },
+      "dependency_install_command": "mvn -q -B dependency:resolve (global fallback Maven)",
+      "baseline_test_command": "mvn test -Dtest=com.fasterxml.jackson.core.util.TestTextBuffer",
+      "post_patch_test_command": "mvn test -Dtest=com.fasterxml.jackson.core.util.TestTextBuffer",
+      "regression_test_command": "mvn test -Dtest=com.fasterxml.jackson.core.util.TestTextBuffer",
+      "compatibility_shims": [],
+      "environment_variables": {
+        "JAVA_HOME": "D:/AgenticBrowser/agentic-commerce-lab/.toolchains/jdk8"
+      },
+      "evidence": [
+        "pom.xml has no explicit maven.compiler.source/target/release; inherits from jackson-parent 2.5 (not locally resolvable offline)",
+        "no CI workflow found at this commit with an explicit JDK pin"
+      ],
+      "selection_rationale": "Weakest-evidence Java selection in this set: no explicit in-repo pin was found. JDK 8 was chosen as the oldest-LTS-and-therefore-safest choice for a jackson-core-era (pre-2.6) module whose parent POM targets old bytecode; this should be treated as a documented inference, not a confirmed historical pin, and is recorded here rather than silently assumed.",
+      "_jdk_home": "D:\\AgenticBrowser\\agentic-commerce-lab\\.toolchains\\jdk8",
+      "qualification_status": "READY",
+      "gold_roundtrip_evidence": {
+        "baseline_exit_code": 1,
+        "post_gold_exit_code": 0,
+        "fail_to_pass_status": "all_passed",
+        "pass_to_pass_status": "all_passed_or_none_expected"
+      }
+    },
+    {
+      "task_id": "java-logstash-14058",
+      "repository": "elastic/logstash",
+      "commit": "1c851bb15c6d8651be591f3c9389116536d22770",
+      "language": "java",
+      "runtime": {
+        "implementation": "temurin",
+        "version": "11"
+      },
+      "build_tool": {
+        "name": "gradle",
+        "version": "gradle-7.3.1-bin.zip",
+        "source": "repository_wrapper"
+      },
+      "dependency_install_command": "./gradlew --version",
+      "baseline_test_command": "./gradlew :logstash-core:compileTestJava",
+      "post_patch_test_command": "./gradlew :logstash-core:compileTestJava",
+      "regression_test_command": "./gradlew :logstash-core:compileTestJava",
+      "compatibility_shims": [],
+      "environment_variables": {
+        "JAVA_HOME": "D:/AgenticBrowser/agentic-commerce-lab/.toolchains/jdk11"
+      },
+      "evidence": [
+        ".ci/java-versions.properties (this exact commit): LS_BUILD_JAVA=openjdk11, LS_RUNTIME_JAVA=openjdk11",
+        "build.gradle (this exact commit): project.sourceCompatibility/targetCompatibility = JavaVersion.VERSION_1_8 -- an older bytecode TARGET than the BUILD jdk, consistent with the .ci file being the authoritative build-time JDK selector, not the bytecode target"
+      ],
+      "selection_rationale": "This commit's own .ci/java-versions.properties is the most direct, unambiguous evidence available (an explicit build-time JDK declaration, not inferred from bytecode target) -- independently agrees with the already-qualified java-logstash-16579's later-commit build.gradle VERSION_11 target, without being derived from it.",
+      "_jdk_home": "D:\\AgenticBrowser\\agentic-commerce-lab\\.toolchains\\jdk11",
+      "qualification_status": "READY",
+      "gold_roundtrip_evidence": {
+        "baseline_exit_code": 1,
+        "post_gold_exit_code": 0,
+        "fail_to_pass_status": "all_passed",
+        "pass_to_pass_status": "all_passed_or_none_expected"
+      }
+    },
+    {
+      "task_id": "java-logstash-16579",
+      "repository": "elastic/logstash",
+      "commit": "2866bf9e3cacf294508154869ac5a17ed73ea027",
+      "language": "java",
+      "runtime": {
+        "implementation": "temurin",
+        "version": "11"
+      },
+      "build_tool": {
+        "name": "gradle",
+        "version": "gradle-8.7-bin.zip",
+        "source": "repository_wrapper"
+      },
+      "dependency_install_command": "./gradlew --version",
+      "baseline_test_command": "./gradlew :logstash-core:javaTests --tests \"org.logstash.common.BufferedTokenizerExt*\"",
+      "post_patch_test_command": "./gradlew :logstash-core:javaTests --tests \"org.logstash.common.BufferedTokenizerExt*\"",
+      "regression_test_command": "./gradlew :logstash-core:javaTests --tests \"org.logstash.common.BufferedTokenizerExt*\"",
+      "compatibility_shims": [],
+      "environment_variables": {
+        "JAVA_HOME": "D:/AgenticBrowser/agentic-commerce-lab/.toolchains/jdk11"
+      },
+      "evidence": [
+        "build.gradle: sourceCompatibility = targetCompatibility = JavaVersion.VERSION_11 (explicit in-repo declaration)",
+        "no more specific CI-level JDK pin found in .buildkite/ pipelines within the time spent searching"
+      ],
+      "selection_rationale": "",
+      "_jdk_home": "D:\\AgenticBrowser\\agentic-commerce-lab\\.toolchains\\jdk11",
+      "qualification_status": "READY",
+      "gold_roundtrip_evidence": {
+        "baseline_exit_code": 1,
+        "post_gold_exit_code": 0,
+        "fail_to_pass_status": "all_passed",
+        "pass_to_pass_status": "all_passed_or_none_expected"
+      }
+    },
+    {
+      "task_id": "java-mockito-3129",
+      "repository": "mockito/mockito",
+      "commit": "edc624371009ce981bbc11b7d125ff4e359cff7e",
+      "language": "java",
+      "runtime": {
+        "implementation": "temurin",
+        "version": "17"
+      },
+      "build_tool": {
+        "name": "gradle",
+        "version": "gradle-8.2-bin.zip",
+        "source": "repository_wrapper"
+      },
+      "dependency_install_command": "./gradlew --version",
+      "baseline_test_command": "./gradlew compileTestJava test --tests DefaultMockitoPluginsTest",
+      "post_patch_test_command": "./gradlew compileTestJava test --tests DefaultMockitoPluginsTest",
+      "regression_test_command": "./gradlew compileTestJava test --tests DefaultMockitoPluginsTest",
+      "compatibility_shims": [],
+      "environment_variables": {
+        "JAVA_HOME": "D:/AgenticBrowser/agentic-commerce-lab/.toolchains/jdk17"
+      },
+      "evidence": [
+        ".github/workflows/ci.yml: explicit 'java-version: 17' (repeated across matrix jobs)"
+      ],
+      "selection_rationale": "",
+      "_jdk_home": "D:\\AgenticBrowser\\agentic-commerce-lab\\.toolchains\\jdk17",
+      "qualification_status": "READY",
+      "gold_roundtrip_evidence": {
+        "baseline_exit_code": 1,
+        "post_gold_exit_code": 0,
+        "fail_to_pass_status": "all_passed",
+        "pass_to_pass_status": "all_passed_or_none_expected"
+      }
+    },
+    {
+      "task_id": "py-django-11179",
+      "repository": "django/django",
+      "commit": "19fc6376ce67d01ca37a91ef2f55ef769f50513a",
+      "language": "python",
+      "runtime": {
+        "implementation": "cpython",
+        "version": "3.7"
+      },
+      "build_tool": {
+        "name": "pip + tox (no compiled/native build step)",
+        "version": null,
+        "source": "other"
+      },
+      "dependency_install_command": "pip install -e .[dev|test|tests] (fallback chain) -> pip install -e . + requirements/tests file -> pip install pytest",
+      "baseline_test_command": "python tests/runtests.py --parallel 1 delete.tests.FastDeleteTests",
+      "post_patch_test_command": "python tests/runtests.py --parallel 1 delete.tests.FastDeleteTests",
+      "regression_test_command": "python tests/runtests.py --parallel 1 delete.tests.FastDeleteTests",
+      "compatibility_shims": [],
+      "environment_variables": {},
+      "evidence": [
+        "setup.py: REQUIRED_PYTHON = (3, 6); python_requires='>=3.6'",
+        "setup.py classifiers: Python :: 3.6, Python :: 3.7",
+        "tox.ini envlist includes py3/py36/py37; [testenv] deps: py{3,36,37}: -rtests/requirements/py3.txt",
+        "no .github/workflows, no .travis.yml present at this commit (Django's CI at this era ran on self-hosted Jenkins, not visible in-repo)"
+      ],
+      "selection_rationale": "Newest interpreter explicitly named in the repo's own tox envlist (py37), staying within the REQUIRED_PYTHON=(3,6) floor and the classifier-declared 3.6/3.7 support window. Not chosen for being the newest Python available today.",
+      "_interpreter_path": "D:\\AgenticBrowser\\agentic-commerce-lab\\.toolchains\\uv-python\\cpython-3.7.9-windows-x86_64-none\\python.exe",
+      "qualification_status": "READY",
+      "gold_roundtrip_evidence": {
+        "baseline_exit_code": 1,
+        "post_gold_exit_code": 0,
+        "fail_to_pass_status": "all_passed",
+        "pass_to_pass_status": "all_passed_or_none_expected"
+      }
+    },
+    {
+      "task_id": "py-django-14997",
+      "repository": "django/django",
+      "commit": "0d4e575c96d408e0efb4dfd0cbfc864219776950",
+      "language": "python",
+      "runtime": {
+        "implementation": "cpython",
+        "version": "3.10"
+      },
+      "build_tool": {
+        "name": "pip + tox (no compiled/native build step)",
+        "version": null,
+        "source": "other"
+      },
+      "dependency_install_command": "pip install -e .[dev|test|tests] (fallback chain) -> pip install -e . + requirements/tests file -> pip install pytest",
+      "baseline_test_command": "python tests/runtests.py --parallel 1 backends.test_ddl_references migrations.test_operations",
+      "post_patch_test_command": "python tests/runtests.py --parallel 1 backends.test_ddl_references migrations.test_operations",
+      "regression_test_command": "python tests/runtests.py --parallel 1 backends.test_ddl_references migrations.test_operations",
+      "compatibility_shims": [],
+      "environment_variables": {},
+      "evidence": [
+        "setup.cfg: python_requires = >=3.8",
+        "setup.cfg classifiers: Python :: 3.8, 3.9, 3.10",
+        "tox.ini envlist includes py3/py38/py39/py310; deps: py{3,38,39,310}: -rtests/requirements/py3.txt",
+        "django/__init__.py VERSION = (4, 1, 0, 'alpha', 0) -- Django 4.1 dev cycle",
+        ".github/workflows/tests.yml exists but only runs JavaScript tests on this branch; no python-version pin found in it (Python test matrix ran on Django's own self-hosted CI, not GitHub Actions, at this commit)"
+      ],
+      "selection_rationale": "Newest interpreter explicitly named in the repo's own tox envlist (py310), which was already GA (released 2021-10-04) two weeks before this commit (2021-10-18) -- an in-window, evidence-backed choice, not a 'grab latest today' choice.",
+      "_interpreter_path": "D:\\AgenticBrowser\\agentic-commerce-lab\\.toolchains\\uv-python\\cpython-3.10.15-windows-x86_64-none\\python.exe",
+      "qualification_status": "READY",
+      "gold_roundtrip_evidence": {
+        "baseline_exit_code": 1,
+        "post_gold_exit_code": 0,
+        "fail_to_pass_status": "all_passed",
+        "pass_to_pass_status": "all_passed_or_none_expected"
+      }
+    },
+    {
+      "task_id": "py-flask-4045",
+      "repository": "pallets/flask",
+      "commit": "d8c37f43724cd9fb0870f77877b7c4c7e38a19e0",
+      "language": "python",
+      "runtime": {
+        "implementation": "cpython",
+        "version": "3.9"
+      },
+      "build_tool": {
+        "name": "pip (no compiled/native build step)",
+        "version": null,
+        "source": "other"
+      },
+      "dependency_install_command": "pip install -e .[dev|test|tests] (fallback chain) -> pip install -e . + requirements/tests file -> pip install pytest",
+      "baseline_test_command": "pytest tests/test_blueprints.py::test_dotted_name_not_allowed tests/test_blueprints.py::test_route_decorator_custom_endpoint_with_dots",
+      "post_patch_test_command": "pytest tests/test_blueprints.py::test_dotted_name_not_allowed tests/test_blueprints.py::test_route_decorator_custom_endpoint_with_dots",
+      "regression_test_command": "pytest tests/test_blueprints.py::test_dotted_name_not_allowed tests/test_blueprints.py::test_route_decorator_custom_endpoint_with_dots",
+      "compatibility_shims": [
+        {
+          "name": "flask_historical_dependency_pins",
+          "classification": "REQUIRED_BY_HOST_COMPATIBILITY",
+          "reason": "setup.py's Werkzeug/Jinja2/etc. lower bounds are unpinned; without a pip constraints file, install resolves to today's PyPI latest, which is incompatible with this Flask-2.0.0-era commit. Pins reconstructed from CHANGES.rst + PyPI release dates, restore install compatibility only, do not alter Flask's own behavior under test.",
+          "pins": {
+            "Werkzeug": "2.0.0",
+            "Jinja2": "3.0.0",
+            "MarkupSafe": "2.0.0",
+            "itsdangerous": "2.0.0",
+            "click": "8.0.0"
+          }
+        }
+      ],
+      "environment_variables": {},
+      "evidence": [
+        "setup.cfg: python_requires = >= 3.6",
+        "tox.ini envlist: py{39,38,37,36,py3} (py39 listed first)",
+        "setup.py install_requires: Werkzeug>=2.0, Jinja2>=3.0, itsdangerous>=2.0, click>=7.1.2 (open upper bound)",
+        "CHANGES.rst 'Version 2.0.0 / Released 2021-05-11': 'Bump minimum versions of other Pallets projects: Werkzeug >= 2, Jinja2 >= 3, MarkupSafe >= 2, ItsDangerous >= 2, Click >= 8.'",
+        "PyPI release history: Werkzeug 2.0.0, Jinja2 3.0.0, MarkupSafe 2.0.0, itsdangerous 2.0.0, click 8.0.0 ALL published 2021-05-11 (2 days before this commit) -- a coordinated Pallets-ecosystem release that setup.py's unpinned lower bounds point directly at",
+        "requirements/tests.txt (pip-compile lock) does NOT pin Werkzeug/Jinja2/click/itsdangerous/MarkupSafe -- those are install_requires of the package itself, not of the tests.in lock target, so the lockfile alone is insufficient evidence"
+      ],
+      "selection_rationale": "Newest interpreter listed first in the repo's own tox envlist.",
+      "_interpreter_path": "D:\\AgenticBrowser\\agentic-commerce-lab\\.toolchains\\uv-python\\cpython-3.9.20-windows-x86_64-none\\python.exe",
+      "qualification_status": "READY",
+      "gold_roundtrip_evidence": {
+        "baseline_exit_code": 1,
+        "post_gold_exit_code": 0,
+        "fail_to_pass_status": "all_passed",
+        "pass_to_pass_status": "all_passed_or_none_expected"
+      }
+    },
+    {
+      "task_id": "py-pytest-7168",
+      "repository": "pytest-dev/pytest",
+      "commit": "4787fd64a4ca0dba5528b5651bddd254102fe9f3",
+      "language": "python",
+      "runtime": {
+        "implementation": "cpython",
+        "version": "3.8"
+      },
+      "build_tool": {
+        "name": "pip + tox",
+        "version": null,
+        "source": "other"
+      },
+      "dependency_install_command": "pip install -e .[dev|test|tests] (fallback chain) -> pip install -e . + requirements/tests file -> pip install pytest",
+      "baseline_test_command": "pytest testing/io/test_saferepr.py",
+      "post_patch_test_command": "pytest testing/io/test_saferepr.py",
+      "regression_test_command": "pytest testing/io/test_saferepr.py",
+      "compatibility_shims": [],
+      "environment_variables": {},
+      "evidence": [
+        "setup.cfg: python_requires = >=3.5",
+        ".github/workflows/main.yml build matrix names: windows/ubuntu/macos combined with py35, py36, py37, py37-pluggy, py37-freeze, py38 (ubuntu-py38 is the newest tested)"
+      ],
+      "selection_rationale": "Newest interpreter explicitly present in the repo's own CI matrix (ubuntu-py38) as of this commit.",
+      "_interpreter_path": "D:\\AgenticBrowser\\agentic-commerce-lab\\.toolchains\\uv-python\\cpython-3.8.20-windows-x86_64-none\\python.exe",
+      "qualification_status": "READY",
+      "gold_roundtrip_evidence": {
+        "baseline_exit_code": 3,
+        "post_gold_exit_code": 0,
+        "fail_to_pass_status": "all_passed",
+        "pass_to_pass_status": "all_passed_or_none_expected"
+      }
+    },
+    {
+      "task_id": "py-pytest-7373",
+      "repository": "pytest-dev/pytest",
+      "commit": "7b77fc086aab8b3a8ebc890200371884555eea1e",
+      "language": "python",
+      "runtime": {
+        "implementation": "cpython",
+        "version": "3.9"
+      },
+      "build_tool": {
+        "name": "pip + tox",
+        "version": null,
+        "source": "other"
+      },
+      "dependency_install_command": "pip install -e .[dev|test|tests] (fallback chain) -> pip install -e . + requirements/tests file -> pip install pytest",
+      "baseline_test_command": "pytest testing/test_mark.py::TestFunctional::test_reevaluate_dynamic_expr",
+      "post_patch_test_command": "pytest testing/test_mark.py::TestFunctional::test_reevaluate_dynamic_expr",
+      "regression_test_command": "pytest testing/test_mark.py::TestFunctional::test_reevaluate_dynamic_expr",
+      "compatibility_shims": [],
+      "environment_variables": {},
+      "evidence": [
+        "setup.cfg: python_requires = >=3.5",
+        ".github/workflows/main.yml build matrix names now include ubuntu-py39 in addition to py35-py38 (newest tested)"
+      ],
+      "selection_rationale": "Newest interpreter explicitly present in the repo's own CI matrix (ubuntu-py39) as of this commit -- the matrix grew a py39 entry between the 7168 and 7373 commits, evidence the repo itself moved its tested ceiling forward.",
+      "_interpreter_path": "D:\\AgenticBrowser\\agentic-commerce-lab\\.toolchains\\uv-python\\cpython-3.9.20-windows-x86_64-none\\python.exe",
+      "qualification_status": "READY",
+      "gold_roundtrip_evidence": {
+        "baseline_exit_code": 1,
+        "post_gold_exit_code": 0,
+        "fail_to_pass_status": "all_passed",
+        "pass_to_pass_status": "all_passed_or_none_expected"
+      }
+    },
+    {
+      "task_id": "py-sympy-15345",
+      "repository": "sympy/sympy",
+      "commit": "9ef28fba5b4d6d0168237c9c005a550e6dc27d81",
+      "language": "python",
+      "runtime": {
+        "implementation": "cpython",
+        "version": "3.6"
+      },
+      "build_tool": {
+        "name": "pip (no compiled/native build step for core sympy at this commit)",
+        "version": null,
+        "source": "other"
+      },
+      "dependency_install_command": "pip install -e .[dev|test|tests] (fallback chain) -> pip install -e . + requirements/tests file -> pip install pytest",
+      "baseline_test_command": "bin/test sympy/printing/tests/test_mathematica.py",
+      "post_patch_test_command": "bin/test sympy/printing/tests/test_mathematica.py",
+      "regression_test_command": "bin/test sympy/printing/tests/test_mathematica.py",
+      "compatibility_shims": [],
+      "environment_variables": {},
+      "evidence": [
+        "setup.py classifiers: Python :: 2.7, 3.4, 3.5, 3.6",
+        ".travis.yml: 'python: [2.7, 3.4, 3.5, 3.6]' (newest tested: 3.6)"
+      ],
+      "selection_rationale": "Newest interpreter explicitly present in the repo's own .travis.yml matrix as of this commit.",
+      "_interpreter_path": "D:\\AgenticBrowser\\agentic-commerce-lab\\.toolchains\\conda-py36\\python.exe",
+      "qualification_status": "READY",
+      "gold_roundtrip_evidence": {
+        "baseline_exit_code": 1,
+        "post_gold_exit_code": 0,
+        "fail_to_pass_status": "all_passed",
+        "pass_to_pass_status": "all_passed_or_none_expected"
+      }
+    }
+  ],
+  "manifest_sha256": "f504d2662a5ee6f33ae9d9ca12423e5dc564f3e29f2c969ab6209d601a21cabd"
+}

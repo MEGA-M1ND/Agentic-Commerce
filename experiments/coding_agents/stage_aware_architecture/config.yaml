@@ -1,0 +1,158 @@
+# Track 2 — Stage-Aware Coding-Agent Architecture
+#
+# Independent of Track 1 (economic-agent work under app/ and
+# experiments/economic_agent/). No code or config here is imported by, or
+# imports, anything from Track 1.
+
+experiment_id: "T2-stage-aware-v1"
+research_track: "coding_agents"
+
+research_question: >
+  Does explicit requirement recovery improve difficult repository coding tasks
+  more than adding planning or generic review stages?
+
+# --- Frozen model configuration (identical across every role and arm) ---
+model:
+  provider: "anthropic"
+  model_id: "claude-sonnet-5"
+  max_tokens: 4096
+  temperature: "api_default"  # never overridden anywhere in this track
+  tool_choice: "forced_single_named_tool"
+  retry_backoff_seconds: [2, 4, 8, 16, 32]
+  note: >
+    Every role (RequirementAnalyst/Planner/Coder/Reviewer) and every arm calls
+    through the single frozen path in agents/llm_client.py. No per-role or
+    per-arm override exists in code.
+
+# --- Arms ---
+# Phase 2E CORRECTION (see methodology_manifest_v3.json): C/E's reviewer
+# critique previously had no mechanism to affect the evaluated patch. Both
+# now end in coder_revision, which receives the reviewer's feedback and
+# produces the patch that is actually evaluated -- coder_v1 is preserved
+# separately, never itself evaluated for C/E. Stage-call counts are no
+# longer artificially equalized: A=1, B=2, C=4, D=3, E=5 (15/task/repetition).
+# Phase 2F CORRECTION (see methodology_manifest_v4.json): "the patch" for
+# every arm is now the system-generated git diff (runners/sandbox.py's
+# capture_system_diff), never model-authored text -- evaluated_patch below
+# names WHICH coding stage's system-generated diff is evaluated, not a
+# literal field on that stage's output. Stage-call counts unaffected.
+arms:
+  - id: "A_SINGLE"
+    stages: ["coder"]
+    calls: 1
+  - id: "B_PLAN_CODE"
+    stages: ["planner", "coder"]
+    calls: 2
+  - id: "C_PLAN_CODE_REVIEW"
+    stages: ["planner", "coder", "reviewer", "coder_revision"]
+    calls: 4
+    evaluated_patch: "coder_revision (== final_revision_diff, system-generated, cumulative over coder_v1's edits)"
+  - id: "D_REQUIREMENTS_PLAN_CODE"
+    stages: ["requirement_analyst", "planner", "coder"]
+    calls: 3
+  - id: "E_REQUIREMENTS_PLAN_CODE_REVIEW"
+    stages: ["requirement_analyst", "planner", "coder", "reviewer", "coder_revision"]
+    calls: 5
+    evaluated_patch: "coder_revision (== final_revision_diff, system-generated, cumulative over coder_v1's edits)"
+
+# --- Estimated effects (Phase 2 analysis targets, not yet computed) ---
+estimated_effects:
+  planning_effect: "B - A"
+  review_effect: "C - B"
+  requirement_recovery_effect: "D - B"
+  review_after_requirements_effect: "E - D"
+
+# --- Task dataset ---
+tasks:
+  status: "frozen"
+  manifest: "tasks/task_manifest.json"
+  visible_file: "tasks/tasks_visible.json"
+  full_file: "tasks/tasks_full.json"  # evaluator-only
+  count: 12
+  stratification:
+    difficulty: {low: 4, medium: 4, high: 4}
+    language: {python: 6, java: 6}
+  source_benchmarks:
+    - name: "SWE-bench_Lite"
+      used_for: "python"
+      hf_dataset: "princeton-nlp/SWE-bench_Lite"
+    - name: "Multi-SWE-bench_mini"
+      used_for: "java"
+      hf_dataset: "ByteDance-Seed/Multi-SWE-bench_mini"
+
+# --- Metrics (Phase 2+; schema defined now in schema.py's RunMetrics) ---
+metrics:
+  primary:
+    - resolved_rate
+    - test_pass_rate
+    - implicit_requirement_recall
+    - plan_coverage
+    - regression_failures
+  secondary:
+    - input_output_tokens
+    - api_cost
+    - latency
+    - files_changed
+    - tests_added
+    - reviewer_correction_rate
+    - repeated_run_consistency
+  failure_categories:
+    - requirement_recovery
+    - planning
+    - implementation
+    - testing
+    - review
+    - environment
+
+requirement_recovery_scoring:
+  method: "semantic_similarity"
+  never: "lexical_equality"
+  threshold: 0.45  # frozen Phase 2C (corrected tie-break); see evaluators/calibration/calibration_manifest_v2.json
+  model: "sentence-transformers/all-MiniLM-L6-v2"
+  model_revision: "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  implementation: "evaluators/requirement_recovery.py"
+
+# --- Repository tools (Phase 2E, Task 1; extended Phase 2F, Task 2) ---
+repository_tools:
+  status: "frozen"
+  interface: "runners/repo_tools.py"
+  tools: ["list_tree", "read_file", "search_code", "replace_in_file", "create_file"]
+  available_to: ["coder", "coder_revision"]  # every arm's coder call, identically -- never privileged per-arm
+  workspace: "RealSandboxRunner.materialize_coder_workspace() -- plain base_commit checkout, no test_patch/gold_patch/hidden requirements ever applied. Renamed from Phase 2E's materialize_readonly() now that edit tools deliberately mutate it."
+  every_call_recorded: true
+  patch_transport: "System-generated (git diff), never model-authored -- see methodology_manifest_v4.json's system_generated_diff correction."
+
+# --- Methodology versions ---
+methodology:
+  current: "methodology_manifest_v4.json"
+  history:
+    - "methodology_manifest.json (v1 -- Phase 2, superseded)"
+    - "methodology_manifest_v2.json (v2 -- Phase 2C, superseded: reviewer could not affect evaluated patch)"
+    - "methodology_manifest_v3.json (v3 -- Phase 2E, superseded: repo grounding + reviewer->coder_revision + flattened RA/reviewer schemas)"
+    - "methodology_manifest_v4.json (v4 -- Phase 2F, current: system-generated diff transport + coder_v1/revision shared workspace + flattened planner schema)"
+
+plan_coverage_scoring:
+  distinct_from: "final_task_success"
+  file_and_test_matching: "identifier_match"  # structured identifiers, lexical match is correct here
+  action_and_constraint_matching: "semantic_similarity"  # prose, lexical match would be the weak method this track rejects
+  implementation: "evaluators/plan_coverage.py"
+
+# --- Run matrix (NOT executed in Phase 1 -- infrastructure and dataset freeze only) ---
+run_matrix:
+  status: "not_yet_run"
+  tasks: 12
+  arms: 5
+  repetitions: "TBD at Phase 2 pre-registration"
+  note: >
+    Phase 1's stop condition explicitly prohibits launching the full benchmark.
+    See README.md's Phase 1 / Phase 2 boundary.
+
+# --- Architecture control (enforced structurally, see schema.py + tests) ---
+architecture_control:
+  rule: >
+    The five arms may differ ONLY in which reasoning stages are present.
+    No arm receives more repository context, different tools, a different
+    model, a larger token budget, hidden evaluator information, or
+    privileged tests than another -- unless a present stage in that arm
+    explicitly generated that information itself.
+  enforcement: "tests/test_track2_stage_aware.py"

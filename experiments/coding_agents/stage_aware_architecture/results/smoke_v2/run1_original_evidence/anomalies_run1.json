@@ -1,0 +1,42 @@
+[
+  {
+    "run_id": "smoke-smoke-java-mockito-3167-D_REQUIREMENTS_PLAN_CODE-b064913844a3",
+    "task_id": "smoke-java-mockito-3167",
+    "arm": "D_REQUIREMENTS_PLAN_CODE",
+    "stage": "requirement_analyst",
+    "anomaly_type": "ValidationError",
+    "detail": "1 validation error for RequirementAnalystOutput\nassumptions\n  Input should be a valid list [type=list_type, input_value='\\n<parameter name=\"expli...hanism.\"]</parameter>\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\AgenticBrowser\\agentic-commerce-lab\\experiments\\coding_agents\\stage_aware_architecture\\runners\\_run_smoke_execution.py\", line 70, in _run_stage\n    output, usage = fn(*args, **kwargs)\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"D:\\AgenticBrowser\\agentic-commerce-lab\\experiments\\coding_agents\\stage_aware_architecture\\agents\\requirement_analyst.py\", line 76, in run_requirement_analyst\n    return RequirementAnalystOutput.model_validate(raw), usage\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\AgenticBrowser\\agentic-commerce-lab\\.venv\\Lib\\site-packages\\pydantic\\main.py\", line 732, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npydantic_core._pydantic_core.ValidationError: 1 validation error for RequirementAnalystOutput\nassumptions\n  Input should be a valid list [type=list_type, input_value='\\n<parameter name=\"expli...hanism.\"]</parameter>\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\n",
+    "latency_ms": 15608.34
+  },
+  {
+    "run_id": "smoke-smoke-java-mockito-3167-E_REQUIREMENTS_PLAN_CODE_REVIEW-a452e52b0786",
+    "task_id": "smoke-java-mockito-3167",
+    "arm": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+    "stage": "requirement_analyst",
+    "anomaly_type": "ValidationError",
+    "detail": "1 validation error for RequirementAnalystOutput\nassumptions\n  Input should be a valid list [type=list_type, input_value='\\n<parameter name=\"expli...either?\"]</parameter>\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\AgenticBrowser\\agentic-commerce-lab\\experiments\\coding_agents\\stage_aware_architecture\\runners\\_run_smoke_execution.py\", line 70, in _run_stage\n    output, usage = fn(*args, **kwargs)\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"D:\\AgenticBrowser\\agentic-commerce-lab\\experiments\\coding_agents\\stage_aware_architecture\\agents\\requirement_analyst.py\", line 76, in run_requirement_analyst\n    return RequirementAnalystOutput.model_validate(raw), usage\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\AgenticBrowser\\agentic-commerce-lab\\.venv\\Lib\\site-packages\\pydantic\\main.py\", line 732, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npydantic_core._pydantic_core.ValidationError: 1 validation error for RequirementAnalystOutput\nassumptions\n  Input should be a valid list [type=list_type, input_value='\\n<parameter name=\"expli...either?\"]</parameter>\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\n",
+    "latency_ms": 16558.61
+  },
+  {
+    "run_id": "smoke-smoke-py-pylint-7993-D_REQUIREMENTS_PLAN_CODE-f8b39de9933f",
+    "task_id": "smoke-py-pylint-7993",
+    "arm": "D_REQUIREMENTS_PLAN_CODE",
+    "stage": "requirement_analyst",
+    "anomaly_type": "ValidationError",
+    "detail": "1 validation error for RequirementAnalystOutput\nassumptions\n  Input should be a valid list [type=list_type, input_value='\\n<parameter name=\"expli...ments like \\'\\\\\" }\\'.\"]', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\AgenticBrowser\\agentic-commerce-lab\\experiments\\coding_agents\\stage_aware_architecture\\runners\\_run_smoke_execution.py\", line 70, in _run_stage\n    output, usage = fn(*args, **kwargs)\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"D:\\AgenticBrowser\\agentic-commerce-lab\\experiments\\coding_agents\\stage_aware_architecture\\agents\\requirement_analyst.py\", line 76, in run_requirement_analyst\n    return RequirementAnalystOutput.model_validate(raw), usage\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\AgenticBrowser\\agentic-commerce-lab\\.venv\\Lib\\site-packages\\pydantic\\main.py\", line 732, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npydantic_core._pydantic_core.ValidationError: 1 validation error for RequirementAnalystOutput\nassumptions\n  Input should be a valid list [type=list_type, input_value='\\n<parameter name=\"expli...ments like \\'\\\\\" }\\'.\"]', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\n",
+    "latency_ms": 11740.45
+  },
+  {
+    "run_id": "smoke-smoke-py-pylint-7993-E_REQUIREMENTS_PLAN_CODE_REVIEW-60cae17d5197",
+    "task_id": "smoke-py-pylint-7993",
+    "arm": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+    "stage": "requirement_analyst",
+    "anomaly_type": "ValidationError",
+    "detail": "1 validation error for RequirementAnalystOutput\nassumptions\n  Input should be a valid list [type=list_type, input_value='\\n<parameter name=\"expli...races in the template\"]', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\AgenticBrowser\\agentic-commerce-lab\\experiments\\coding_agents\\stage_aware_architecture\\runners\\_run_smoke_execution.py\", line 70, in _run_stage\n    output, usage = fn(*args, **kwargs)\n                    ^^^^^^^^^^^^^^^^^^^\n  File \"D:\\AgenticBrowser\\agentic-commerce-lab\\experiments\\coding_agents\\stage_aware_architecture\\agents\\requirement_analyst.py\", line 76, in run_requirement_analyst\n    return RequirementAnalystOutput.model_validate(raw), usage\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\AgenticBrowser\\agentic-commerce-lab\\.venv\\Lib\\site-packages\\pydantic\\main.py\", line 732, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npydantic_core._pydantic_core.ValidationError: 1 validation error for RequirementAnalystOutput\nassumptions\n  Input should be a valid list [type=list_type, input_value='\\n<parameter name=\"expli...races in the template\"]', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type\n",
+    "latency_ms": 10003.96
+  }
+]

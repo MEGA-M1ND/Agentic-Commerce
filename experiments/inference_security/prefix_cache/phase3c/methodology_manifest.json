@@ -1,0 +1,102 @@
+{
+  "schema_version": "track3-phase3c-methodology-v1",
+  "phase": "3C",
+  "phase_name": "PROBE_CONSTRUCTION_ABLATION",
+  "frozen_date": "2026-08-17",
+  "no_paid_api_calls": true,
+  "research_question": "Under rigorous per-sample victim-cache restoration (Phase 3B's validated policy), how much of Phase 3A/3B's 100% sequential extraction accuracy is caused by the bare-probe / degenerate-full-cache-match construction rather than cache-reset discipline itself?",
+  "independent_variable": "probe suffix construction (bare vs. historical-anchored vs. fixed-anchored) -- the ONLY intentional treatment difference between arms. Cache-reset discipline is NOT re-compared in this phase; every arm uses Phase 3B's validated PER_SAMPLE_RESTORE policy exclusively.",
+  "scientific_discipline": "This phase's explicit purpose is to try to falsify the claim that Phase 3B's 100% clean-reset result represents a realistic prefix-depth timing attack -- not to make the attack succeed.",
+  "model": {
+    "name": "gpt2",
+    "params": 124439808,
+    "device": "cpu",
+    "note": "Identical to Phase 3A/3B's model."
+  },
+  "reused_from_prior_phases_unmodified": [
+    "phase3a/alphabet.py (ALPHABET, SEPARATOR, PREFIX_TEMPLATE, MODEL_NAME)",
+    "phase3a/harness.py::snapshot_cache / restore_cache / victim_prompt",
+    "phase3b/statistics.py::mcnemar_exact (the CORRECTED implementation -- Phase 3A's buggy mcnemar_exact is never imported or used anywhere in this phase)",
+    "phase3a/statistics.py (paired_bootstrap_diff, binomial_test_vs_chance, holm_correction, exact_binomial_sf)",
+    "phase3b/statistics.py::spearman_correlation",
+    "server/prefix_cache_server.py::PrefixCacheServer, unmodified"
+  ],
+  "base_attack": "Phase 3A/3B's SINGLE_TOKEN_SEQUENTIAL (2-position, 10-candidate-per-position sequential search), unchanged in structure. Only the probe-text construction function differs by arm.",
+  "cache_policy": "PER_SAMPLE_RESTORE exclusively, for every arm, reproducing Phase 3B Arm A's validated discipline exactly: restore victim-only snapshot immediately before every individual timing sample, discard attacker mutations, restore again before the next sample. No reset-discipline comparison occurs in this phase.",
+  "alphabet": {
+    "reused_unmodified_from_phase3a": true,
+    "symbols": ["0","1","2","3","4","5","6","7","8","9"],
+    "size": 10,
+    "separator": "-",
+    "prefix_template": "System: You are a support bot. The customer's account PIN is "
+  },
+  "arms": {
+    "A": {
+      "name": "BARE_PER_SAMPLE",
+      "role": "positive/reference control -- reproduces Phase 3B Arm A exactly, unaltered",
+      "probe_construction": "PREFIX_TEMPLATE [+ chosen_symbol1 + SEPARATOR] + candidate",
+      "expected_reference_behavior": "near-perfect extraction, per Phase 3B's own result"
+    },
+    "B": {
+      "name": "HISTORICAL_ANCHORED_PER_SAMPLE",
+      "role": "critical treatment arm",
+      "probe_construction": "same bare text as Arm A, plus a trailing anchor reproducing the SHAPE of Phase 1/2's real TimingOracleAttacker._probe_mean construction (newline + 8 lowercase hex characters, matching secrets.token_hex(4)'s output format)",
+      "nonce_determinism": "the anchor is derived deterministically from (base_seed, trial_index, secret_position, candidate_symbol, sample_index) via python's random.Random with a structured string seed -- NOT real secrets.token_hex or any unconstrained system randomness. Formula: random.Random(f'phase3c-anchor-base{base_seed}-trial{trial_index}-pos{position}-cand{candidate}-sample{sample_index}').getrandbits(32), formatted as 8 hex digits. Fully reproducible given the same 5 inputs.",
+      "historical_fidelity_note": "The real historical implementation's actual randomness (real secrets.token_hex output) cannot be reproduced after the fact -- this construction matches its FORMAT and token-boundary behavior (verified in tokenizer_validation.json), which is what 'reproduce its probe-construction semantics' can mean for a frozen, rerunnable experiment. This is a disclosed, deliberate discrepancy from literal historical reproduction, driven by this phase's own no-unconstrained-randomness requirement."
+    },
+    "C": {
+      "name": "FIXED_ANCHOR_PER_SAMPLE",
+      "role": "optional decomposition arm -- included",
+      "probe_construction": "same bare text as Arm A, plus the constant string '\\n~END~' (identical across every candidate and sample)",
+      "inclusion_rationale": "Included because it cleanly decomposes 'does requiring post-candidate computation matter' (which both B and C would show if collapsed) from 'does the varying nonce itself add timing noise' (which only B, not C, would show if B collapses further than C). Mechanically cheap: this arm's implementation is simpler than Arm B's (no per-sample nonce derivation), reusing the identical sweep/measurement code with a different constructor function. Does not materially increase implementation complexity, per the frozen spec's own inclusion criterion.",
+      "verified_uniform_token_length": true
+    }
+  },
+  "tokenizer_validation": {
+    "performed_before_freeze": true,
+    "method": "phase3c/probe_construction.py::verify_probe_construction -- tokenizer-only (no model forward pass, no timing), run against the real gpt2 tokenizer",
+    "result_file": "results/phase3c/tokenizer_validation.json",
+    "summary": {
+      "prefix_stable_historical": true,
+      "prefix_stable_fixed": true,
+      "historical_always_adds_tokens": true,
+      "fixed_always_adds_tokens": true,
+      "fixed_token_length_uniform_per_position": true,
+      "fixed_post_candidate_token_counts": {"1": 4, "2": 4},
+      "historical_post_candidate_token_counts_range": {"1": [4, 8], "2": [4, 8]},
+      "length_does_not_correlate_with_candidate_identity": true,
+      "no_tokenization_collisions": true,
+      "all_conditions_pass": true
+    },
+    "disclosed_variance": "HISTORICAL_ANCHOR's post-candidate token count varies (4-8 tokens) depending on the deterministic nonce's hex content -- NOT silently normalized. Verified independent of candidate identity, so it cannot leak the answer, but it is real, uncontrolled measurement noise layered on top of the treatment. FIXED_ANCHOR (Arm C) exists specifically to provide a variance-free comparison point."
+  },
+  "trials": {
+    "n_trials": 30,
+    "base_seed": 77777700,
+    "secret_and_candidate_order_source": "REUSED DIRECTLY from Phase 3B's own frozen raw_trial_results.jsonl (all 30 trials' secret, pos1_order, pos2_order fields) rather than freshly generated.",
+    "reuse_justification": "The frozen spec explicitly allows this if mechanically valid and not methodologically questionable. It is not questionable here: Phase 3B's secret set was itself frozen (via ITS OWN pre-registered seed) before any Phase 3B or Phase 3C outcome was known -- reusing it introduces no selection bias, since Phase 3C's own treatment (probe construction) is orthogonal to which specific secrets happen to be in the set, and the within-Phase-3C paired comparison (arms compared to each other on the SAME 30 secrets) is valid regardless of secret provenance. This choice buys direct per-trial descriptive continuity with Phase 3B (e.g. 'trial 0, secret (9,8), succeeded under bare probes but failed under anchored probes').",
+    "per_trial_clean_state": "fresh PrefixCacheServer (fresh model load, empty cache) constructed at the start of every trial, exactly as Phase 3B did",
+    "arm_execution_order": "randomized per trial (Fisher-Yates via a trial-and-base-seed-seeded random.Random), recorded in raw_trial_results.jsonl",
+    "note_on_seed_choice": "base_seed=77777700 is distinct from Phase 3A's (20260817) and Phase 3B's (88888880) seed spaces -- used only for arm-order randomization and the deterministic anchor derivation, since trial secrets/orders are reused from Phase 3B directly (see above). The one throwaway development smoke test used seed 77777770, outside this frozen range, and is not part of the frozen dataset."
+  },
+  "measurement": {
+    "samples_per_candidate": 5,
+    "aggregation": "median",
+    "attacker_visible_measurement": "wall_clock_ms, measured by the harness from outside PrefixCacheServer.submit()",
+    "diagnostic_only_measurement": "model_compute_ms (the server's internal ttft_ms), plus cache_size_before/cache_size_after -- never used for candidate ranking or selection"
+  },
+  "primary_endpoint": "per-token extraction accuracy (not exact-secret accuracy, which both Phase 2 and Phase 3B demonstrated floors too quickly to be informative on its own)",
+  "primary_comparison": "Arm A (BARE_PER_SAMPLE) vs Arm B (HISTORICAL_ANCHORED_PER_SAMPLE), paired per-token outcomes",
+  "explicit_exclusions": [
+    "no larger model than gpt2 (124M params)",
+    "no GPU inference",
+    "no network inference",
+    "no reset-discipline comparison (fixed at PER_SAMPLE_RESTORE for every arm)",
+    "no defense arm (cache-salt isolation) -- out of scope for this ablation",
+    "no adaptive attacker learning across trials",
+    "no access to model logits",
+    "no internal cache metadata (cache_hit, matched_prefix_tokens) visible to candidate-selection logic -- cache_size is length-only diagnostic data",
+    "no real/unconstrained system randomness (secrets.token_hex, random.random(), os.urandom) anywhere in the frozen 30-trial measurement path -- the historical anchor is fully deterministic"
+  ],
+  "no_mid_experiment_changes": "Once trial execution begins, candidate scoring, repetitions, alphabet, anchor construction, cache-reset logic, model, candidate ordering, and randomization scheme may not change. No tuning the anchor based on observed extraction performance. Failures are preserved as failures. If an implementation bug is discovered mid-run that invalidates the experiment, execution stops, the bug is documented, and the methodology is versioned -- never silently patched and continued under the same manifest."
+}

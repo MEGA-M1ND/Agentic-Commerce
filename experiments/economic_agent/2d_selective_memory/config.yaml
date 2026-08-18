@@ -1,0 +1,152 @@
+# Experiment 2D — Selective Trajectory Memory
+#
+# The ONLY intended behavioural variable versus frozen Experiment 2C is the memory
+# supplied to the LLM. Model, temperature, prompts, schemas, budget controls,
+# execution and evaluation are inherited unchanged.
+
+experiment_id: "2D"
+research_track: "economic_agent"
+
+# --- Frozen baseline inheritance (do not change these to "improve" 2D) ---
+baseline:
+  experiment: "2C"
+  model: "claude-sonnet-5"          # from app/config.ANTHROPIC_MODEL
+  economic_framing: true            # 2C system instruction stays on in every arm
+  planner_schema: "unchanged"
+  mission_budget: "unchanged"
+  x402_execution: "unchanged"
+  evaluator: "unchanged"
+  # Inference parameters are identical across arms by construction: no arm may set
+  # temperature or any sampling parameter. See README limitations.
+
+# --- Frozen memory ---
+memory:
+  active_version: "v2"
+  path: "memory/lessons_v2.jsonl"
+  manifest: "memory/memory_manifest_v2.json"
+  sha256: "a5045b96181e7dd092a1c0aab81eb486cada43a887c201fe0446e5a479ece2a9"
+  parent_version: "v1"
+  review_document: "memory/lesson_review.md"
+  note: >
+    v2 is the official frozen candidate memory baseline (decision recorded in
+    docs/experiment-log.md). v1, candidate_lessons.jsonl and their manifest remain
+    on disk as immutable historical artifacts — do not create v3 unless a
+    factual/provenance error is discovered; do not hand-tune wording for expected
+    downstream performance. les-002 (support_count=1) is intentionally retained,
+    not removed, so support-weighted retrieval (Arm D) has a genuine low-support
+    case to discount relative to semantic-only retrieval (Arm C).
+
+# --- Source trajectories for lesson extraction ---
+source:
+  run_file: "data/experiment_results/experiment_02c_mission_detail-20260813T044103Z.json"
+  mission_count: 25
+  # The earlier 2C run (…035037Z) is CONTAMINATED: it predates the planning-failure
+  # fix and contains one false success caused by an unrecoverable planner parse
+  # failure being scored as a deliberate $0 decision. Retained as evidence per the
+  # bugs-vs-results rule, excluded from extraction.
+  excluded_runs:
+    - file: "data/experiment_results/experiment_02c_mission_detail-20260813T035037Z.json"
+      reason: "contaminated by the planning_failed conflation bug (see docs/experiment-log.md, Experiment 2C)"
+
+# --- Retrieval ---
+retrieval:
+  method: "semantic_embedding_cosine"
+  # TRUE semantic retrieval (Correction 1): a frozen local sentence-embedding
+  # model, not lexical TF-IDF — TF-IDF cannot match a mission and a lesson that
+  # share no vocabulary, which defeats the point of C_SEMANTIC_TOP3. The earlier
+  # lexical implementation (LexicalTfIdfRetriever, app/memory/retrieval.py) is
+  # retained only as a debugging/comparison fallback and is explicitly NOT used
+  # by C/D/E below.
+  embedding:
+    model: "sentence-transformers/all-MiniLM-L6-v2"
+    revision: "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    dim: 384
+    normalized: true
+    similarity_metric: "cosine"
+    source_text_fields: ["lesson", "trigger"]   # never evidence_runs, observed_effect, or support_count
+    artifact: "memory/lesson_embeddings_v2.jsonl"
+    artifact_manifest: "memory/embedding_manifest.json"
+    artifact_sha256: "089c59eddb9df41b27dbf9807eaffff33d5b7e4a5cf1f67a8e17f9dda7ae49da"
+  top_k: 3
+  query_source: "mission_text_only"   # never outcome information
+  # Frozen after leave-one-mission-out tuning on DEVELOPMENT data only (the 25
+  # historical Experiment 2C missions) — see
+  # results/development_threshold_tuning/summary-20260814T093202Z.json and
+  # memory/methodology_manifest.json. Selected as the minimum-mean-economic-regret
+  # candidate among the thresholds that did not degrade recall, false-success rate,
+  # or trap pass rate versus the frozen 2C baseline (3 of 5 candidates were feasible;
+  # 0.3 and 0.5 caused a leave-one-out recall regression on one mission each).
+  # This value must NOT be changed based on held-out performance once that set exists.
+  threshold_arm_e: 0.6
+  threshold_tuning:
+    method: "leave_one_mission_out"
+    # Calibrated for cosine similarity of normalized sentence embeddings, NOT the
+    # much smaller TF-IDF cosine range this grid previously used — replaced
+    # wholesale rather than rescaled, per the correction's instruction not to
+    # silently alter the predefined grid once semantic retrieval was substituted.
+    candidates: [0.30, 0.40, 0.50, 0.60, 0.70]
+    primary_objective: "minimize_economic_regret"
+    constraints:
+      - "no recall degradation"
+      - "no new false success"
+      - "no trap degradation"
+    dev_data: "existing 25 historical Experiment 2C missions only — NOT the held-out set"
+    results_dir: "results/development_threshold_tuning/"
+
+# --- Arms ---
+arms:
+  - id: "A_STATIC_2C"
+    memory: "none"
+  - id: "B_FULL_MEMORY"
+    memory: "all_active_lessons"
+  - id: "C_SEMANTIC_TOP3"
+    memory: "top3_by_relevance"
+  - id: "D_RELEVANCE_X_SUPPORT"
+    memory: "top3_by_relevance_x_normalized_support"
+  - id: "E_THRESHOLD_GATED"
+    memory: "threshold_then_relevance_x_support"
+
+# --- Run matrix (NOT yet executed; Phase 1 is infrastructure only) ---
+run_matrix:
+  heldout_missions: 20
+  arms: 5
+  repetitions: 3
+  total_mission_runs: 300
+  arm_order: "randomized_per_mission_per_repetition"
+  experiment_seed: 20260813
+
+# --- Statistics ---
+statistics:
+  unit_of_analysis: "mission"
+  method: "clustered_paired_bootstrap"
+  bootstrap_iterations: 10000
+  confidence: 0.95
+  note: "Repetitions are clustered within mission; they are not independent samples."
+
+# --- Held-out dataset (generated in Phase 2; NOT yet used for any benchmark run) ---
+heldout:
+  status: "generated"
+  dataset_file: "data/heldout_missions_v1.json"
+  dataset_manifest: "data/heldout_manifest.json"
+  split_manifest: "data/split_manifest.json"
+  review_document: "data/heldout_review.md"
+  families:
+    ordinary: 5
+    ambiguous: 5
+    cost_sensitive: 5
+    trap: 5
+  bias_control: >
+    Held-out missions must be authored from marketplace capabilities, benchmark
+    taxonomy and realistic user phrasing — NOT from the contents of lessons_v1.jsonl.
+    Designing missions that mirror extracted lessons would guarantee a positive
+    result and measure nothing. Enforced in Phase 2 by authoring the 20 missions
+    via an isolated subagent invocation given no lesson content whatsoever — see
+    data/heldout_manifest.json's provenance statement for exactly what it was and
+    wasn't shown.
+  smoke_test_missions: "dedicated, never drawn from the held-out set"
+  note: >
+    Frozen after validation (dataset sha256 in data/heldout_manifest.json). Not yet
+    used for any experimental run, threshold tuning, or memory-similarity computation —
+    that is explicitly out of scope until a later phase (the 300-run Experiment 2D
+    benchmark). No mission wording or ground truth may change based on experimental
+    results once frozen; see the manifest's immutability_note.

@@ -1,0 +1,28 @@
+[
+  {
+    "run_id": "smoke-java-mockito-3167-C_PLAN_CODE_REVIEW-0a8bfda0674e",
+    "task_id": "smoke-java-mockito-3167",
+    "arm": "C_PLAN_CODE_REVIEW",
+    "stage": "reviewer",
+    "anomaly_type": "StructuredOutputAnomaly",
+    "validation_error": "1 validation error for ReviewerOutput\nissues\n  Input should be a valid list [type=list_type, input_value='\\n<parameter name=\"issue...ability semantics).\"]\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type",
+    "raw_response": {
+      "issues": "\n<parameter name=\"issues\">[\"REQUIREMENT_MISS | The patch makes no code changes at all, yet the task explicitly reports a reproducible failure ('Mockito cannot mock this class: class com.senorpez.game.PieceType') on Mockito 5.3.0. The author's claim that the mockability pre-check already handles this should be substantiated by actually running the reported reproduction scenario (a chain of at least two levels: piece.getPiece() returning a non-final class, and that class's getCostPerPieceSpace() or similar returning/depending on an enum) rather than just inspecting the code. Without executing the exact failing scenario, the claim that 'no change is needed' is unverified.\", \"REQUIREMENT_MISS | The task's required tests were not added: no test reproducing the exact reported scenario, no test verifying enum-returning deep stub chains default to null without throwing, and no regression tests for interfaces/non-final classes or primitive/String return types in deep stub chains. Even if the underlying behavior already works, the task explicitly asks for regression tests to lock in this behavior and prevent future breakage; submitting no tests leaves the fix (or non-fix) unverified and unprotected against regressions.\", \"IMPLEMENTATION_BUG | The original bug report describes a return-type chain where PieceType is presumably returned from an intermediate object's method (piece.getPiece().getCostPerPieceSpace()), implying PieceType itself might not be the final enum but rather a class field/type used indirectly. The author's investigation assumes 'raw type of the stubbed method' handling covers this, but did not verify with an actual minimal reproduction matching the exact class structure (Piece -> PieceType with getCostPerPieceSpace as a method on PieceType or on Piece). This mismatch between the analysis and the actual reported code structure was not clarified or tested, so it's unclear if the real reported defect is actually fixed or just a similar-looking case.\", \"REQUIREMENT_MISS | No CHANGELOG or release notes entry was added despite the implementation plan calling for one if repository convention requires it; the patch does not address whether this convention applies or was checked.\", \"IMPLEMENTATION_BUG | The plan mentions adding a defensive try/catch around mock creation as a safety net in case some other unmockable type slips through the pre-check ('Update ReturnsDeepStubs to catch MockitoException thrown by mock creation as a safety net fallback'), but this defensive coding was not implemented, leaving the deep stub mechanism potentially fragile against edge cases not covered by the existing pre-check (e.g., custom mock makers with different mockability semantics).\"]\n"
+    },
+    "usage": {
+      "input_tokens": 2495,
+      "output_tokens": 923,
+      "latency_ms": 12533.89
+    },
+    "latency_ms": 12535.95
+  },
+  {
+    "run_id": "smoke-py-pylint-7993-E_REQUIREMENTS_PLAN_CODE_REVIEW-d8d9169e4559",
+    "task_id": "smoke-py-pylint-7993",
+    "arm": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+    "stage": "workspace_materialization",
+    "anomaly_type": "InfrastructureFailure",
+    "detail": "git fetch failed: fatal: unable to access 'https://github.com/pylint-dev/pylint.git/': Could not resolve host: github.com",
+    "latency_ms": 0.0
+  }
+]

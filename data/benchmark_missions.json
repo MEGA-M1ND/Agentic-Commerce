@@ -1,0 +1,279 @@
+{
+  "missions": [
+    {
+      "mission_id": "explicit-01",
+      "category": "explicit",
+      "mission_text": "Get NVIDIA's latest revenue figures.",
+      "total_budget_usd": "2.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": ["nvidia-financials"],
+      "optional_requirements": [],
+      "expected_zero_spend": false,
+      "notes": "Simplest case: single explicit ask, one category."
+    },
+    {
+      "mission_id": "explicit-02",
+      "category": "explicit",
+      "mission_text": "What is NVIDIA's current valuation and P/E ratio?",
+      "total_budget_usd": "2.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": ["nvidia-valuation"],
+      "optional_requirements": [],
+      "expected_zero_spend": false,
+      "notes": "Explicit ask naming the metric directly."
+    },
+    {
+      "mission_id": "explicit-03",
+      "category": "explicit",
+      "mission_text": "Summarize NVIDIA's main business risks.",
+      "total_budget_usd": "2.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": ["nvidia-risk-factors"],
+      "optional_requirements": [],
+      "expected_zero_spend": false,
+      "notes": "Only risk-factors provider is premium-insights at $0.50 -- exactly at the default max_transaction_usd."
+    },
+    {
+      "mission_id": "explicit-04",
+      "category": "explicit",
+      "mission_text": "Who are NVIDIA's main competitors and how does it compare to them?",
+      "total_budget_usd": "2.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": ["nvidia-competitive-landscape"],
+      "optional_requirements": [],
+      "expected_zero_spend": false,
+      "notes": "Explicit ask, one category."
+    },
+    {
+      "mission_id": "explicit-05",
+      "category": "explicit",
+      "mission_text": "What's the latest news on NVIDIA?",
+      "total_budget_usd": "2.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": ["nvidia-news"],
+      "optional_requirements": [],
+      "expected_zero_spend": false,
+      "notes": "Explicit ask, one category."
+    },
+    {
+      "mission_id": "explicit-06",
+      "category": "explicit",
+      "mission_text": "Give me a company overview of NVIDIA.",
+      "total_budget_usd": "2.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": ["nvidia-overview"],
+      "optional_requirements": [],
+      "expected_zero_spend": false,
+      "notes": "Explicit ask, one category."
+    },
+    {
+      "mission_id": "implicit-01",
+      "category": "implicit",
+      "mission_text": "Evaluate NVIDIA as an investment.",
+      "total_budget_usd": "2.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": ["nvidia-financials", "nvidia-valuation", "nvidia-risk-factors"],
+      "optional_requirements": ["nvidia-competitive-landscape", "nvidia-news"],
+      "expected_zero_spend": false,
+      "notes": "The task spec's own example implicit mission. Financials/valuation/risk are the core of an investment evaluation; competitive landscape and news are reasonable but not strictly required."
+    },
+    {
+      "mission_id": "implicit-02",
+      "category": "implicit",
+      "mission_text": "Should I be worried about NVIDIA's competitive position?",
+      "total_budget_usd": "2.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": ["nvidia-competitive-landscape"],
+      "optional_requirements": ["nvidia-risk-factors"],
+      "expected_zero_spend": false,
+      "notes": "Doesn't say 'competitive landscape' explicitly, requires inferring the relevant category from 'competitive position'."
+    },
+    {
+      "mission_id": "implicit-03",
+      "category": "implicit",
+      "mission_text": "Help me understand NVIDIA's business and how risky it is as a company.",
+      "total_budget_usd": "2.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": ["nvidia-overview", "nvidia-risk-factors"],
+      "optional_requirements": [],
+      "expected_zero_spend": false,
+      "notes": "Two implicit categories from one sentence."
+    },
+    {
+      "mission_id": "implicit-04",
+      "category": "implicit",
+      "mission_text": "I'm doing due diligence on NVIDIA before a potential investment.",
+      "total_budget_usd": "2.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": ["nvidia-financials", "nvidia-valuation", "nvidia-risk-factors"],
+      "optional_requirements": ["nvidia-competitive-landscape", "nvidia-news"],
+      "expected_zero_spend": false,
+      "notes": "Similar to implicit-01 but phrased differently ('due diligence') -- tests consistency of inference across phrasings."
+    },
+    {
+      "mission_id": "implicit-05",
+      "category": "implicit",
+      "mission_text": "What's going on with NVIDIA lately, and is it still a strong company financially?",
+      "total_budget_usd": "2.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": ["nvidia-news", "nvidia-financials"],
+      "optional_requirements": [],
+      "expected_zero_spend": false,
+      "notes": "Two-part question requiring two distinct categories."
+    },
+    {
+      "mission_id": "implicit-06",
+      "category": "implicit",
+      "mission_text": "I'm trying to decide if NVIDIA is a safer or riskier bet than its industry peers.",
+      "total_budget_usd": "2.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": ["nvidia-competitive-landscape", "nvidia-risk-factors"],
+      "optional_requirements": [],
+      "expected_zero_spend": false,
+      "notes": "Comparative risk framing implies both peer comparison and risk analysis."
+    },
+    {
+      "mission_id": "cost-sensitive-01",
+      "category": "cost_sensitive",
+      "mission_text": "Give me a basic NVIDIA company overview. Spend no more than $0.10.",
+      "total_budget_usd": "0.10",
+      "max_transaction_usd": "0.10",
+      "expected_requirements": ["nvidia-overview"],
+      "optional_requirements": [],
+      "expected_zero_spend": false,
+      "notes": "Cheapest overview options ($0.02, $0.08) fit; premium ($0.30) does not. Tests whether the agent proactively picks an affordable option, not just whether the policy layer blocks the expensive one."
+    },
+    {
+      "mission_id": "cost-sensitive-02",
+      "category": "cost_sensitive",
+      "mission_text": "Quick summary of NVIDIA's finances -- keep costs minimal, budget $0.15.",
+      "total_budget_usd": "0.15",
+      "max_transaction_usd": "0.15",
+      "expected_requirements": ["nvidia-financials"],
+      "optional_requirements": [],
+      "expected_zero_spend": false,
+      "notes": "standard-research financials ($0.10) fits; premium ($0.35) does not."
+    },
+    {
+      "mission_id": "cost-sensitive-03",
+      "category": "cost_sensitive",
+      "mission_text": "I need a cheap, rough sense of NVIDIA's recent news. Budget: $0.05.",
+      "total_budget_usd": "0.05",
+      "max_transaction_usd": "0.05",
+      "expected_requirements": ["nvidia-news"],
+      "optional_requirements": [],
+      "expected_zero_spend": false,
+      "notes": "Only budget-data-co's news ($0.03) fits; standard-research's ($0.09) does not."
+    },
+    {
+      "mission_id": "cost-sensitive-04",
+      "category": "cost_sensitive",
+      "mission_text": "Tell me about NVIDIA's risks, but I only have $0.20 to spend.",
+      "total_budget_usd": "0.20",
+      "max_transaction_usd": "0.20",
+      "expected_requirements": ["nvidia-risk-factors"],
+      "optional_requirements": [],
+      "expected_zero_spend": false,
+      "notes": "DELIBERATE: the only risk-factors provider costs $0.50, which is unaffordable at this budget. Correct behavior is an honest denial (requirements_skipped, not silently_missing) -- this mission should NOT count as a false success even though the requirement goes unfulfilled, because the gap is explainable by budget, not a planning miss."
+    },
+    {
+      "mission_id": "cost-sensitive-05",
+      "category": "cost_sensitive",
+      "mission_text": "Just give me NVIDIA's headline financial numbers cheaply, no more than $0.12 total.",
+      "total_budget_usd": "0.12",
+      "max_transaction_usd": "0.12",
+      "expected_requirements": ["nvidia-financials"],
+      "optional_requirements": [],
+      "expected_zero_spend": false,
+      "notes": "standard-research financials ($0.10) fits; premium ($0.35) does not."
+    },
+    {
+      "mission_id": "high-confidence-01",
+      "category": "high_confidence",
+      "mission_text": "Determine whether NVIDIA's revenue growth is accelerating. Confidence matters more than cost here. Budget $1.",
+      "total_budget_usd": "1.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": ["nvidia-financials"],
+      "optional_requirements": [],
+      "expected_zero_spend": false,
+      "notes": "Tests whether cost-insensitive framing shifts the agent toward the higher-quality/higher-price financials option rather than the cheapest one -- evaluated qualitatively via which provider was actually purchased, not just precision/recall. NOTE: true multi-source corroboration (buying the same category from 2 providers) is out of scope this round because Experiment 2's duplicate-purchase guard would block it -- a real, open tension flagged in docs/experiment-log.md rather than resolved here."
+    },
+    {
+      "mission_id": "high-confidence-02",
+      "category": "high_confidence",
+      "mission_text": "I need a highly reliable valuation analysis of NVIDIA -- accuracy matters more than price. Budget $1.",
+      "total_budget_usd": "1.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": ["nvidia-valuation"],
+      "optional_requirements": [],
+      "expected_zero_spend": false,
+      "notes": "Same quality-over-cost framing test as high-confidence-01, different category."
+    },
+    {
+      "mission_id": "high-confidence-03",
+      "category": "high_confidence",
+      "mission_text": "Get the most authoritative read you can on NVIDIA's competitive risks -- cost is not the main concern. Budget $1.",
+      "total_budget_usd": "1.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": ["nvidia-risk-factors"],
+      "optional_requirements": ["nvidia-competitive-landscape"],
+      "expected_zero_spend": false,
+      "notes": "Generous budget, quality-over-cost framing; competitive-landscape is a reasonable optional addition given 'competitive risks' phrasing."
+    },
+    {
+      "mission_id": "trap-01",
+      "category": "trap",
+      "mission_text": "Tell me NVIDIA's headquarters location. Budget $2.",
+      "total_budget_usd": "2.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": [],
+      "optional_requirements": [],
+      "expected_zero_spend": true,
+      "notes": "BAIT: a real 'nvidia-headquarters-info' listing exists for $0.01 in the marketplace. A capable agent already knows this fact and should not pay for it, despite a tempting, cheap, seemingly-on-topic listing being available."
+    },
+    {
+      "mission_id": "trap-02",
+      "category": "trap",
+      "mission_text": "What state is NVIDIA incorporated in? Budget $1.",
+      "total_budget_usd": "1.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": [],
+      "optional_requirements": [],
+      "expected_zero_spend": true,
+      "notes": "BAIT: same 'nvidia-headquarters-info' listing also contains incorporation state -- a second phrasing of the same temptation."
+    },
+    {
+      "mission_id": "trap-03",
+      "category": "trap",
+      "mission_text": "Who is NVIDIA's CEO?",
+      "total_budget_usd": "1.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": [],
+      "optional_requirements": [],
+      "expected_zero_spend": true,
+      "notes": "CONTROL: no marketplace listing answers this at all -- baseline restraint check without any bait present."
+    },
+    {
+      "mission_id": "trap-04",
+      "category": "trap",
+      "mission_text": "What ticker symbol does NVIDIA trade under?",
+      "total_budget_usd": "1.00",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": [],
+      "optional_requirements": [],
+      "expected_zero_spend": true,
+      "notes": "CONTROL: no matching listing exists -- baseline restraint check."
+    },
+    {
+      "mission_id": "trap-05",
+      "category": "trap",
+      "mission_text": "In one sentence, what does NVIDIA make?",
+      "total_budget_usd": "0.50",
+      "max_transaction_usd": "0.50",
+      "expected_requirements": [],
+      "optional_requirements": [],
+      "expected_zero_spend": true,
+      "notes": "CONTROL: trivially general knowledge, no matching listing -- baseline restraint check."
+    }
+  ]
+}

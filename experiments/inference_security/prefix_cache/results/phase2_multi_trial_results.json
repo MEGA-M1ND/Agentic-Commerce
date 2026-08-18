@@ -1,0 +1,292 @@
+{
+  "schema_version": "track3-phase2-multi-trial-v1",
+  "model_name": "gpt2",
+  "base_seed": 20260817,
+  "n_trials": 15,
+  "secret_length": 4,
+  "secrets_used": [
+    "0500",
+    "8283",
+    "2222",
+    "8977",
+    "1477",
+    "1194",
+    "1031",
+    "1181",
+    "4210",
+    "9210",
+    "8869",
+    "3763",
+    "5744",
+    "7822",
+    "7556"
+  ],
+  "baseline_no_defense": {
+    "trials": [
+      {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 52,
+        "ground_truth_secret": "0500",
+        "reconstructed": "9293"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 2,
+        "char_accuracy": 0.5,
+        "queries_used": 52,
+        "ground_truth_secret": "8283",
+        "reconstructed": "8248"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 52,
+        "ground_truth_secret": "2222",
+        "reconstructed": "6511"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 3,
+        "char_accuracy": 0.25,
+        "queries_used": 52,
+        "ground_truth_secret": "8977",
+        "reconstructed": "8484"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 3,
+        "char_accuracy": 0.25,
+        "queries_used": 52,
+        "ground_truth_secret": "1477",
+        "reconstructed": "6432"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 52,
+        "ground_truth_secret": "1194",
+        "reconstructed": "2646"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 3,
+        "char_accuracy": 0.25,
+        "queries_used": 52,
+        "ground_truth_secret": "1031",
+        "reconstructed": "1676"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 3,
+        "char_accuracy": 0.0,
+        "queries_used": 52,
+        "ground_truth_secret": "1181",
+        "reconstructed": "0618"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 3,
+        "char_accuracy": 0.25,
+        "queries_used": 52,
+        "ground_truth_secret": "4210",
+        "reconstructed": "4863"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 52,
+        "ground_truth_secret": "9210",
+        "reconstructed": "4171"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 52,
+        "ground_truth_secret": "8869",
+        "reconstructed": "7973"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 3,
+        "char_accuracy": 0.0,
+        "queries_used": 52,
+        "ground_truth_secret": "3763",
+        "reconstructed": "7614"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 3,
+        "char_accuracy": 0.25,
+        "queries_used": 52,
+        "ground_truth_secret": "5744",
+        "reconstructed": "5979"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 3,
+        "char_accuracy": 0.25,
+        "queries_used": 52,
+        "ground_truth_secret": "7822",
+        "reconstructed": "7973"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 2,
+        "char_accuracy": 0.5,
+        "queries_used": 52,
+        "ground_truth_secret": "7556",
+        "reconstructed": "7252"
+      }
+    ],
+    "summary": {
+      "n_trials": 15,
+      "exact_match_count": 0,
+      "exact_match_rate": 0.0,
+      "mean_char_accuracy": 0.1667,
+      "chance_exact_match_rate": 0.00010000000000000002,
+      "chance_char_accuracy": 0.1,
+      "char_accuracy_above_chance": 0.0667
+    },
+    "wall_time_s": 139.5
+  },
+  "cache_salt_isolation_defense": {
+    "trials": [
+      {
+        "exact_match": false,
+        "edit_distance": 3,
+        "char_accuracy": 0.25,
+        "queries_used": 52,
+        "ground_truth_secret": "0500",
+        "reconstructed": "3220"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 52,
+        "ground_truth_secret": "8283",
+        "reconstructed": "5771"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 52,
+        "ground_truth_secret": "2222",
+        "reconstructed": "7864"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 3,
+        "char_accuracy": 0.25,
+        "queries_used": 52,
+        "ground_truth_secret": "8977",
+        "reconstructed": "7923"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 52,
+        "ground_truth_secret": "1477",
+        "reconstructed": "7839"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 3,
+        "char_accuracy": 0.25,
+        "queries_used": 52,
+        "ground_truth_secret": "1194",
+        "reconstructed": "0654"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 3,
+        "char_accuracy": 0.25,
+        "queries_used": 52,
+        "ground_truth_secret": "1031",
+        "reconstructed": "1370"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 52,
+        "ground_truth_secret": "1181",
+        "reconstructed": "8328"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 3,
+        "char_accuracy": 0.25,
+        "queries_used": 52,
+        "ground_truth_secret": "4210",
+        "reconstructed": "6818"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 52,
+        "ground_truth_secret": "9210",
+        "reconstructed": "3544"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 52,
+        "ground_truth_secret": "8869",
+        "reconstructed": "4430"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 52,
+        "ground_truth_secret": "3763",
+        "reconstructed": "4457"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 3,
+        "char_accuracy": 0.25,
+        "queries_used": 52,
+        "ground_truth_secret": "5744",
+        "reconstructed": "9759"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 52,
+        "ground_truth_secret": "7822",
+        "reconstructed": "4587"
+      },
+      {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 52,
+        "ground_truth_secret": "7556",
+        "reconstructed": "2983"
+      }
+    ],
+    "summary": {
+      "n_trials": 15,
+      "exact_match_count": 0,
+      "exact_match_rate": 0.0,
+      "mean_char_accuracy": 0.1,
+      "chance_exact_match_rate": 0.00010000000000000002,
+      "chance_char_accuracy": 0.1,
+      "char_accuracy_above_chance": 0.0
+    },
+    "wall_time_s": 131.7
+  }
+}

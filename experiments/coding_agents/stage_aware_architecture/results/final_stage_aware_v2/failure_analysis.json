@@ -1,0 +1,75 @@
+{
+  "per_arm": {
+    "A_SINGLE": {
+      "terminal_status_counts": {
+        "TOOL_BUDGET_SATURATION": 3,
+        "RESOLVED": 3
+      },
+      "diagnostic_flag_counts": {
+        "TOOL_BUDGET_SATURATION": 3
+      }
+    },
+    "B_PLAN_CODE": {
+      "terminal_status_counts": {
+        "TOOL_BUDGET_SATURATION": 3,
+        "TEST_PATCH_COLLISION": 3,
+        "FAIL_TO_PASS_FAILURE": 1
+      },
+      "diagnostic_flag_counts": {
+        "TOOL_BUDGET_SATURATION": 3,
+        "TEST_PATCH_COLLISION": 3,
+        "FAIL_TO_PASS_FAILURE": 1,
+        "PASS_TO_PASS_REGRESSION": 1
+      }
+    },
+    "C_PLAN_CODE_REVIEW": {
+      "terminal_status_counts": {
+        "TOOL_BUDGET_SATURATION": 2,
+        "FAIL_TO_PASS_FAILURE": 1,
+        "TEST_PATCH_COLLISION": 3
+      },
+      "diagnostic_flag_counts": {
+        "TOOL_BUDGET_SATURATION": 2,
+        "FAIL_TO_PASS_FAILURE": 1,
+        "PASS_TO_PASS_REGRESSION": 1,
+        "TEST_PATCH_COLLISION": 3
+      }
+    },
+    "D_REQUIREMENTS_PLAN_CODE": {
+      "terminal_status_counts": {
+        "TOOL_BUDGET_SATURATION": 3,
+        "TEST_PATCH_COLLISION": 1,
+        "FAIL_TO_PASS_FAILURE": 1,
+        "RESOLVED": 1
+      },
+      "diagnostic_flag_counts": {
+        "TOOL_BUDGET_SATURATION": 3,
+        "TEST_PATCH_COLLISION": 1,
+        "FAIL_TO_PASS_FAILURE": 1,
+        "PASS_TO_PASS_REGRESSION": 1
+      }
+    },
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW": {
+      "terminal_status_counts": {
+        "TOOL_BUDGET_SATURATION": 2,
+        "STRUCTURED_OUTPUT_ANOMALY": 1,
+        "TEST_PATCH_COLLISION": 2,
+        "FAIL_TO_PASS_FAILURE": 1
+      },
+      "diagnostic_flag_counts": {
+        "TOOL_BUDGET_SATURATION": 2,
+        "STRUCTURED_OUTPUT_ANOMALY": 1,
+        "TEST_PATCH_COLLISION": 2,
+        "FAIL_TO_PASS_FAILURE": 1,
+        "PASS_TO_PASS_REGRESSION": 1
+      }
+    }
+  },
+  "overall_terminal_status_counts": {
+    "TOOL_BUDGET_SATURATION": 13,
+    "RESOLVED": 4,
+    "TEST_PATCH_COLLISION": 9,
+    "FAIL_TO_PASS_FAILURE": 4,
+    "STRUCTURED_OUTPUT_ANOMALY": 1
+  }
+}

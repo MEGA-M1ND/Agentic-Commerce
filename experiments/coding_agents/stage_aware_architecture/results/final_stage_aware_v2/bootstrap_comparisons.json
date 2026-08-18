@@ -1,0 +1,364 @@
+{
+  "primary_resolved_rate_contrasts": {
+    "B_PLAN_CODE - A_SINGLE": {
+      "contrast": "B_PLAN_CODE - A_SINGLE",
+      "arm_a": "A_SINGLE",
+      "arm_b": "B_PLAN_CODE",
+      "metric": "benchmark_compatible_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": -0.5,
+        "ci_low": -1.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      }
+    },
+    "C_PLAN_CODE_REVIEW - B_PLAN_CODE": {
+      "contrast": "C_PLAN_CODE_REVIEW - B_PLAN_CODE",
+      "arm_a": "B_PLAN_CODE",
+      "arm_b": "C_PLAN_CODE_REVIEW",
+      "metric": "benchmark_compatible_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      }
+    },
+    "D_REQUIREMENTS_PLAN_CODE - B_PLAN_CODE": {
+      "contrast": "D_REQUIREMENTS_PLAN_CODE - B_PLAN_CODE",
+      "arm_a": "B_PLAN_CODE",
+      "arm_b": "D_REQUIREMENTS_PLAN_CODE",
+      "metric": "benchmark_compatible_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": 0.166667,
+        "ci_low": 0.0,
+        "ci_high": 0.333333,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      }
+    },
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW - D_REQUIREMENTS_PLAN_CODE": {
+      "contrast": "E_REQUIREMENTS_PLAN_CODE_REVIEW - D_REQUIREMENTS_PLAN_CODE",
+      "arm_a": "D_REQUIREMENTS_PLAN_CODE",
+      "arm_b": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "metric": "benchmark_compatible_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": -0.166667,
+        "ci_low": -0.333333,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      }
+    },
+    "C_PLAN_CODE_REVIEW - A_SINGLE": {
+      "contrast": "C_PLAN_CODE_REVIEW - A_SINGLE",
+      "arm_a": "A_SINGLE",
+      "arm_b": "C_PLAN_CODE_REVIEW",
+      "metric": "benchmark_compatible_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": -0.5,
+        "ci_low": -1.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      }
+    },
+    "D_REQUIREMENTS_PLAN_CODE - A_SINGLE": {
+      "contrast": "D_REQUIREMENTS_PLAN_CODE - A_SINGLE",
+      "arm_a": "A_SINGLE",
+      "arm_b": "D_REQUIREMENTS_PLAN_CODE",
+      "metric": "benchmark_compatible_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": -0.333333,
+        "ci_low": -0.666667,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      }
+    },
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW - A_SINGLE": {
+      "contrast": "E_REQUIREMENTS_PLAN_CODE_REVIEW - A_SINGLE",
+      "arm_a": "A_SINGLE",
+      "arm_b": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "metric": "benchmark_compatible_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": -0.5,
+        "ci_low": -1.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      }
+    },
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW - C_PLAN_CODE_REVIEW": {
+      "contrast": "E_REQUIREMENTS_PLAN_CODE_REVIEW - C_PLAN_CODE_REVIEW",
+      "arm_a": "C_PLAN_CODE_REVIEW",
+      "arm_b": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "metric": "benchmark_compatible_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      }
+    },
+    "interaction: (E-D) - (C-B)": {
+      "contrast": "interaction: (E-D) - (C-B)",
+      "metric": "benchmark_compatible_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": -0.166667,
+        "ci_low": -0.333333,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      },
+      "status": "EXPLORATORY -- interpret cautiously"
+    }
+  },
+  "collision_safe_resolved_rate_contrasts": {
+    "B_PLAN_CODE - A_SINGLE": {
+      "contrast": "B_PLAN_CODE - A_SINGLE",
+      "arm_a": "A_SINGLE",
+      "arm_b": "B_PLAN_CODE",
+      "metric": "collision_safe_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      }
+    },
+    "C_PLAN_CODE_REVIEW - B_PLAN_CODE": {
+      "contrast": "C_PLAN_CODE_REVIEW - B_PLAN_CODE",
+      "arm_a": "B_PLAN_CODE",
+      "arm_b": "C_PLAN_CODE_REVIEW",
+      "metric": "collision_safe_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      }
+    },
+    "D_REQUIREMENTS_PLAN_CODE - B_PLAN_CODE": {
+      "contrast": "D_REQUIREMENTS_PLAN_CODE - B_PLAN_CODE",
+      "arm_a": "B_PLAN_CODE",
+      "arm_b": "D_REQUIREMENTS_PLAN_CODE",
+      "metric": "collision_safe_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      }
+    },
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW - D_REQUIREMENTS_PLAN_CODE": {
+      "contrast": "E_REQUIREMENTS_PLAN_CODE_REVIEW - D_REQUIREMENTS_PLAN_CODE",
+      "arm_a": "D_REQUIREMENTS_PLAN_CODE",
+      "arm_b": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "metric": "collision_safe_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      }
+    },
+    "C_PLAN_CODE_REVIEW - A_SINGLE": {
+      "contrast": "C_PLAN_CODE_REVIEW - A_SINGLE",
+      "arm_a": "A_SINGLE",
+      "arm_b": "C_PLAN_CODE_REVIEW",
+      "metric": "collision_safe_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      }
+    },
+    "D_REQUIREMENTS_PLAN_CODE - A_SINGLE": {
+      "contrast": "D_REQUIREMENTS_PLAN_CODE - A_SINGLE",
+      "arm_a": "A_SINGLE",
+      "arm_b": "D_REQUIREMENTS_PLAN_CODE",
+      "metric": "collision_safe_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      }
+    },
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW - A_SINGLE": {
+      "contrast": "E_REQUIREMENTS_PLAN_CODE_REVIEW - A_SINGLE",
+      "arm_a": "A_SINGLE",
+      "arm_b": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "metric": "collision_safe_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      }
+    },
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW - C_PLAN_CODE_REVIEW": {
+      "contrast": "E_REQUIREMENTS_PLAN_CODE_REVIEW - C_PLAN_CODE_REVIEW",
+      "arm_a": "C_PLAN_CODE_REVIEW",
+      "arm_b": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "metric": "collision_safe_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      }
+    },
+    "interaction: (E-D) - (C-B)": {
+      "contrast": "interaction: (E-D) - (C-B)",
+      "metric": "collision_safe_resolved",
+      "bootstrap": {
+        "usable_task_count": 2,
+        "usable_task_ids": [
+          "java-dubbo-11781",
+          "java-gson-1093"
+        ],
+        "point_estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_crosses_zero": true,
+        "n_resamples": 10000,
+        "confidence_level": 0.95,
+        "seed": 20260817
+      },
+      "status": "EXPLORATORY -- interpret cautiously"
+    }
+  }
+}

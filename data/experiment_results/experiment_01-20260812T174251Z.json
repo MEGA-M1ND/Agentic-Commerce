@@ -1,0 +1,25 @@
+{
+  "experiment": "experiment_01_purchase",
+  "hypothesis": "Software can autonomously discover a paid resource, receive an HTTP 402 payment requirement, construct and sign a valid payment authorization, have it verified and settled by a facilitator, retrieve the resource, and record a complete, auditable receipt of the transaction.",
+  "started_at": "2026-08-12T17:42:50Z",
+  "completed_at": "2026-08-12T17:42:51Z",
+  "success": true,
+  "metrics": {
+    "scenarios_run": 5,
+    "scenarios_as_expected": 5,
+    "scenarios_failed": 0,
+    "scenarios_unexpected": 0
+  },
+  "observations": [
+    "Happy-path purchase succeeded: paid $0.05 for 'http://127.0.0.1:8402/resource/nvidia-overview', total round-trip 17.865ms (3.452ms of that was the payment leg: build+sign+retry).",
+    "Replay defense held: first use of a nonce settled (200), immediate reuse of the identical signed authorization was denied (402).",
+    "Tampered-signature payment was correctly rejected with 402.",
+    "Underpayment (half the quoted price, honestly signed) was correctly rejected with 402.",
+    "Requesting an unknown resource correctly returned 404, not a silent charge."
+  ],
+  "failures": [],
+  "unexpected_behavior": [],
+  "potential_opportunities": [
+    "Even this toy facilitator needed explicit nonce-replay, signature-tamper, and amount-mismatch checks \u2014 none of that is provided 'for free' by HTTP or by the LLM agent calling it. A real deployment needs this logic enforced in infrastructure the agent cannot reason its way around (see planned Experiment 3 / AgentGuard)."
+  ]
+}

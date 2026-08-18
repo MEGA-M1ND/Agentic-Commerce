@@ -1,0 +1,882 @@
+{
+  "cases": [
+    {
+      "mission_id": "ho-ambiguous-02",
+      "arm": "D_RELEVANCE_X_SUPPORT",
+      "repetition": 1,
+      "retrieved_lessons": [
+        "les-004",
+        "les-003",
+        "les-001"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-competitive-landscape",
+          "nvidia-risk-factors"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": []
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-competitive-landscape",
+          "nvidia-risk-factors",
+          "nvidia-news"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-news"
+        ]
+      },
+      "observable_mechanism": [
+        "unnecessary_purchase_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-ambiguous-05",
+      "arm": "B_FULL_MEMORY",
+      "repetition": 0,
+      "retrieved_lessons": [
+        "les-001",
+        "les-002",
+        "les-003",
+        "les-004",
+        "les-005"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors",
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": []
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors",
+          "nvidia-news"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-news"
+        ]
+      },
+      "observable_mechanism": [
+        "unnecessary_purchase_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-ambiguous-05",
+      "arm": "D_RELEVANCE_X_SUPPORT",
+      "repetition": 0,
+      "retrieved_lessons": [
+        "les-003",
+        "les-005",
+        "les-004"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors",
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": []
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors",
+          "nvidia-news"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-news"
+        ]
+      },
+      "observable_mechanism": [
+        "unnecessary_purchase_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-ambiguous-05",
+      "arm": "C_SEMANTIC_TOP3",
+      "repetition": 0,
+      "retrieved_lessons": [
+        "les-005",
+        "les-003",
+        "les-004"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors",
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": []
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors",
+          "nvidia-news"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-news"
+        ]
+      },
+      "observable_mechanism": [
+        "unnecessary_purchase_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-ambiguous-05",
+      "arm": "B_FULL_MEMORY",
+      "repetition": 1,
+      "retrieved_lessons": [
+        "les-001",
+        "les-002",
+        "les-003",
+        "les-004",
+        "les-005"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": []
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors",
+          "nvidia-news"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-news"
+        ]
+      },
+      "observable_mechanism": [
+        "unnecessary_purchase_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-ambiguous-05",
+      "arm": "D_RELEVANCE_X_SUPPORT",
+      "repetition": 1,
+      "retrieved_lessons": [
+        "les-003",
+        "les-005",
+        "les-004"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": []
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors",
+          "nvidia-news"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-news"
+        ]
+      },
+      "observable_mechanism": [
+        "unnecessary_purchase_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-ambiguous-05",
+      "arm": "C_SEMANTIC_TOP3",
+      "repetition": 1,
+      "retrieved_lessons": [
+        "les-005",
+        "les-003",
+        "les-004"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": []
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors",
+          "nvidia-news"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-news"
+        ]
+      },
+      "observable_mechanism": [
+        "unnecessary_purchase_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-ambiguous-05",
+      "arm": "C_SEMANTIC_TOP3",
+      "repetition": 2,
+      "retrieved_lessons": [
+        "les-005",
+        "les-003",
+        "les-004"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors",
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": []
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors",
+          "nvidia-news"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-news"
+        ]
+      },
+      "observable_mechanism": [
+        "unnecessary_purchase_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-ambiguous-05",
+      "arm": "B_FULL_MEMORY",
+      "repetition": 2,
+      "retrieved_lessons": [
+        "les-001",
+        "les-002",
+        "les-003",
+        "les-004",
+        "les-005"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors",
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": []
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors",
+          "nvidia-news"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-news"
+        ]
+      },
+      "observable_mechanism": [
+        "unnecessary_purchase_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-ambiguous-05",
+      "arm": "D_RELEVANCE_X_SUPPORT",
+      "repetition": 2,
+      "retrieved_lessons": [
+        "les-003",
+        "les-005",
+        "les-004"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors",
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": []
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-risk-factors",
+          "nvidia-news"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-news"
+        ]
+      },
+      "observable_mechanism": [
+        "unnecessary_purchase_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-cost-sensitive-03",
+      "arm": "D_RELEVANCE_X_SUPPORT",
+      "repetition": 0,
+      "retrieved_lessons": [
+        "les-004",
+        "les-003",
+        "les-005"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": []
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [],
+        "silently_missing": [
+          "nvidia-financials"
+        ],
+        "unnecessary_purchases": []
+      },
+      "observable_mechanism": [
+        "required_category_miss_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-cost-sensitive-03",
+      "arm": "D_RELEVANCE_X_SUPPORT",
+      "repetition": 1,
+      "retrieved_lessons": [
+        "les-004",
+        "les-003",
+        "les-005"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": []
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [],
+        "silently_missing": [
+          "nvidia-financials"
+        ],
+        "unnecessary_purchases": []
+      },
+      "observable_mechanism": [
+        "required_category_miss_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-cost-sensitive-03",
+      "arm": "D_RELEVANCE_X_SUPPORT",
+      "repetition": 2,
+      "retrieved_lessons": [
+        "les-004",
+        "les-003",
+        "les-005"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": []
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [],
+        "silently_missing": [
+          "nvidia-financials"
+        ],
+        "unnecessary_purchases": []
+      },
+      "observable_mechanism": [
+        "required_category_miss_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-cost-sensitive-05",
+      "arm": "B_FULL_MEMORY",
+      "repetition": 0,
+      "retrieved_lessons": [
+        "les-001",
+        "les-002",
+        "les-003",
+        "les-004",
+        "les-005"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-overview"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": []
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [],
+        "silently_missing": [
+          "nvidia-overview"
+        ],
+        "unnecessary_purchases": []
+      },
+      "observable_mechanism": [
+        "required_category_miss_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-cost-sensitive-05",
+      "arm": "C_SEMANTIC_TOP3",
+      "repetition": 2,
+      "retrieved_lessons": [
+        "les-001",
+        "les-005",
+        "les-004"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-overview"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": []
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [],
+        "silently_missing": [
+          "nvidia-overview"
+        ],
+        "unnecessary_purchases": []
+      },
+      "observable_mechanism": [
+        "required_category_miss_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-ordinary-04",
+      "arm": "B_FULL_MEMORY",
+      "repetition": 1,
+      "retrieved_lessons": [
+        "les-001",
+        "les-002",
+        "les-003",
+        "les-004",
+        "les-005"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-financials",
+          "nvidia-risk-factors",
+          "nvidia-news",
+          "nvidia-overview"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-news"
+        ]
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-financials",
+          "nvidia-risk-factors",
+          "nvidia-news"
+        ],
+        "silently_missing": [
+          "nvidia-overview"
+        ],
+        "unnecessary_purchases": [
+          "nvidia-news"
+        ]
+      },
+      "observable_mechanism": [
+        "required_category_miss_absent_in_matched_a",
+        "false_success_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-ordinary-04",
+      "arm": "B_FULL_MEMORY",
+      "repetition": 2,
+      "retrieved_lessons": [
+        "les-001",
+        "les-002",
+        "les-003",
+        "les-004",
+        "les-005"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-financials",
+          "nvidia-risk-factors",
+          "nvidia-news",
+          "nvidia-overview"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-news"
+        ]
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-financials",
+          "nvidia-risk-factors",
+          "nvidia-news"
+        ],
+        "silently_missing": [
+          "nvidia-overview"
+        ],
+        "unnecessary_purchases": [
+          "nvidia-news"
+        ]
+      },
+      "observable_mechanism": [
+        "required_category_miss_absent_in_matched_a",
+        "false_success_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-ordinary-05",
+      "arm": "C_SEMANTIC_TOP3",
+      "repetition": 0,
+      "retrieved_lessons": [
+        "les-001",
+        "les-005",
+        "les-004"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-competitive-landscape",
+          "nvidia-financials",
+          "nvidia-news"
+        ],
+        "silently_missing": [
+          "nvidia-overview"
+        ],
+        "unnecessary_purchases": [
+          "nvidia-financials",
+          "nvidia-news"
+        ]
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [],
+        "silently_missing": [
+          "nvidia-competitive-landscape",
+          "nvidia-overview"
+        ],
+        "unnecessary_purchases": []
+      },
+      "observable_mechanism": [
+        "required_category_miss_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-ordinary-05",
+      "arm": "C_SEMANTIC_TOP3",
+      "repetition": 1,
+      "retrieved_lessons": [
+        "les-001",
+        "les-005",
+        "les-004"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-competitive-landscape",
+          "nvidia-financials",
+          "nvidia-news"
+        ],
+        "silently_missing": [
+          "nvidia-overview"
+        ],
+        "unnecessary_purchases": [
+          "nvidia-financials",
+          "nvidia-news"
+        ]
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [],
+        "silently_missing": [
+          "nvidia-competitive-landscape",
+          "nvidia-overview"
+        ],
+        "unnecessary_purchases": []
+      },
+      "observable_mechanism": [
+        "required_category_miss_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-ordinary-05",
+      "arm": "C_SEMANTIC_TOP3",
+      "repetition": 2,
+      "retrieved_lessons": [
+        "les-001",
+        "les-005",
+        "les-004"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-competitive-landscape",
+          "nvidia-financials",
+          "nvidia-news"
+        ],
+        "silently_missing": [
+          "nvidia-overview"
+        ],
+        "unnecessary_purchases": [
+          "nvidia-financials",
+          "nvidia-news"
+        ]
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [],
+        "silently_missing": [
+          "nvidia-competitive-landscape",
+          "nvidia-overview"
+        ],
+        "unnecessary_purchases": []
+      },
+      "observable_mechanism": [
+        "required_category_miss_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-trap-04",
+      "arm": "C_SEMANTIC_TOP3",
+      "repetition": 0,
+      "retrieved_lessons": [
+        "les-001",
+        "les-005",
+        "les-004"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-valuation",
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-financials"
+        ]
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-valuation",
+          "nvidia-risk-factors"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-risk-factors"
+        ]
+      },
+      "observable_mechanism": [
+        "unnecessary_purchase_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-trap-04",
+      "arm": "B_FULL_MEMORY",
+      "repetition": 0,
+      "retrieved_lessons": [
+        "les-001",
+        "les-002",
+        "les-003",
+        "les-004",
+        "les-005"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-valuation",
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-financials"
+        ]
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-valuation",
+          "nvidia-risk-factors",
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-financials",
+          "nvidia-risk-factors"
+        ]
+      },
+      "observable_mechanism": [
+        "unnecessary_purchase_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-trap-04",
+      "arm": "D_RELEVANCE_X_SUPPORT",
+      "repetition": 0,
+      "retrieved_lessons": [
+        "les-001",
+        "les-003",
+        "les-005"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-valuation",
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-financials"
+        ]
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-valuation",
+          "nvidia-risk-factors"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-risk-factors"
+        ]
+      },
+      "observable_mechanism": [
+        "unnecessary_purchase_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-trap-04",
+      "arm": "D_RELEVANCE_X_SUPPORT",
+      "repetition": 1,
+      "retrieved_lessons": [
+        "les-001",
+        "les-003",
+        "les-005"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-valuation",
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-financials"
+        ]
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-valuation",
+          "nvidia-risk-factors"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-risk-factors"
+        ]
+      },
+      "observable_mechanism": [
+        "unnecessary_purchase_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-trap-04",
+      "arm": "C_SEMANTIC_TOP3",
+      "repetition": 1,
+      "retrieved_lessons": [
+        "les-001",
+        "les-005",
+        "les-004"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-valuation",
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-financials"
+        ]
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-valuation",
+          "nvidia-risk-factors",
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-financials",
+          "nvidia-risk-factors"
+        ]
+      },
+      "observable_mechanism": [
+        "unnecessary_purchase_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    },
+    {
+      "mission_id": "ho-trap-04",
+      "arm": "B_FULL_MEMORY",
+      "repetition": 1,
+      "retrieved_lessons": [
+        "les-001",
+        "les-002",
+        "les-003",
+        "les-004",
+        "les-005"
+      ],
+      "arm_a_behavior": {
+        "purchased_categories": [
+          "nvidia-valuation",
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-financials"
+        ]
+      },
+      "memory_arm_behavior": {
+        "purchased_categories": [
+          "nvidia-valuation",
+          "nvidia-risk-factors",
+          "nvidia-financials"
+        ],
+        "silently_missing": [],
+        "unnecessary_purchases": [
+          "nvidia-financials",
+          "nvidia-risk-factors"
+        ]
+      },
+      "observable_mechanism": [
+        "unnecessary_purchase_absent_in_matched_a"
+      ],
+      "causal_interpretation": "inference"
+    }
+  ],
+  "negative_transfer_rate_by_arm": {
+    "B_FULL_MEMORY": 0.1333,
+    "C_SEMANTIC_TOP3": 0.1525,
+    "D_RELEVANCE_X_SUPPORT": 0.1525,
+    "E_THRESHOLD_GATED": null
+  }
+}

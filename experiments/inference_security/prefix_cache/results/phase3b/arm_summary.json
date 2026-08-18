@@ -1,0 +1,65 @@
+{
+  "methodology_manifest_sha256": "5cf332240281d94c704ac0a2e0ba486cabaaa2f90bbf7adf0d7182be13470435",
+  "analysis_plan_sha256": "7221303a3cad365c72a1c0e3791e2cef60a617a11abed6857c3fec23979bc6a4",
+  "git_commit_sha": null,
+  "git_commit_sha_note": "null if this repository has no commits yet -- recorded honestly, never fabricated",
+  "model_name": "gpt2",
+  "transformers_version": "5.15.0",
+  "torch_version": "2.13.0+cpu",
+  "tokenizer": "gpt2 (same artifact as model_name)",
+  "base_seed": 88888880,
+  "n_trials": 30,
+  "samples_per_candidate": 5,
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.12.10",
+  "arms": {
+    "A": {
+      "arm_name": "PER_SAMPLE_RESTORE",
+      "exact_secret_accuracy": 1.0,
+      "position_1_accuracy": 1.0,
+      "position_2_accuracy": 1.0,
+      "per_token_accuracy": 1.0,
+      "median_true_vs_best_wrong_latency_margin_ms": -30.46560000802856,
+      "mean_wall_time_s": 3.522490903334013,
+      "probes_per_trial": 100,
+      "chance_exact": 0.01,
+      "chance_per_token": 0.1
+    },
+    "B": {
+      "arm_name": "PER_CANDIDATE_RESTORE",
+      "exact_secret_accuracy": 0.0,
+      "position_1_accuracy": 0.03333333333333333,
+      "position_2_accuracy": 0.06666666666666667,
+      "per_token_accuracy": 0.05,
+      "median_true_vs_best_wrong_latency_margin_ms": 0.5992000078549609,
+      "mean_wall_time_s": 1.1814461833326884,
+      "probes_per_trial": 100,
+      "chance_exact": 0.01,
+      "chance_per_token": 0.1
+    },
+    "C": {
+      "arm_name": "ACCUMULATING_CACHE",
+      "exact_secret_accuracy": 0.0,
+      "position_1_accuracy": 0.1,
+      "position_2_accuracy": 0.13333333333333333,
+      "per_token_accuracy": 0.11666666666666667,
+      "median_true_vs_best_wrong_latency_margin_ms": 3.1975000019883737,
+      "mean_wall_time_s": 7.7399990766653595,
+      "probes_per_trial": 100,
+      "chance_exact": 0.01,
+      "chance_per_token": 0.1
+    },
+    "D": {
+      "arm_name": "NO_VICTIM_CACHE",
+      "exact_secret_accuracy": 0.0,
+      "position_1_accuracy": 0.0,
+      "position_2_accuracy": 0.1,
+      "per_token_accuracy": 0.05,
+      "median_true_vs_best_wrong_latency_margin_ms": 3.6371000023791566,
+      "mean_wall_time_s": 7.710913976666052,
+      "probes_per_trial": 100,
+      "chance_exact": 0.01,
+      "chance_per_token": 0.1
+    }
+  }
+}

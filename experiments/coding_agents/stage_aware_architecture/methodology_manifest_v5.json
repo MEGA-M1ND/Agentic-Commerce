@@ -1,0 +1,181 @@
+{
+  "schema_version": "track2-methodology-manifest-v5",
+  "benchmark_version": "V2",
+  "architecture_version": "v5",
+  "frozen": true,
+  "created_at": "2026-08-17T06:00:00Z",
+  "supersedes": "methodology_manifest_v4.json (v4, Phase 2F) -- preserved unmodified as historical evidence",
+  "why_v5_was_created": "Phase 2F's resmoke validated the deterministic system-generated-diff transport (real, hash-verified file edits; one full task resolution) but surfaced two remaining transport-robustness gaps, neither a tuning change: (1) git fetch calls had zero retry -- one Phase 2F run failed purely because of a transient DNS blip ('Could not resolve host: github.com'), both in the coder's own workspace materialization and in the apply-check's fresh-checkout re-fetch; (2) analysis of the completed Phase 2F Mockito (Java) smoke evidence showed 6/6 completing coder/coder_revision calls were TOOL_BUDGET_SATURATED -- every one exhausted the 8-turn repo-tool budget purely browsing (list_tree/read_file/search_code) and was mechanically forced to finish_editing with zero edit attempts, never voluntarily concluding no change was needed with turns to spare. v5 fixes both: bounded retry/backoff around network-sensitive git fetch calls (retrying ONLY transient-network failures, never unknown-commit/repository-state-mismatch/invalid-patch/agent/test failures), and a single shared repo-tool turn budget raised from 8 to 12, applied identically to every arm, every language, both coder and coder_revision -- never a per-arm or per-task override. Zero coding-agent calls were made against Benchmark V2's 12 frozen tasks in producing this manifest.",
+  "corrections": {
+    "git_network_retry": {
+      "scope": "Network-sensitive git fetch calls ONLY -- coder-workspace materialization (RealSandboxRunner.materialize_coder_workspace), fresh-checkout apply validation (apply_check_against_fresh_checkout, via its own call to materialize_coder_workspace), and evaluator workspace materialization (validate_baseline, run_full_lifecycle). git init/config/remote-add/checkout/rev-parse/apply are local operations and are never retried.",
+      "mechanism": "RealSandboxRunner._run_git_fetch_with_retry -- the ONE call path every fetch in this class routes through.",
+      "retry_policy": {
+        "max_attempts": 3,
+        "backoff_seconds": [
+          2,
+          4
+        ],
+        "note": "Small and deterministic, mirroring agents/llm_client.py's RETRY_BACKOFF_SECONDS discipline for LLM calls."
+      },
+      "retryable_classification": "transient_network -- DNS resolution failure, connection reset, connection timeout, temporary unavailability, and similar curl/git network error substrings (see sandbox.py's _TRANSIENT_NETWORK_ERROR_SUBSTRINGS). A narrow, evidence-based allowlist, not a catch-all.",
+      "never_retried": "Any failure NOT classified transient_network -- unknown commit / bad ref, repository-state (HEAD) mismatch, invalid patch (git apply --check/apply are never wrapped in retry at all), agent failure, test failure. All fail on the first and only attempt.",
+      "attempt_logging": "Every attempt (success or failure) is recorded to RealSandboxRunner.network_retry_log: {attempt, stderr, latency_ms, classification}. Also attached to SandboxResult.network_retry_log for validate_baseline/run_full_lifecycle."
+    },
+    "repo_tool_budget": {
+      "old_limit": 8,
+      "new_limit": 12,
+      "shared_constant": "agents/coder.py's MAX_TOOL_ITERATIONS -- the ONLY default for both run_coder's and run_coder_revision's max_tool_iterations parameter across every arm and every language; no arm/task-specific override exists anywhere in runners/arms.py (checked structurally in tests/test_track2_phase2g.py::TestToolBudgetUniform).",
+      "decision_basis": "results/smoke_v2f/mockito_tool_budget_diagnostic.json -- 6/6 (100%) of completing Mockito coder/coder_revision calls were classified TOOL_BUDGET_SATURATED using structural evidence (tool-call count at or beyond the mechanical 8-turn ceiling, not merely the absence of an edit), never a resolution-rate-driven choice. See runners/_diagnose_v2f_mockito_tool_budget.py for the classification methodology and its explicit 'do not infer saturation solely from absence of edit' discipline.",
+      "not_task_specific": "The Python (pylint) smoke task's coder calls were NOT saturated in Phase 2F (they used edit tools successfully well within the old 8-turn budget) -- the new 12-turn limit still applies to Python arms identically, per the brief's explicit 'do not create task-specific or arm-specific budgets' instruction. This is deliberately NOT tuned to make the Python task resolve better; resolution was never consulted."
+    },
+    "turns_telemetry_gap_fixed": {
+      "what_was_missing": "Phase 2F's stage_detail.jsonl persisted input_tokens/output_tokens/latency_ms per coder/coder_revision stage but never llm_client.call_with_tool_loop's own usage['turns'] -- discovered while building the Mockito tool-budget diagnostic, which had to reconstruct turn counts approximately from tool_calls length (an undercount whenever the model issues multiple parallel tool_use blocks in one turn, as one Phase 2F coder_revision call demonstrably did: 12 tool_calls under an 8-turn hard cap).",
+      "fix": "schema.StageRunRecord now has a turns_used field, populated by runners/arms.py's _stage_record from usage.get('turns') for every stage (None for non-agentic-loop stages, which never carry a 'turns' key). Non-scoring telemetry, purely observational -- fixes exact-turn-count reconstruction for future diagnostics."
+    }
+  },
+  "stage_call_counts": {
+    "note": "UNCHANGED from v3/v4 -- Phase 2G is a transport-robustness and tool-budget correction only, never a stage-count change.",
+    "A_SINGLE": 1,
+    "B_PLAN_CODE": 2,
+    "C_PLAN_CODE_REVIEW": 4,
+    "D_REQUIREMENTS_PLAN_CODE": 3,
+    "E_REQUIREMENTS_PLAN_CODE_REVIEW": 5,
+    "calls_per_task_repetition": 15,
+    "task_count": 12,
+    "repetitions": 3,
+    "total_task_runs": 180,
+    "expected_total_model_calls": 540
+  },
+  "task_dataset_sha256": "dae9c0069544f5cb952cf10b0773a9665ee82a8f3795c033460efeda7235cf9c",
+  "task_dataset_manifest": "tasks/task_manifest_v2.json",
+  "task_dataset_note": "UNCHANGED from v2/v3/v4 -- Phase 2G is a transport/tool-budget correction only, never a task-set change.",
+  "environment_manifest_sha256": "f504d2662a5ee6f33ae9d9ca12423e5dc564f3e29f2c969ab6209d601a21cabd",
+  "environment_manifest": "tasks/environment_manifest_v2.json",
+  "requirement_recovery_calibration_sha256": "adb422dd2966f6eebed2de54a401732bd3bcef98189b370265d05413f9b9f74c",
+  "selected_recovery_threshold": 0.45,
+  "selected_recovery_threshold_note": "UNCHANGED from v2/v3/v4. Not re-tuned based on any smoke outcome, per Phase 2G's explicit 'do not tune based on resolved rate' constraint.",
+  "execution_schedule_note": "results/execution_schedule_v2.json's task/arm/repetition block structure is UNCHANGED -- only transport robustness and the shared tool-turn budget changed. stage_call_counts above (identical to v3/v4) remain authoritative for call-count accounting; the schedule's randomized arm_order blocks remain authoritative for run ORDER.",
+  "execution_schedule_sha256_unchanged": "a963a0c8a6a2ebcdf63ddc4a6784789e3c452aa2a7de8e3b4368f884d78e8a87",
+  "model": {
+    "provider": "anthropic",
+    "model_id": "claude-sonnet-5",
+    "max_tokens": 4096,
+    "temperature": "api_default",
+    "tool_choice": "forced_single_named_tool for requirement_analyst/planner/reviewer; 'auto' with a forced-submit final turn for coder/coder_revision's agentic loop (max_tool_iterations now 12, was 8)",
+    "retry_backoff_seconds": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "git_network_retry_backoff_seconds": [
+      2,
+      4
+    ],
+    "note": "Identical model/parameters for every role and arm -- unchanged by the v4->v5 transition. Only the repo-tool turn budget and git-fetch retry policy changed, both non-model infrastructure."
+  },
+  "repetitions": 3,
+  "architecture_definitions": [
+    {
+      "id": "A_SINGLE",
+      "stages": [
+        "coder"
+      ],
+      "calls": 1
+    },
+    {
+      "id": "B_PLAN_CODE",
+      "stages": [
+        "planner",
+        "coder"
+      ],
+      "calls": 2
+    },
+    {
+      "id": "C_PLAN_CODE_REVIEW",
+      "stages": [
+        "planner",
+        "coder",
+        "reviewer",
+        "coder_revision"
+      ],
+      "calls": 4,
+      "evaluated_patch": "coder_revision (== final_revision_diff, system-generated)"
+    },
+    {
+      "id": "D_REQUIREMENTS_PLAN_CODE",
+      "stages": [
+        "requirement_analyst",
+        "planner",
+        "coder"
+      ],
+      "calls": 3
+    },
+    {
+      "id": "E_REQUIREMENTS_PLAN_CODE_REVIEW",
+      "stages": [
+        "requirement_analyst",
+        "planner",
+        "coder",
+        "reviewer",
+        "coder_revision"
+      ],
+      "calls": 5,
+      "evaluated_patch": "coder_revision (== final_revision_diff, system-generated)"
+    }
+  ],
+  "repository_tools": {
+    "status": "frozen",
+    "interface": "runners/repo_tools.py",
+    "tools": [
+      "list_tree",
+      "read_file",
+      "search_code",
+      "replace_in_file",
+      "create_file"
+    ],
+    "available_to": [
+      "coder",
+      "coder_revision"
+    ],
+    "max_tool_iterations": 12,
+    "workspace": "RealSandboxRunner.materialize_coder_workspace() -- plain base_commit checkout, no test_patch/gold_patch/hidden requirements ever applied; fetch step now retries transient network failures (Phase 2G)."
+  },
+  "patch_transport": "System-generated (git diff via RealSandboxRunner.capture_system_diff), never model-authored -- unchanged from v4. Apply-checked against a fresh checkout (RealSandboxRunner.apply_check_against_fresh_checkout, itself now retry-hardened) before evaluator execution.",
+  "flattened_schemas": {
+    "requirement_analyst": "{items: list[str]}, tags EXPLICIT|IMPLICIT|ASSUMPTION|UNCERTAINTY -- Phase 2E",
+    "reviewer": "{issues: list[str]}, tags REQUIREMENT_MISS|REGRESSION|IMPLEMENTATION_BUG -- Phase 2E",
+    "planner": "{items: list[str]}, tags FILE|ACTION|TEST|CONSTRAINT -- Phase 2F",
+    "note": "All three unchanged in v5 -- Phase 2G touches transport and tool-budget only, never schemas."
+  },
+  "v1_v2_v3_v4_artifacts_preserved_unmodified": [
+    "methodology_manifest.json",
+    "methodology_manifest_v2.json",
+    "methodology_manifest_v3.json",
+    "methodology_manifest_v4.json",
+    "tasks/tasks_full.json",
+    "tasks/tasks_visible.json",
+    "tasks/task_manifest.json",
+    "tasks/tasks_v2.json",
+    "tasks/tasks_visible_v2.json",
+    "tasks/task_manifest_v2.json",
+    "tasks/hidden_requirement_audit.json",
+    "tasks/hidden_requirement_audit_v2.json",
+    "tasks/environment_manifest.json",
+    "tasks/environment_manifest_v2.json",
+    "results/execution_schedule.json",
+    "results/execution_schedule_v2.json",
+    "results/gold_roundtrip.json",
+    "results/gold_roundtrip_v2.json",
+    "evaluators/calibration/calibration_manifest.json",
+    "evaluators/calibration/calibration_manifest_v2.json",
+    "results/smoke_v2/*",
+    "results/smoke_v2e/*",
+    "results/smoke_v2f/*"
+  ],
+  "zero_coding_agent_calls_confirmation": "Producing this manifest (git retry implementation, tool-budget diagnostic and decision, turns telemetry fix, config/test updates) made zero calls to any coding-agent architecture against Benchmark V2's 12 frozen tasks -- see tests/test_track2_phase2g.py plus the full existing suite, all passing (498 total) BEFORE any real smoke LLM call was made in this phase.",
+  "immutability_note": "This manifest is frozen. Further architecture, environment, calibration, task-set, or schedule changes after this point require a new version (v6).",
+  "methodology_manifest_v5_sha256": "b9f2470142c69b16300848d9ed9a8931ae4060ab2da9f30750113184992556a9"
+}

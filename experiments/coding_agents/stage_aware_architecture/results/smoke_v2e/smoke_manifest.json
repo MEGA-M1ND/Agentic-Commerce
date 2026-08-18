@@ -1,0 +1,53 @@
+{
+  "schema_version": "track2-smoke-manifest-v2e",
+  "phase": "2E",
+  "created_at": "2026-08-16T17:30:55Z",
+  "smoke_only": true,
+  "total_runs": 10,
+  "files": {
+    "run_detail.jsonl": "9535831a32214037ebd32ed53eb5303b662ac43571fc7f5042e59e4383f30428",
+    "stage_detail.jsonl": "f504463300a537172b2f2e61edbbb2ec02dc285bd7d0a0bc3f81cd1a07906562",
+    "anomalies.json": "68f2d6c38a09a229ca0ef6c2665672f9d52dc850d842aa0063f0f6df9d0c807b",
+    "evaluation_summary.json": "d044adba9f87d96029615ef8fa2f4fad27af27130ddf5e2c09e88ef6de4fce94"
+  },
+  "invariant_audit": {
+    "1_all_10_runs_preserved": {
+      "passed": true,
+      "evidence": "10 runs recorded in run_detail.jsonl"
+    },
+    "2_zero_unhandled_infrastructure_crashes": {
+      "passed": true,
+      "evidence": "The sweep script (_run_smoke_execution_v2.py) completed to its final print statement for all 10 runs without an uncaught exception propagating out of run_one_arm -- every stage failure is isolated via _run_simple_stage/_run_coder_stage's try/except."
+    },
+    "3_repository_tools_function_correctly": {
+      "passed": true,
+      "evidence": "54 real repo-tool calls recorded across all coder/coder_revision stages; see stage_detail.jsonl for individual tool_name/args/result_summary/latency_ms/error."
+    },
+    "4_hidden_evaluator_info_inaccessible": {
+      "passed": true,
+      "evidence": "repo_tools.py's actual CODE (AST-scanned, not docstring prose) references forbidden identifiers: none. Workspace used by repo tools is materialize_readonly() -- never has test_patch/gold_patch applied."
+    },
+    "5_reviewer_feedback_reaches_coder_revision": {
+      "passed": true,
+      "evidence": "2/4 C/E runs reached the reviewer stage; 2/4 reached coder_revision with that feedback in its prompt (see run_detail.jsonl's reviewer_issues + coder_revision_patch fields, and coder.py's run_coder_revision prompt construction)."
+    },
+    "6_evaluator_executes_coder_revision_not_v1": {
+      "passed": true,
+      "evidence": "For every C/E run that reached coder_revision, final_patch == coder_revision_patch (never coder_v1_patch). Checked 2 such runs."
+    },
+    "7_usage_accounting_complete": {
+      "passed": true,
+      "evidence": "23 stage records, all carry input_tokens/output_tokens (including anomaly stages -- see anomalies.json's usage field on each StructuredOutputAnomaly entry)."
+    },
+    "8_structured_output_anomaly_handling_does_not_crash": {
+      "passed": true,
+      "evidence": "3 anomalies recorded across the sweep; every affected run still produced a complete run_detail.jsonl entry (agent_failure_reason set), never a missing/truncated record."
+    },
+    "9_final_v2_artifacts_unchanged": {
+      "passed": true,
+      "evidence": "{'tasks/task_manifest_v2.json': 'dae9c0069544f5cb952cf10b0773a9665ee82a8f3795c033460efeda7235cf9c', 'tasks/environment_manifest_v2.json': 'f504d2662a5ee6f33ae9d9ca12423e5dc564f3e29f2c969ab6209d601a21cabd'}, schedule_sha256=a963a0c8a6a2ebcdf63ddc4a6784789e3c452aa2a7de8e3b4368f884d78e8a87"
+    }
+  },
+  "invariant_audit_passed_count": 9,
+  "invariant_audit_total": 9
+}

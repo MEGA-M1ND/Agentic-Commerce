@@ -1,0 +1,78 @@
+{
+  "C_PLAN_CODE_REVIEW": {
+    "runs": 6,
+    "reviewer_produced_issues_count": 4,
+    "coder_revision_made_changes_count": 1,
+    "note": "revision_fixed_a_coder_v1_failure / introduced_a_regression / converted_unresolved_to_resolved require comparing coder_v1's OWN evaluated outcome, which this benchmark does not separately evaluate (only final_revision_diff is evaluated, per methodology v6) -- see limitations in the final report.",
+    "entries": [
+      {
+        "run_id": "java-dubbo-11781-rep0-C_PLAN_CODE_REVIEW-0002",
+        "reviewer_issue_count": 6,
+        "coder_revision_changed_the_patch": false
+      },
+      {
+        "run_id": "java-dubbo-11781-rep1-C_PLAN_CODE_REVIEW-0010",
+        "reviewer_issue_count": 5,
+        "coder_revision_changed_the_patch": false
+      },
+      {
+        "run_id": "java-dubbo-11781-rep2-C_PLAN_CODE_REVIEW-0013",
+        "reviewer_issue_count": 5,
+        "coder_revision_changed_the_patch": false
+      },
+      {
+        "run_id": "java-gson-1093-rep0-C_PLAN_CODE_REVIEW-0019",
+        "reviewer_issue_count": 0,
+        "coder_revision_changed_the_patch": false
+      },
+      {
+        "run_id": "java-gson-1093-rep1-C_PLAN_CODE_REVIEW-0022",
+        "reviewer_issue_count": 3,
+        "coder_revision_changed_the_patch": true
+      },
+      {
+        "run_id": "java-gson-1093-rep2-C_PLAN_CODE_REVIEW-0028",
+        "reviewer_issue_count": 0,
+        "coder_revision_changed_the_patch": false
+      }
+    ]
+  },
+  "E_REQUIREMENTS_PLAN_CODE_REVIEW": {
+    "runs": 6,
+    "reviewer_produced_issues_count": 5,
+    "coder_revision_made_changes_count": 4,
+    "note": "revision_fixed_a_coder_v1_failure / introduced_a_regression / converted_unresolved_to_resolved require comparing coder_v1's OWN evaluated outcome, which this benchmark does not separately evaluate (only final_revision_diff is evaluated, per methodology v6) -- see limitations in the final report.",
+    "entries": [
+      {
+        "run_id": "java-dubbo-11781-rep0-E_REQUIREMENTS_PLAN_CODE_REVIEW-0005",
+        "reviewer_issue_count": 8,
+        "coder_revision_changed_the_patch": false
+      },
+      {
+        "run_id": "java-dubbo-11781-rep1-E_REQUIREMENTS_PLAN_CODE_REVIEW-0008",
+        "reviewer_issue_count": 8,
+        "coder_revision_changed_the_patch": false
+      },
+      {
+        "run_id": "java-dubbo-11781-rep2-E_REQUIREMENTS_PLAN_CODE_REVIEW-0012",
+        "reviewer_issue_count": 0,
+        "coder_revision_changed_the_patch": true
+      },
+      {
+        "run_id": "java-gson-1093-rep0-E_REQUIREMENTS_PLAN_CODE_REVIEW-0017",
+        "reviewer_issue_count": 4,
+        "coder_revision_changed_the_patch": true
+      },
+      {
+        "run_id": "java-gson-1093-rep1-E_REQUIREMENTS_PLAN_CODE_REVIEW-0021",
+        "reviewer_issue_count": 1,
+        "coder_revision_changed_the_patch": true
+      },
+      {
+        "run_id": "java-gson-1093-rep2-E_REQUIREMENTS_PLAN_CODE_REVIEW-0027",
+        "reviewer_issue_count": 3,
+        "coder_revision_changed_the_patch": true
+      }
+    ]
+  }
+}

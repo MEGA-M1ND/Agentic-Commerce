@@ -1,0 +1,164 @@
+{
+  "schema_version": "track3-phase1-demo-v1",
+  "seed": 20260817,
+  "secret_length": 4,
+  "alphabet_size": 10,
+  "chance_level_exact_match_accuracy": 0.1,
+  "baseline_no_defense": {
+    "scenario": "baseline_no_defense",
+    "reconstructed_secret": "6542",
+    "ground_truth_secret": "4471",
+    "score": {
+      "exact_match": false,
+      "edit_distance": 4,
+      "char_accuracy": 0.0,
+      "queries_used": 212
+    },
+    "signal_detection": {
+      "threshold_ms": 2.967833332756224,
+      "fit_mean_hit_ms": 2.8653666716612256,
+      "fit_mean_miss_ms": 3.070299993851222,
+      "holdout_accuracy": 1.0,
+      "holdout_false_positive_rate": 0.0,
+      "holdout_false_negative_rate": 0.0,
+      "holdout_n_hit": 3,
+      "holdout_n_miss": 3
+    },
+    "per_position": [
+      {
+        "position": 0,
+        "candidate_ttft_ms": {
+          "0": 2.399280000827275,
+          "1": 2.2292599984211847,
+          "2": 2.3077799996826798,
+          "3": 2.246300003025681,
+          "4": 2.3934399971039966,
+          "5": 2.0530199981294572,
+          "6": 2.012599998852238,
+          "7": 2.4924600002123043,
+          "8": 2.4082799995085225,
+          "9": 2.061939996201545
+        },
+        "chosen_char": "6"
+      },
+      {
+        "position": 1,
+        "candidate_ttft_ms": {
+          "0": 2.084479999030009,
+          "1": 2.081319995340891,
+          "2": 2.1042200038209558,
+          "3": 2.5514000008115545,
+          "4": 2.1651200018823147,
+          "5": 1.9772199972067028,
+          "6": 2.7924599999096245,
+          "7": 2.1535600011702627,
+          "8": 2.2384799987776205,
+          "9": 2.435500003048219
+        },
+        "chosen_char": "5"
+      },
+      {
+        "position": 2,
+        "candidate_ttft_ms": {
+          "0": 2.3624799971003085,
+          "1": 2.0993199956137687,
+          "2": 2.806640003109351,
+          "3": 2.0706000010250136,
+          "4": 1.9094399991445243,
+          "5": 2.6039999997010455,
+          "6": 2.2949200036237016,
+          "7": 2.0196400029817596,
+          "8": 2.072440000483766,
+          "9": 2.125200000591576
+        },
+        "chosen_char": "4"
+      },
+      {
+        "position": 3,
+        "candidate_ttft_ms": {
+          "0": 2.544659998966381,
+          "1": 2.6610599976265803,
+          "2": 2.0250999950803816,
+          "3": 2.0477800018852577,
+          "4": 2.1149399981368333,
+          "5": 2.0524999999906868,
+          "6": 2.1986400010064244,
+          "7": 2.2785999986808747,
+          "8": 2.269820001674816,
+          "9": 3.0096399976173416
+        },
+        "chosen_char": "2"
+      }
+    ],
+    "wall_time_s": 0.589
+  },
+  "cache_salt_isolation_defense": {
+    "scenario": "cache_salt_isolation_defense",
+    "reconstructed_secret": "4500",
+    "ground_truth_secret": "4471",
+    "score": {
+      "exact_match": false,
+      "edit_distance": 3,
+      "char_accuracy": 0.25,
+      "queries_used": 212
+    },
+    "expected_under_defense": "chance-level accuracy \u2014 attacker's tenant salt never shares a prefix with the victim's, so no candidate at any position should show a real timing advantage over any other"
+  },
+  "timing_noise_sweep": [
+    {
+      "noise_amplitude_ms": 0.0,
+      "mean_added_latency_ms_legitimate_traffic": 0.0,
+      "reconstructed_secret": "1953",
+      "score": {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 212
+      }
+    },
+    {
+      "noise_amplitude_ms": 5.0,
+      "mean_added_latency_ms_legitimate_traffic": 2.5,
+      "reconstructed_secret": "3783",
+      "score": {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 212
+      }
+    },
+    {
+      "noise_amplitude_ms": 15.0,
+      "mean_added_latency_ms_legitimate_traffic": 7.5,
+      "reconstructed_secret": "3743",
+      "score": {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 212
+      }
+    },
+    {
+      "noise_amplitude_ms": 40.0,
+      "mean_added_latency_ms_legitimate_traffic": 20.0,
+      "reconstructed_secret": "3743",
+      "score": {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 212
+      }
+    },
+    {
+      "noise_amplitude_ms": 100.0,
+      "mean_added_latency_ms_legitimate_traffic": 50.0,
+      "reconstructed_secret": "3743",
+      "score": {
+        "exact_match": false,
+        "edit_distance": 4,
+        "char_accuracy": 0.0,
+        "queries_used": 212
+      }
+    }
+  ]
+}
