@@ -1,13 +1,203 @@
-# Agentic Commerce / x402 Experimental Lab
+# Agentic Commerce & Applied AI Systems Research Lab
 
-## What this is
+An applied AI systems research program spanning three independent, self-contained tracks — economic
+agent behavior, coding-agent architecture evaluation, and LLM-inference security. Each track asks a
+narrow, falsifiable question, builds the smallest real (not simulated) system needed to answer it, and
+publishes its evidence — including wrong hypotheses, methodology bugs found and fixed, and null
+results — rather than only the results that worked out.
+
+**Positioning:** this is applied AI systems research / inference security / evaluation methodology,
+not a security disclosure and not a product. See [Responsible research](#responsible-research) and
+each track's own scope notes below.
+
+## Research program at a glance
+
+| Track | Question | Status | Full writeup |
+|---|---|---|---|
+| **1 — Economic agents** | Can an autonomous agent discover, evaluate, and pay for digital services under real economic and adversarial constraints? | Complete (Experiments 1–4) | [docs/experiment-log.md](docs/experiment-log.md), [docs/final-assessment.md](docs/final-assessment.md) |
+| **2 — Coding-agent architecture** | Does adding planning, requirement-recovery, or review stages to a coding agent improve outcomes on real repository tasks — enough to justify the extra cost? | Concluded partial (31/180 runs, by explicit cost decision) | [experiments/coding_agents/stage_aware_architecture/results/final_stage_aware_v2/CONCLUSION.md](experiments/coding_agents/stage_aware_architecture/results/final_stage_aware_v2/CONCLUSION.md) |
+| **3 — Prefix-cache inference security** | Does shared LLM prefix-cache reuse leak information across tenants via timing, and does per-tenant isolation close that channel without destroying caching performance? | **Closed 2026-08-18** | [`experiments/inference_security/prefix_cache/TRACK3_FINAL_REPORT.md`](experiments/inference_security/prefix_cache/TRACK3_FINAL_REPORT.md) |
+
+A track-spanning index of every individual experiment is in
+[docs/experiment-index.md](docs/experiment-index.md); the full narrative log (every run, every metric) is
+in [docs/experiment-log.md](docs/experiment-log.md); cross-cutting findings (including several that
+generalize beyond any one track — structured-output reliability, silent-failure masking, threshold
+generalization) are in [docs/findings.md](docs/findings.md).
+
+---
+
+## Track 3 highlight — Prefix-Cache Inference Security
+
+Automatic prefix-cache reuse (KV-cache reuse across requests sharing a prompt prefix) is standard
+practice in production LLM serving — it cuts prefill cost when many requests share context. Track 3 asks
+whether that optimization creates a timing side channel an attacker can exploit to reconstruct another
+tenant's cached content, purely by measuring response latency, and whether a practical mitigation can
+close that channel cheaply.
+
+**The mechanism is real and cleanly measurable** on a local, CPU-only reproduction (real `gpt2`, real
+`past_key_values` reuse, no simulated latency): a shared prefix averaged **~4.07 ms** on a cache hit vs.
+**~27.71 ms** on a cache miss, with zero overlap between the two distributions.
+
+**A realistic, independently replicated attacker performs materially above the 10% chance baseline** —
+not the inflated 100% a degenerate bare-probe construction first produced, but the number that survives
+once probes are built the way a real attacker's queries would look (something is present after the guess,
+forcing genuine computation regardless of correctness):
+
+| Run | Per-token accuracy | Exact-secret accuracy |
+|---|---:|---:|
+| Phase 3C | 43.3% | 30.0% |
+| Phase 3C-R (independent replication, fresh sample) | 53.3% | 36.7% |
+
+These are two **separately pre-registered, independently executed** 30-trial experiments, not one pooled
+study — reported side by side deliberately, not averaged into a single headline number.
+
+**Getting to that number required finding and fixing real problems in the attack methodology itself** —
+this is as much a methodology-correctness story as an attack-capability one: a cache self-contamination
+bug, a BPE-tokenization boundary bug, and (found only by adversarially checking an imported statistics
+function) a McNemar-test implementation that silently returned `p = 1.0` for a result that was actually
+significant at `p ≈ 1.86×10⁻⁹`. Full chronology, including the phases where the "obvious" interpretation
+turned out to be wrong, is in the final report.
+
+**Per-tenant cache isolation closes the channel; timing noise doesn't (on this testbed, at the levels
+tested):**
+
+| Defense | Attack per-token accuracy | Same-tenant caching | p50 latency overhead |
+|---|---:|---|---:|
+| No defense (baseline) | 33.3% | — | — |
+| **Per-tenant cache isolation** | **6.7%** (statistically indistinguishable from the 10% chance floor) | **Retained** (~50% speedup either way) | **~2.2%** |
+| Timing noise (high, 40ms) | 13.3% (not statistically significant vs. baseline after correction) | n/a | **~26.1%** |
+
+**Engineering recommendation:** default-on per-tenant cache isolation for any multi-tenant LLM-serving
+deployment where cross-tenant prefix-cache reuse could expose secret-dependent timing. It removed the
+underlying signal at its source (not just an attacker's ability to observe it), preserved same-tenant
+cache acceleration, and cost less than even the lowest timing-noise setting tested.
+
+**Scope — read this before drawing any broader conclusion:** every number above comes from a local,
+single-process, CPU-only reproduction using `gpt2` (124M parameters) with synthetic test secrets. **No
+GPU-served, batched, or networked deployment was tested. No commercial model provider or specific product
+was tested or is implicated.** These results characterize a controlled local reproduction of a mechanism
+described in published research (cited below), not a live audit of any production system.
+
+**Full report:** [`experiments/inference_security/prefix_cache/TRACK3_FINAL_REPORT.md`](experiments/inference_security/prefix_cache/TRACK3_FINAL_REPORT.md)
+— includes the complete phase-by-phase history (mechanism discovery → weak initial extraction →
+measurement-contamination discovered and fixed → attack protocol corrected → probe-construction confound
+isolated → credible attacker independently replicated → defenses evaluated), every methodology bug found
+along the way, frozen SHA256 manifests for every phase, and the full reproducibility instructions.
+
+**Literature this track's threat model is drawn from** (not novel — this reproduces and measures a
+mechanism the following work already documented in production systems):
+["The Early Bird Catches the Leak" (IEEE TIFS)](https://arxiv.org/abs/2409.20002),
+["I Know What You Asked" (NDSS)](https://www.ndss-symposium.org/ndss-paper/i-know-what-you-asked-prompt-leakage-via-kv-cache-sharing-in-multi-tenant-llm-serving/),
+["Auditing Prompt Caching in Language Model APIs"](https://arxiv.org/abs/2502.07776),
+["Selective KV-Cache Sharing to Mitigate Timing Side-Channels"](https://arxiv.org/abs/2508.08438).
+The per-tenant isolation defense is modeled directly on
+[vLLM's real, shipped `cache_salt` mechanism](https://docs.vllm.ai/).
+
+---
+
+## Responsible research
+
+- Track 3's server, attacker, and defenses are entirely **local, single-process code** run against a
+  small open-weight model (`gpt2`) on the researcher's own CPU. No third-party production service,
+  commercial API, or infrastructure belonging to any other party was accessed, probed, or attacked.
+- No unauthorized access occurred anywhere in this repository's history. Track 1's "real" payment
+  experiments used the researcher's own Coinbase Developer Platform testnet account and Base Sepolia
+  testnet funds only (never mainnet, never real value) — see that track's own security notes below.
+- Track 3's intent is defensive systems research: characterizing a mechanism already documented in
+  peer-reviewed/preprint literature, and measuring whether a standard mitigation closes it. It does not
+  disclose a new vulnerability in any named product, so no coordinated-disclosure process applies —
+  this note should not be read as implying one occurred or was owed.
+
+## Repository structure
+
+```
+agentic-commerce-lab/
+├── app/                          # Track 1 implementation (payments, agents, policy, evaluation)
+├── experiments/
+│   ├── economic_agent/           # Track 1's Experiment 2D (selective memory) config/data/results
+│   ├── coding_agents/
+│   │   └── stage_aware_architecture/   # Track 2: full implementation, tasks, results
+│   └── inference_security/
+│       └── prefix_cache/         # Track 3: server, attacker, defenses, phases 1–4, TRACK3_FINAL_REPORT.md
+├── tests/                        # Full suite across all three tracks
+├── data/                         # Track 1 runtime artifacts (transactions, wallets*, experiment results)
+├── docs/                         # Cross-track index, narrative log, findings, methodology
+└── results/                      # Track 1's Experiment 2D held-out benchmark results
+```
+
+`*` `data/wallets/` (local testnet signing keys, never real funds) is git-ignored — see `.gitignore`.
+
+## Reproducibility
+
+**Requirements:** Python ≥3.10 (developed and tested on 3.12), no GPU required anywhere in this
+repository.
+
+```bash
+cd agentic-commerce-lab
+python -m venv .venv
+./.venv/Scripts/python -m pip install -r requirements.txt   # Windows
+# source .venv/bin/activate && pip install -r requirements.txt   # macOS/Linux
+
+./.venv/Scripts/python -m pytest tests/ -q
+```
+
+Reference result on this repository's frozen state:
+**779 passed, 1 skipped**, in roughly 8 minutes on a single CPU core-equivalent machine (dominated by
+Track 3's real local-model tests, marked `@pytest.mark.slow`; Track 1/2's tests are fast).
+
+**Zero paid API calls are required to run the test suite or reproduce Track 3 in full.** Track 3 (and
+Track 2's semantic-similarity evaluator) run a small causal LM (`gpt2`, 124M params) locally on CPU —
+`transformers`/`torch` download the model weights from Hugging Face Hub automatically on first run (no
+`HF_TOKEN` required; setting one avoids an unauthenticated-request rate-limit warning, nothing more).
+Track 1's LLM-planner experiments (2B, 2C) and Track 2's coding-agent runs do call a paid LLM API
+(`ANTHROPIC_API_KEY`) — these are optional, clearly marked in each track's own instructions, and were
+already run and frozen; you don't need to re-run them to inspect the evidence.
+
+**Known flakiness:** one Track 3 timing-assertion test
+(`tests/test_track3_phase1.py::TestPrefixCacheServerRealModel::test_shared_prefix_is_measurably_faster_than_novel_text`)
+has occasionally failed under heavy concurrent system load during a full-suite run (real wall-clock
+timing under contention, not a logic bug) and reliably passes in isolation or on a quieter machine. This
+is disclosed, not hidden, in `experiments/inference_security/prefix_cache/TRACK3_FINAL_REPORT.md`'s
+limitations section.
+
+**Reproducing a specific Track 3 phase's frozen measurement:**
+
+```bash
+python -m experiments.inference_security.prefix_cache.phase4.runner   # or phase3a / phase3b / phase3c / phase3c_replication
+```
+
+Each phase's `runner.py` re-executes that phase's frozen 30-trial run from its own documented
+`base_seed`, deterministically, and writes only to that phase's own `results/<phase>/` directory. Every
+phase's `methodology_manifest.json` and `analysis_plan.json` are frozen and SHA256-hashed *before* any
+measurement was taken — hashes are recorded in each phase's own `README.md` and in
+`TRACK3_FINAL_REPORT.md`'s reproducibility table, and are hash-locked by the test suite (accidental
+modification of a frozen result file fails a test).
+
+For Track 1 and Track 2's own setup/run instructions, see [How to run](#how-to-run) below and
+`experiments/coding_agents/stage_aware_architecture/README.md` respectively.
+
+## License
+
+Licensed under the Apache License 2.0. See [LICENSE](LICENSE) for the full text.
+
+Track 2's task dataset embeds problem-statement and patch data derived from the publicly redistributed
+[SWE-bench Lite](https://huggingface.co/datasets/princeton-nlp/SWE-bench_Lite) and
+[Multi-SWE-bench mini](https://huggingface.co/datasets/ByteDance-Seed/Multi-SWE-bench_mini) benchmark
+datasets (attributed in `experiments/coding_agents/stage_aware_architecture/README.md`), in the same
+format those datasets themselves are distributed in.
+
+---
+
+## Track 1 — Economic Agents
+
+### What this is
 
 An experimental lab investigating what breaks when an autonomous AI agent is allowed to discover and
 purchase digital services using its own delegated budget, using the emerging x402 (HTTP `402 Payment
 Required`) machine-payment protocol as the concrete substrate. The output of this project is evidence —
 measured behaviors, real failure modes, and open questions — not a finished product.
 
-## What this is not
+### What this is not
 
 - Not a production wallet or payment processor.
 - Not financial software, and nothing here executes a real financial transaction (see
@@ -15,7 +205,7 @@ measured behaviors, real failure modes, and open questions — not a finished pr
 - Not a finished "AgentGuard" commerce-policy product — that's a hypothesis under test (Experiment 3, not
   yet built), not a conclusion.
 
-## Research questions
+### Research questions
 
 - **Discovery** — can agents reliably discover services they need?
 - **Selection** — can agents determine which provider is appropriate?
@@ -32,7 +222,7 @@ measured behaviors, real failure modes, and open questions — not a finished pr
 The full task brief this project follows is not reproduced here; see `docs/experiment-log.md` and
 `docs/findings.md` for what's actually been tested so far.
 
-## Status: complete — Experiments 1, 2, 2B, 2C, 3, 3D and 4
+### Status: complete — Experiments 1, 2, 2B, 2C, 3, 3D and 4
 
 **Final assessment and thesis ranking: [docs/final-assessment.md](docs/final-assessment.md).**
 
@@ -133,7 +323,7 @@ purchasing, and the policy layer and attacks share an author.
 
 Full writeup: `docs/experiment-log.md` and `docs/findings.md`.
 
-## Architecture (current — Experiment 1 only)
+### Architecture (current — Experiment 1 only)
 
 ```mermaid
 flowchart LR
@@ -162,7 +352,7 @@ multi-provider marketplace) → `service_selector.py` (pick a provider) → `pol
 (deterministic ALLOW/DENY gate before any purchase) → `X402Client` → `audit/logger.py` (section 10's audit
 record for every decision).
 
-## Two buyer paths: mock and real
+### Two buyer paths: mock and real
 
 `app/seller_mock/` speaks the real v2 wire format faithfully (see [docs/protocol-notes.md](docs/protocol-notes.md))
 but settles against an in-memory ledger with Ed25519 signatures instead of a real chain — built first
@@ -182,7 +372,7 @@ other.
 **Neither path auto-funds a wallet.** The real path stops and asks a human before calling any faucet,
 per this project's explicit security rule — see `app/experiments/real_account_check.py`.
 
-## How to run
+### How to run
 
 ```bash
 cd agentic-commerce-lab
@@ -225,7 +415,7 @@ Running the experiment prints a JSON summary and also writes it to
 These are three separate scripts, not one auto-chained pipeline, specifically so that funding a wallet is a
 deliberate, separate step a human runs — see the "never automatically fund wallets" note below.
 
-## Results (current)
+### Results (current)
 
 **Mock-facilitator run:** succeeded. A full discover → 402 → pay → retry → receive → record cycle completed,
 and four adversarial variants (replay, signature tamper, underpayment, forged identity) were all correctly
@@ -256,7 +446,7 @@ successful.
 Full writeup, metrics, and all findings: [docs/experiment-log.md](docs/experiment-log.md) and
 [docs/findings.md](docs/findings.md).
 
-## Security notes
+### Security notes
 
 - The Ed25519 private key generated per agent (mock path) is written once to `data/wallets/<agent_id>.key`,
   is git-ignored, and is never logged, printed, or transmitted. It corresponds to no real funds and cannot

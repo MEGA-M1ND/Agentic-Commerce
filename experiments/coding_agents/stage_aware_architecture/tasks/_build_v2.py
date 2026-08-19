@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import time
 from pathlib import Path
 
@@ -135,9 +136,12 @@ def build_manifest_v2(full_v2: dict) -> dict:
 
 
 def main() -> None:
-    scratch = Path(
-        r"C:\Users\vpkar\AppData\Local\Temp\claude\D--AgenticBrowser\ed56f3af-40d7-4df9-a978-c421d8af63db\scratchpad"
-    )
+    # One-off historical build script: originally pointed at a session-local
+    # scratch directory (since removed) holding raw downloaded SWE-bench/
+    # Multi-SWE-bench source JSON. Not re-run as part of any current
+    # pipeline — its frozen output (tasks_v2.json etc.) is what's used going
+    # forward. Path replaced with a placeholder for public release.
+    scratch = Path(os.environ.get("TRACK2_BUILD_SCRATCH_DIR", "./_scratch"))
     raw_dubbo = json.loads((scratch / "apache__dubbo-11781.json").read_text(encoding="utf-8"))
     raw_logstash = json.loads((scratch / "elastic__logstash-14058.json").read_text(encoding="utf-8"))
 

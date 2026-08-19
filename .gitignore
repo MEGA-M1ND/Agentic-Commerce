@@ -1,11 +1,21 @@
 .env
+.env.*
+!.env.example
 __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
 venv/
 
-# Local testnet-only signing keys (never real funds, but keep out of git anyway)
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Local testnet-only signing keys and any stray credential-shaped files
+# (never real funds/production credentials in this project, but keep out of
+# git regardless — see docs/experiment-log.md for what's actually mocked).
 data/wallets/
+*.key
 .toolchains/
-test-planfail-agent.key

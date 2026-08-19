@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -30,9 +31,12 @@ sys.path.insert(0, str(TRACK_ROOT.parent.parent.parent))
 from experiments.coding_agents.stage_aware_architecture.schema import Task, TaskHidden, TaskVisible  # noqa: E402
 from experiments.coding_agents.stage_aware_architecture.tasks._freeze_source_data import TASKS  # noqa: E402
 
-SCRATCH = Path(
-    r"C:\Users\vpkar\AppData\Local\Temp\claude\D--AgenticBrowser\ed56f3af-40d7-4df9-a978-c421d8af63db\scratchpad"
-)
+# One-off historical build script: originally pointed at a session-local
+# scratch directory (since removed) holding raw downloaded SWE-bench/
+# Multi-SWE-bench source JSON. Not re-run as part of any current pipeline —
+# its frozen output (task_manifest.json etc.) is what's used going forward.
+# Path replaced with a placeholder for public release.
+SCRATCH = Path(os.environ.get("TRACK2_BUILD_SCRATCH_DIR", "./_scratch"))
 PYTHON_FULL_PATH = SCRATCH / "bench_data" / "python_full.json"
 JAVA_FULL_PATH = SCRATCH / "bench_data" / "java_full.json"
 

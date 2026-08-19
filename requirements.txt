@@ -17,3 +17,12 @@ cdp-sdk>=1.47.0
 # Experiment 2B: real LLM planner/purchase-intent proposer. Only needed if
 # ANTHROPIC_API_KEY is set in .env — see app/agents/llm_planner.py.
 anthropic>=0.121.0
+
+# Track 2 (experiments/coding_agents/) semantic-similarity evaluator and
+# Track 3 (experiments/inference_security/) local prefix-cache server both
+# run a small causal LM locally, CPU-only, zero paid API calls. First run
+# downloads model weights from Hugging Face Hub automatically (no HF_TOKEN
+# required, though setting one avoids an unauthenticated-request warning
+# and rate limit).
+transformers>=4.40.0
+torch>=2.2.0
